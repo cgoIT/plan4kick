@@ -66,7 +66,7 @@
 </template>
 
 <script setup lang="ts">
-const model = defineModel<Array<Pair>>({default: []});
+const model = defineModel<Array<Pair>>({ default: [] });
 const props = defineProps({
   teamNames: {
     type: Array<string>,
@@ -78,14 +78,14 @@ defineEmits(['prev', 'next']);
 // Computed property, die die Verfügbarkeit von Teams für den zweiten Select dynamisch berechnet
 const availableTeamsForPair = (index: number, firstSelectedTeam?: string) => {
   return props.teamNames.filter(
-      (team: string) =>
-          team !== firstSelectedTeam && // Ausschließen, dass beide Selects dasselbe Team haben
-          !model.value.some(
-              (pair, pairIndex) =>
-                  pairIndex !== index && // Vermeide, dass der aktuelle Eintrag sich selbst blockiert
-                  ((pair.team1 === firstSelectedTeam && pair.team2 === team) || // Paar existiert in Vorwärtsrichtung
-                      (pair.team1 === team && pair.team2 === firstSelectedTeam)) // Paar existiert in umgekehrter Richtung
-          )
+    (team: string) =>
+      team !== firstSelectedTeam // Ausschließen, dass beide Selects dasselbe Team haben
+      && !model.value.some(
+        (pair, pairIndex) =>
+          pairIndex !== index // Vermeide, dass der aktuelle Eintrag sich selbst blockiert
+          && ((pair.team1 === firstSelectedTeam && pair.team2 === team) // Paar existiert in Vorwärtsrichtung
+            || (pair.team1 === team && pair.team2 === firstSelectedTeam)), // Paar existiert in umgekehrter Richtung
+      ),
   );
 };
 
@@ -98,9 +98,9 @@ const removePair = (index: number) => {
 };
 
 const areAllPairsValid = computed(() =>
-    model.value.every(
-        (pair) => pair.team1 && pair.team2 && pair.team1 !== pair.team2
-    )
+  model.value.every(
+    pair => pair.team1 && pair.team2 && pair.team1 !== pair.team2,
+  ),
 );
 </script>
 

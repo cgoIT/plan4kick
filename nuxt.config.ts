@@ -1,11 +1,14 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  compatibilityDate: '2024-11-01',
-  devtools: { enabled: true },
 
-  typescript: {
-    typeCheck: true,
-  },
+  modules: [
+    '@nuxt/eslint',
+    '@nuxtjs/i18n',
+    '@nuxt/test-utils',
+    '@nuxt/image',
+  ],
+
+  devtools: { enabled: true },
 
   // App configuration: https://v3.nuxtjs.org/api/configuration/nuxt.config#app
   app: {
@@ -18,27 +21,21 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       ],
     },
-    baseURL: '/',
+    baseURL: '',
   },
 
   css: [
     '~/assets/styles/main.scss',
   ],
 
-  modules: [
-    '@nuxt/eslint',
-    '@nuxtjs/i18n',
-    '@nuxt/test-utils',
-    '@nuxt/image',
-  ],
+  router: {
+    options: {
+      scrollBehaviorType: 'smooth',
+    },
+  }, compatibilityDate: '2024-11-01',
 
-  imports: {
-    presets: [
-      {
-        from: 'vue-i18n',
-        imports: ['useI18n'],
-      }
-    ],
+  typescript: {
+    typeCheck: true,
   },
 
   eslint: {
@@ -71,10 +68,4 @@ export default defineNuxtConfig({
     defaultLocale: 'de',
     strategy: 'prefix',
   },
-
-  router: {
-    options: {
-      scrollBehaviorType: 'smooth',
-    },
-  },
-})
+});

@@ -30,11 +30,11 @@ const emit = defineEmits(['stepChange']);
 
 // Get CSS class for each step
 const stepClasses = computed(() =>
-    props.steps.map((_, index) => {
-      if (index + 1 < currentStep.value) return 'completed';
-      if (index + 1 === currentStep.value) return 'active';
-      return 'pending';
-    })
+  props.steps.map((_, index) => {
+    if (index + 1 < currentStep.value) return 'completed';
+    if (index + 1 === currentStep.value) return 'active';
+    return 'pending';
+  }),
 );
 
 // Emit step change when a step is clicked

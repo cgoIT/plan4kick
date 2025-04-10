@@ -7,7 +7,7 @@ export default defineVitestConfig({
     ],
     outputFile: {
       'vitest-sonar-reporter': 'build/test-results/vitest/TESTS-results-sonar.xml',
-      junit: 'build/test-results/tests.xml',
+      'junit': 'build/test-results/tests.xml',
     },
     include: ['**/*.spec.ts'],
     globals: true,

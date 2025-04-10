@@ -1,9 +1,9 @@
 <template>
   <main>
     <StepperNavigation
-        v-model:current-step.number="currentStep"
-        :steps="steps"
-        @step-change="goToStep"
+      v-model:current-step.number="currentStep"
+      :steps="steps"
+      @step-change="goToStep"
     />
     <tournament-generator v-model:current-step.number="currentStep" />
   </main>
@@ -28,7 +28,6 @@ const currentStep = ref(1);
 const goToStep = (index: number) => {
   currentStep.value = index + 1;
 };
-
 </script>
 
 <style scoped lang="scss">

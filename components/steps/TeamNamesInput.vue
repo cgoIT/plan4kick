@@ -41,20 +41,20 @@ defineEmits(['prev', 'next']);
 
 // Dynamically adjust the size of the team names array based on `numberOfTeams`
 watch(
-    () => props.numberOfTeams,
-    (newNumber) => {
-      while (model.value.length < newNumber) {
-        model.value.push(`Mannschaft ${model.value.length + 1}`);
-      }
-      while (model.value.length > newNumber) {
-        model.value.pop();
-      }
-    },
-    { immediate: true }
+  () => props.numberOfTeams,
+  (newNumber) => {
+    while (model.value.length < newNumber) {
+      model.value.push(`Mannschaft ${model.value.length + 1}`);
+    }
+    while (model.value.length > newNumber) {
+      model.value.pop();
+    }
+  },
+  { immediate: true },
 );
 
 // Computed property to ensure all team names are filled
 const areAllTeamNamesFilled = computed(() =>
-    model.value.every((name: string) => name.trim() !== '')
+  model.value.every((name: string) => name.trim() !== ''),
 );
 </script>

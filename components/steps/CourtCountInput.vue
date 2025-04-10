@@ -63,7 +63,8 @@ const validateCourts = () => {
   const totalCourts = anzKleinfeldtore.value + anzMinitore.value;
   if (totalCourts < 1) {
     errorMessage.value = 'Die Gesamtanzahl der Plätze muss mindestens 1 betragen.';
-  } else {
+  }
+  else {
     errorMessage.value = '';
   }
 };

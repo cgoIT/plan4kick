@@ -12,9 +12,6 @@
 </template>
 
 <script setup lang="ts">
-// import { NuxtLayout, NuxtPage } from '#components';
-// import { useHeadSafe, useI18n, useRuntimeConfig } from '#imports';
-
 const config = useRuntimeConfig();
 
 const { t } = useI18n();
@@ -28,13 +25,14 @@ const { t } = useI18n();
  * variables within the Nuxt config isn't an alternative, because those values are
  * statically replaced at build-time.
  */
+const baseURL = config.app.baseURL !== '/' ? config.app.baseURL : '';
 useHeadSafe({
   link: [
-    { rel: 'icon', href: `${config.app.baseURL}/favicon.ico` },
+    { rel: 'icon', href: `${baseURL}/favicon.ico` },
   ],
   titleTemplate: (siteName: string | undefined) => ((siteName != null)
-          ? t('common.meta.pageTitle', { title: siteName })
-          : t('common.meta.pageTitle')
+    ? t('common.meta.pageTitle', { title: siteName })
+    : t('common.meta.pageTitle')
   ),
 });
 </script>

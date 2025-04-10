@@ -10,6 +10,7 @@
     "postinstall": "nuxt prepare",
     "stylelint": "stylelint **/*.{scss,css,vue}",
     "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "test:unit": "vitest",
     "tsc": "vue-tsc --noEmit",
     "test": "vitest run --coverage"

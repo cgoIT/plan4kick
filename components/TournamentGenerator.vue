@@ -47,13 +47,13 @@
 </template>
 
 <script setup lang="ts">
-import ConflictPairSelector from "./steps/ConflictPairSelector.vue";
-import CourtCountInput from "./steps/CourtCountInput.vue";
-import TeamCountInput from "./steps/TeamCountInput.vue";
-import TeamNamesInput from "./steps/TeamNamesInput.vue";
-import TournamentPlan from "./steps/TournamentPlan.vue";
+import ConflictPairSelector from './steps/ConflictPairSelector.vue';
+import CourtCountInput from './steps/CourtCountInput.vue';
+import TeamCountInput from './steps/TeamCountInput.vue';
+import TeamNamesInput from './steps/TeamNamesInput.vue';
+import TournamentPlan from './steps/TournamentPlan.vue';
 
-const step = defineModel<number>('currentStep', {default: 1});
+const step = defineModel<number>('currentStep', { default: 1 });
 const numberOfTeams = ref<number>(0);
 const teamNames = ref<Array<string>>([]);
 const conflictPairs = ref<Array<Pair>>([]);
@@ -80,11 +80,11 @@ onMounted(() => {
 const generateTournament = () => {
   const generator = new SpielplanGenerator();
   matchPlan.value = generator.generate(
-      teamNames.value,
-      conflictPairs.value,
-      numberOfKleinfeldToreFelder.value,
-      numberOfMinitoreFelder.value,
-      onlyCompleteRounds.value,
+    teamNames.value,
+    conflictPairs.value,
+    numberOfKleinfeldToreFelder.value,
+    numberOfMinitoreFelder.value,
+    onlyCompleteRounds.value,
   );
   step.value++;
 };
@@ -114,7 +114,8 @@ const loadPlanFromUrl = () => {
     try {
       // Decode Base64 data
       return JSON.parse(atob(encodedPlan));
-    } catch (e) {
+    }
+    catch (e) {
       console.error('Invalid plan in URL:', e);
     }
   }
