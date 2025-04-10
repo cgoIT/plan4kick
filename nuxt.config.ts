@@ -25,11 +25,7 @@ export default defineNuxtConfig({
     '~/assets/styles/main.scss',
   ],
 
-  modules: [
-    '@nuxt/eslint',
-    '@nuxtjs/i18n',
-    '@nuxt/test-utils',
-  ],
+  modules: ['@nuxt/eslint', '@nuxtjs/i18n', '@nuxt/test-utils', '@nuxt/image'],
 
   imports: {
     autoImport: false,
