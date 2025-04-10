@@ -1,0 +1,39 @@
+name: Build and Test
+
+on:
+  # Trigger the workflow on pushes and pull requests
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18, 20, 22] # Define the Node versions to test
+
+    steps:
+      # Step 1: Check out the code
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Step 2: Setup pnpm
+      - name: Setup PNPM
+        uses: pnpm/action-setup@v2
+
+      # Step 3: Set up the specific Node.js version
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }} # Use the matrix Node.js version
+          cache: 'pnpm'
+
+      # Step 4: Install dependencies
+      - name: Install dependencies
+        run: pnpm install
+
+      # Step 5: Build the project
+      - name: Run build script
+        run: pnpm run build

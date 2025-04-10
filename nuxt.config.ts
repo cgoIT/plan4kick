@@ -27,13 +27,8 @@ export default defineNuxtConfig({
 
   modules: [
     '@nuxt/eslint',
-    '@nuxt/fonts',
     '@nuxtjs/i18n',
-    '@nuxt/icon',
-    '@nuxt/image',
     '@nuxt/test-utils',
-    '@nuxt/ui',
-    '@nuxt/content',
   ],
 
   imports: {
@@ -49,7 +44,7 @@ export default defineNuxtConfig({
     locales: [
       {
         code: 'de',
-        iso: 'de-DE',
+        language: 'de-DE',
         file: 'de.json',
         name: 'German',
       },
