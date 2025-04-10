@@ -1,0 +1,51 @@
+# ----------------------------
+# 1. Build-Stage
+# ----------------------------
+FROM --platform=$BUILDPLATFORM node:20 AS build
+
+WORKDIR /app
+
+# Install pnpm globally
+RUN corepack disable && npm install -g pnpm
+
+# Copy only package files first for better caching
+COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
+
+# Install dependencies
+RUN pnpm install --frozen-lockfile --unsafe-perm
+
+# Copy rest of the project
+COPY . .
+
+# Build Nuxt app
+RUN pnpm build
+
+# ----------------------------
+# 2. Runtime-Stage
+# ----------------------------
+FROM --platform=$TARGETPLATFORM node:20-slim AS runtime
+
+WORKDIR /app
+
+RUN corepack disable && npm install -g pnpm
+
+# Optional: non-root user
+RUN useradd -m nuxtuser
+
+# Kopiere nur, was nötig ist
+COPY --from=build /app/package.json ./package.json
+COPY --from=build /app/pnpm-lock.yaml ./pnpm-lock.yaml
+COPY --from=build /app/pnpm-workspace.yaml ./pnpm-workspace.yaml
+COPY --from=build /app/.output ./.output
+
+# Jetzt saubere Prod-Installation für Zielplattform
+RUN pnpm install --prod --unsafe-perm
+
+ENV SHARP_IGNORE_GLOBAL_LIBVIPS=1
+
+RUN chown -R nuxtuser:nuxtuser /app
+USER nuxtuser
+
+EXPOSE 3000
+
+CMD ["node", ".output/server/index.mjs"]

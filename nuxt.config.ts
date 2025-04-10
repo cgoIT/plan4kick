@@ -70,4 +70,11 @@ export default defineNuxtConfig({
     defaultLocale: 'de',
     strategy: 'prefix_except_default',
   },
+
+  nitro: {
+    externals: {
+      // @ts-expect-error: allow ist korrekt, aber in den Typen nicht bekannt
+      allow: ['sharp'],
+    },
+  },
 });
