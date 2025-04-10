@@ -36,6 +36,9 @@ export default defineNuxtConfig({
   },
 
   i18n: {
+    bundle: {
+      optimizeTranslationDirective: false,
+    },
     compilation: {
       strictMessage: false,
       escapeHtml: true,
@@ -52,7 +55,6 @@ export default defineNuxtConfig({
     debug: false,
     defaultLocale: 'de',
     strategy: 'prefix',
-    vueI18n: './i18n.config.ts',
   },
 
   router: {

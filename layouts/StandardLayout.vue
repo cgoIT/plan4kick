@@ -1,7 +1,3 @@
 <template>
-  <main>
-    <article>
-      <slot />
-    </article>
-  </main>
+  <slot />
 </template>
