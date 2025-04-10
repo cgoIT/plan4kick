@@ -56,10 +56,10 @@
   </div>
   <div class="button-group mt-3">
     <button @click="$emit('prev')">
-      Zurück
+      {{ t('common.labels.back') }}
     </button>
     <button @click="$emit('reset')">
-      Neu starten
+      {{ t('common.labels.restart') }}
     </button>
   </div>
 </template>
@@ -73,6 +73,9 @@ const props = defineProps({
     default: () => [],
   },
 });
+
+const { t } = useI18n();
+
 defineEmits(['reset', 'prev', 'share']);
 
 const exportToExcel = () => {

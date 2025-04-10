@@ -1,7 +1,7 @@
 <template>
-  <h1>Anzahl Plätze</h1>
+  <h1>{{ t('steps.court_count.hl') }}</h1>
   <div class="input-group">
-    <label for="kleinfeldtoren">Anzahl der Plätze mit Kleinfeldtoren:</label>
+    <label for="kleinfeldtoren">{{ t('steps.court_count.labels.anz_kleinfeldtore') }}</label>
     <input
       id="kleinfeldtoren"
       v-model.number="anzKleinfeldtore"
@@ -11,7 +11,7 @@
     >
   </div>
   <div class="input-group">
-    <label for="minitoren">Anzahl der Plätze mit Minitoren:</label>
+    <label for="minitoren">{{ t('steps.court_count.labels.anz_minitore') }}</label>
     <input
       id="minitoren"
       v-model.number="anzMinitore"
@@ -26,7 +26,7 @@
       v-model="nurVollstaendigeRunden"
       type="checkbox"
     >
-    <label for="nurVollstaendigeRunden">Nur vollständige Runden im Spielplan generieren</label>
+    <label for="nurVollstaendigeRunden">{{ t('steps.court_count.labels.only_complete_rounds') }}</label>
   </div>
   <p
     v-if="errorMessage"
@@ -36,13 +36,13 @@
   </p>
   <div class="button-group">
     <button @click="$emit('prev')">
-      Zurück
+      {{ t('common.labels.back') }}
     </button>
     <button
       :disabled="anzKleinfeldtore + anzMinitore < 1"
       @click="$emit('generate')"
     >
-      Generiere Spielplan
+      {{ t('steps.court_count.labels.generate_button') }}
     </button>
   </div>
 </template>
@@ -51,6 +51,8 @@
 const anzKleinfeldtore = defineModel<number>('anzKleinfeldtore', { default: 0 });
 const anzMinitore = defineModel<number>('anzMinitore', { default: 0 });
 const nurVollstaendigeRunden = defineModel<boolean>('nurVollstaendigeRunden', { default: false });
+
+const { t } = useI18n();
 
 // Validation error message
 const errorMessage = ref('');

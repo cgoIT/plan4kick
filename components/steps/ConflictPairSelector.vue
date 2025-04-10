@@ -1,5 +1,5 @@
 <template>
-  <h1>"Verbotene" Paarungen</h1>
+  <h1>{{ t('steps.conflicting_pairs.hl') }}</h1>
   <div
     v-for="(pair, index) in model"
     :key="index"
@@ -53,13 +53,13 @@
     </button>
     <div class="button-group">
       <button @click="$emit('prev')">
-        Zurück
+        {{ t('common.labels.back') }}
       </button>
       <button
         :disabled="!areAllPairsValid"
         @click="$emit('next')"
       >
-        Weiter
+        {{ t('common.labels.continue') }}
       </button>
     </div>
   </div>
@@ -73,6 +73,9 @@ const props = defineProps({
     default: () => [],
   },
 });
+
+const { t } = useI18n();
+
 defineEmits(['prev', 'next']);
 
 // Computed property, die die Verfügbarkeit von Teams für den zweiten Select dynamisch berechnet

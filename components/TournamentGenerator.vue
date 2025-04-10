@@ -53,6 +53,8 @@ import TeamCountInput from './steps/TeamCountInput.vue';
 import TeamNamesInput from './steps/TeamNamesInput.vue';
 import TournamentPlan from './steps/TournamentPlan.vue';
 
+const { t } = useI18n();
+
 const step = defineModel<number>('currentStep', { default: 1 });
 const numberOfTeams = ref<number>(0);
 const teamNames = ref<Array<string>>([]);
@@ -103,7 +105,7 @@ const sharePlanUrl = () => {
   const encodedPlan = btoa(JSON.stringify(data));
   const shareableURL = `${window.location.origin}${window.location.pathname}?plan=${encodedPlan}`;
   navigator.clipboard.writeText(shareableURL);
-  alert('Der Link wurde in die Zwischenablage kopiert.');
+  alert(t('common.success_link_copied_to_clipboard'));
 };
 
 const loadPlanFromUrl = () => {

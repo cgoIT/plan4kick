@@ -10,18 +10,14 @@
 </template>
 
 <script setup lang="ts">
-// import NuxtImg from '#components';
-// import WelcomeComponent from '~/components/WelcomeComponent.vue'
-// import TournamentGenerator from '~/components/TournamentGenerator.vue'
-// import StepperNavigation from '~/components/StepperNavigation.vue'
-// import { ref } from 'vue';
+const { t } = useI18n();
 
 const steps = [
-  'Anzahl Teams',
-  'Teamnamen',
-  '"Verbotene" Paarungen',
-  'Anzahl Plätze',
-  'Spielplan',
+  t('steps.team_count.name'),
+  t('steps.team_names.name'),
+  t('steps.conflicting_pairs.name'),
+  t('steps.court_count.name'),
+  t('steps.match_plan.name'),
 ];
 const currentStep = ref(1);
 

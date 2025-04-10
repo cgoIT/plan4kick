@@ -13,13 +13,13 @@
   </div>
   <div class="button-group">
     <button @click="$emit('prev')">
-      Zurück
+      {{ t('common.labels.back') }}
     </button>
     <button
       :disabled="!areAllTeamNamesFilled"
       @click="$emit('next')"
     >
-      Weiter
+      {{ t('common.labels.continue') }}
     </button>
   </div>
 </template>
@@ -35,6 +35,8 @@ const props = defineProps({
     default: () => 0,
   },
 });
+
+const { t } = useI18n();
 
 // Emit functions for navigation buttons
 defineEmits(['prev', 'next']);

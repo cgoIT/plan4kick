@@ -2,6 +2,40 @@
   "common": {
     "meta": {
       "pageTitle": "{title} - Spielplan Generator"
+    },
+    "success_link_copied_to_clipboard": "Der Link wurde in die Zwischenablage kopiert.",
+    "labels": {
+      "back": "Zurück",
+      "continue": "Weiter",
+      "restart":  "Neu starten"
+    }
+  },
+  "steps": {
+    "team_count": {
+      "hl": "Anzahl Teams",
+      "name": "Anzahl Teams"
+    },
+    "team_names": {
+      "hl": "Mannschaften",
+      "name": "Mannschaften"
+    },
+    "conflicting_pairs": {
+      "hl": "\"Verbotene\" Paarungen",
+      "name": "\"Verbotene\" Paarungen"
+    },
+    "court_count": {
+      "hl": "Anzahl Plätze",
+      "name": "Anzahl Plätze",
+      "labels": {
+        "anz_kleinfeldtore": "Anzahl der Plätze mit Kleinfeldtoren",
+        "anz_minitore": "Anzahl der Plätze mit Minitoren",
+        "only_complete_rounds": "Nur vollständige Runden im Spielplan generieren",
+        "generate_button": "Spielplan generieren"
+      }
+    },
+    "match_plan": {
+      "hl": "Spielplan",
+      "name": "Spielplan"
     }
   }
 }
