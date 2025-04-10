@@ -9,10 +9,6 @@ export default defineI18nConfig(() => ({
   locale: 'de',
   fallbackLocale: 'de',
   messages: {
-    /**
-     * To make all bounded-context locales of a specific language globally available
-     * we have to included them in the specific language object.
-     */
     de: {
       ...globalDeMessages,
     },

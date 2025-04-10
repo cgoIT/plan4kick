@@ -32,7 +32,9 @@ export default defineNuxtConfig({
     options: {
       scrollBehaviorType: 'smooth',
     },
-  }, compatibilityDate: '2024-11-01',
+  },
+
+  compatibilityDate: '2024-11-01',
 
   typescript: {
     typeCheck: true,
@@ -66,6 +68,6 @@ export default defineNuxtConfig({
     ],
     debug: false,
     defaultLocale: 'de',
-    strategy: 'prefix',
+    strategy: 'prefix_except_default',
   },
 });
