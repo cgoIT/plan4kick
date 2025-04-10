@@ -35,13 +35,13 @@ jobs:
       - name: Build and Push
         run: |
           docker buildx build --platform linux/amd64,linux/arm64 \
-            -t harbor.cgo-it.de/tools/spielplan-generator:latest \
+            -t harbor.cgo-it.de/tools/spielplan-generator-nuxt:latest \
             --push .
 
       # Step 5: Sign Image with Cosign
       - name: Sign Image with Cosign
         run: |
-          cosign sign --yes --key env://COSIGN_KEY harbor.cgo-it.de/tools/spielplan-generator:latest
+          cosign sign --yes --key env://COSIGN_KEY harbor.cgo-it.de/tools/spielplan-generator-nuxt:latest
         shell: bash
         env:
           COSIGN_KEY: ${{secrets.COSIGN_KEY}}
@@ -49,6 +49,6 @@ jobs:
 
       - name: Check images
         run: |
-          docker buildx imagetools inspect harbor.cgo-it.de/tools/spielplan-generator:latest
-          docker pull harbor.cgo-it.de/tools/spielplan-generator:latest
-          cosign verify --key cosign.pub harbor.cgo-it.de/tools/spielplan-generator:latest
+          docker buildx imagetools inspect harbor.cgo-it.de/tools/spielplan-generator-nuxt:latest
+          docker pull harbor.cgo-it.de/tools/spielplan-generator-nuxt:latest
+          cosign verify --key cosign.pub harbor.cgo-it.de/tools/spielplan-generator-nuxt:latest
