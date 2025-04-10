@@ -1,36 +1,20 @@
 <template>
-  <article>
-    <header>
-      <nuxt-img
-          alt="SVV logo"
-          class="logo"
-          src="/images/logo.png"
-          width="125"
-          height="125"
-      />
-
-      <div class="wrapper">
-        <welcome-component headline="Herzlich willkommen!" />
-      </div>
-    </header>
-
-    <main>
-      <StepperNavigation
-          v-model:current-step.number="currentStep"
-          :steps="steps"
-          @step-change="goToStep"
-      />
-      <tournament-generator v-model:current-step.number="currentStep" />
-    </main>
-  </article>
+  <main>
+    <StepperNavigation
+        v-model:current-step.number="currentStep"
+        :steps="steps"
+        @step-change="goToStep"
+    />
+    <tournament-generator v-model:current-step.number="currentStep" />
+  </main>
 </template>
 
 <script setup lang="ts">
-import NuxtImg from '#components';
-import WelcomeComponent from '~/components/WelcomeComponent.vue'
-import TournamentGenerator from '~/components/TournamentGenerator.vue'
-import StepperNavigation from '~/components/StepperNavigation.vue'
-import { ref } from 'vue';
+// import NuxtImg from '#components';
+// import WelcomeComponent from '~/components/WelcomeComponent.vue'
+// import TournamentGenerator from '~/components/TournamentGenerator.vue'
+// import StepperNavigation from '~/components/StepperNavigation.vue'
+// import { ref } from 'vue';
 
 const steps = [
   'Anzahl Teams',

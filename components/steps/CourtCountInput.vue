@@ -48,8 +48,6 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue';
-
 const anzKleinfeldtore = defineModel<number>('anzKleinfeldtore', { default: 0 });
 const anzMinitore = defineModel<number>('anzMinitore', { default: 0 });
 const nurVollstaendigeRunden = defineModel<boolean>('nurVollstaendigeRunden', { default: false });

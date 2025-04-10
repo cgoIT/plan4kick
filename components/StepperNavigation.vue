@@ -15,8 +15,6 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
-
 const currentStep = defineModel<number>('currentStep', { default: 0 });
 
 // Props

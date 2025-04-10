@@ -25,8 +25,6 @@
 </template>
 
 <script setup lang="ts">
-import { watch, computed } from 'vue';
-
 // Define the v-model for team names
 const model = defineModel<Array<string>>({ default: [] });
 

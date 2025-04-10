@@ -66,7 +66,6 @@
 
 <script setup lang="ts">
 import * as XLSX from 'xlsx';
-import type { Match } from '~/services/SpielplanGenerator';
 
 const props = defineProps({
   plan: {

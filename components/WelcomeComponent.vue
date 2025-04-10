@@ -1,6 +1,6 @@
 <template>
   <div class="greetings">
-    <h1 class="red">
+    <h1>
       {{ headline }}
     </h1>
     <h3>

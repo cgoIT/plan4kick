@@ -25,10 +25,29 @@ export default defineNuxtConfig({
     '~/assets/styles/main.scss',
   ],
 
-  modules: ['@nuxt/eslint', '@nuxtjs/i18n', '@nuxt/test-utils', '@nuxt/image'],
+  modules: [
+    '@nuxt/eslint',
+    '@nuxtjs/i18n',
+    '@nuxt/test-utils',
+    '@nuxt/image',
+  ],
 
   imports: {
-    autoImport: false,
+    presets: [
+      {
+        from: 'vue-i18n',
+        imports: ['useI18n'],
+      }
+    ],
+  },
+
+  eslint: {
+    config: {
+      stylistic: {
+        semi: true,
+        quotes: 'single',
+      },
+    },
   },
 
   i18n: {

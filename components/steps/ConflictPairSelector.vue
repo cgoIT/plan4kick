@@ -66,9 +66,6 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
-import { Pair } from '~/services/SpielplanGenerator';
-
 const model = defineModel<Array<Pair>>({default: []});
 const props = defineProps({
   teamNames: {

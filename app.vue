@@ -12,8 +12,8 @@
 </template>
 
 <script setup lang="ts">
-import { NuxtLayout, NuxtPage } from '#components';
-import { useHeadSafe, useI18n, useRuntimeConfig } from '#imports';
+// import { NuxtLayout, NuxtPage } from '#components';
+// import { useHeadSafe, useI18n, useRuntimeConfig } from '#imports';
 
 const config = useRuntimeConfig();
 
