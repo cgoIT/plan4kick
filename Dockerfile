@@ -27,6 +27,10 @@ FROM --platform=$TARGETPLATFORM node:20-slim AS runtime
 
 WORKDIR /app
 
+# Optional: Install build dependencies (required to compile sharp natively)
+RUN apt-get update && apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/*
+
 RUN corepack disable && npm install -g pnpm
 
 # Optional: non-root user
