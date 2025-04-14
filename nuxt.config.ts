@@ -8,6 +8,15 @@ export default defineNuxtConfig({
     '@nuxt/image',
   ],
 
+  imports: {
+    transform: {
+      exclude: [
+        // Alles, was aus dem nuxt-open-fetch-Modul kommt
+        /#open-fetch.*/,
+      ],
+    },
+  },
+
   devtools: { enabled: true },
 
   // App configuration: https://v3.nuxtjs.org/api/configuration/nuxt.config#app
@@ -34,7 +43,21 @@ export default defineNuxtConfig({
     },
   },
 
+  runtimeConfig: {
+    kutt: {
+      apiUrl: process.env.KUTT_API_URL,
+      apiKey: process.env.KUTT_API_KEY,
+    },
+  },
+
   compatibilityDate: '2024-11-01',
+
+  nitro: {
+    externals: {
+      // @ts-expect-error: allow ist korrekt, aber in den Typen nicht bekannt
+      allow: ['sharp'],
+    },
+  },
 
   typescript: {
     typeCheck: true,
@@ -71,10 +94,11 @@ export default defineNuxtConfig({
     strategy: 'prefix_except_default',
   },
 
-  nitro: {
-    externals: {
-      // @ts-expect-error: allow ist korrekt, aber in den Typen nicht bekannt
-      allow: ['sharp'],
+  openFetch: {
+    clients: {
+      kutt: {
+        schema: 'https://docs.kutt.it/api.json',
+      },
     },
   },
 });

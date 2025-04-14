@@ -100,12 +100,15 @@ export class SpielplanGenerator {
     }
 
     if (nurVollstaendigeRunden) {
+      const vollstaendigeRunden: Match[][] = [];
       runden.forEach((round) => {
-        const matchCount = round.filter(match => match.pair !== null).length;
-        if (matchCount !== anzKleinfeldFelder + anzMinitorFelder) {
-          runden.splice(runden.indexOf(round), 1);
+        const matchCount = round.filter(match => match.pair != undefined).length;
+        if (matchCount === anzKleinfeldFelder + anzMinitorFelder) {
+          vollstaendigeRunden.push(round);
         }
       });
+
+      return vollstaendigeRunden;
     }
 
     return runden;

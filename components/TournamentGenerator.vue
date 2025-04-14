@@ -52,6 +52,18 @@ import CourtCountInput from './steps/CourtCountInput.vue';
 import TeamCountInput from './steps/TeamCountInput.vue';
 import TeamNamesInput from './steps/TeamNamesInput.vue';
 import TournamentPlan from './steps/TournamentPlan.vue';
+import { compressJson, decompressJson } from '~/utils/compress-lz';
+
+type AppData = {
+  numberOfTeams: number;
+  teamNames: string[];
+  conflictPairs: Pair[];
+  numberOfKleinfeldToreFelder: number;
+  numberOfMinitoreFelder: number;
+  onlyCompleteRounds: boolean;
+  plan: Array<Match[]>;
+  step: number;
+};
 
 const { t } = useI18n();
 
@@ -91,7 +103,7 @@ const generateTournament = () => {
   step.value++;
 };
 
-const sharePlanUrl = () => {
+const sharePlanUrl = async () => {
   const data = {
     numberOfTeams: numberOfTeams.value,
     teamNames: teamNames.value,
@@ -102,20 +114,33 @@ const sharePlanUrl = () => {
     plan: matchPlan.value,
   };
 
-  const encodedPlan = btoa(JSON.stringify(data));
-  const shareableURL = `${window.location.origin}${window.location.pathname}?plan=${encodedPlan}`;
-  navigator.clipboard.writeText(shareableURL);
+  const compressedPlan = compressJson(data);
+  const shareableURL = `${window.location.origin}${window.location.pathname}?plan=${compressedPlan}`;
+
+  let linkToCopy = shareableURL;
+  try {
+    const { address } = await $fetch('/api/shorten', {
+      method: 'POST',
+      body: { targetUrl: shareableURL },
+    });
+    linkToCopy = address ?? shareableURL;
+  }
+  catch (error) {
+    console.error('Error while shortening URL:', error);
+  }
+
+  navigator.clipboard.writeText(linkToCopy);
   alert(t('common.success_link_copied_to_clipboard'));
 };
 
-const loadPlanFromUrl = () => {
+const loadPlanFromUrl = (): AppData | null => {
   const urlParams = new URLSearchParams(window.location.search);
-  const encodedPlan = urlParams.get('plan');
+  const compressedPlan = urlParams.get('plan');
 
-  if (encodedPlan) {
+  if (compressedPlan) {
     try {
       // Decode Base64 data
-      return JSON.parse(atob(encodedPlan));
+      return decompressJson(compressedPlan) as AppData;
     }
     catch (e) {
       console.error('Invalid plan in URL:', e);
