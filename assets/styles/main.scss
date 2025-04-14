@@ -122,7 +122,7 @@ main {
 
   &:disabled {
     background: var(--color-background-mute);
-    color: var(--vt-c-text-light-2);
+    color: var(--color-text);
     cursor: not-allowed;
   }
 
