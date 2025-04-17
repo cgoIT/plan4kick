@@ -18,6 +18,9 @@ export default defineEventHandler(async (event): Promise<Shortlink> => {
   const url = config.kutt.apiUrl;
   const key = config.kutt.apiKey;
   const expireIn = config.kutt.expireIn || '60 days';
+
+  console.log(`Using Kutt API at ${url} with key ${key} and expireIn ${expireIn}`);
+
   const kutt = new Kutt();
   kutt
     .set('api', url) // API base url
