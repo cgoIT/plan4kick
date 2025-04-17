@@ -76,6 +76,8 @@ const props = defineProps({
 
 const { t } = useI18n();
 
+useAutoFocusFirstInput();
+
 defineEmits(['prev', 'next']);
 
 // Computed property, die die Verfügbarkeit von Teams für den zweiten Select dynamisch berechnet

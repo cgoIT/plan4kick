@@ -44,9 +44,13 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
+    public: {
+      autoFocusFirstInput: false,
+    },
     kutt: {
       apiUrl: process.env.KUTT_API_URL,
       apiKey: process.env.KUTT_API_KEY,
+      expireIn: process.env.KUTT_EXPIRE_IN,
     },
   },
 
@@ -56,6 +60,12 @@ export default defineNuxtConfig({
     externals: {
       // @ts-expect-error: allow ist korrekt, aber in den Typen nicht bekannt
       allow: ['sharp'],
+    },
+  },
+
+  vite: {
+    server: {
+      allowedHosts: ['spielplan.cgoit.de'],
     },
   },
 

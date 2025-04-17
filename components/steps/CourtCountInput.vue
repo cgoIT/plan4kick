@@ -57,6 +57,8 @@ const { t } = useI18n();
 // Validation error message
 const errorMessage = ref('');
 
+useAutoFocusFirstInput();
+
 // Emit definition
 defineEmits(['prev', 'generate']);
 

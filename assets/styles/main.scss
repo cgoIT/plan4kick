@@ -202,7 +202,7 @@ button {
 
   &:disabled {
     background-color: var(--color-border);
-    color: var(--vt-c-text-light-2);
+    color: var(--color-text);
     cursor: not-allowed;
     pointer-events: none;
     opacity: 0.6;

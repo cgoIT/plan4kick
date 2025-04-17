@@ -1,10 +1,10 @@
 <template>
   <h1>Spielplan</h1>
-  <div v-if="plan">
+  <div v-if="planData.plan">
     <div class="tournament-bracket">
       <!-- Loop over Rounds -->
       <div
-        v-for="(round, roundIndex) in plan"
+        v-for="(round, roundIndex) in planData.plan"
         :key="'round-' + roundIndex"
         class="round"
       >
@@ -45,9 +45,13 @@
         <button @click="exportToExcel">
           Exportieren als Excel
         </button>
-        <button @click="$emit('share')">
-          Plan per Link teilen
-        </button>
+      </div>
+
+      <div class="mt-3">
+        <ShortLinkComponent
+          v-model="shortLink"
+          :url="longUrl"
+        />
       </div>
     </div>
   </div>
@@ -66,27 +70,53 @@
 
 <script setup lang="ts">
 import * as XLSX from 'xlsx';
+import ShortLinkComponent from './ShortLinkComponent.vue';
+import type { PlanData, Shortlink } from '~/utils/types/types';
 
 const props = defineProps({
-  plan: {
-    type: Array<Match[]>,
-    default: () => [],
+  data: {
+    type: Object as PropType<PlanData>,
+    required: true,
   },
 });
 
+// const shortlink = defineModel<Shortlink>('shortlink', { default: null });
+
+const planData = ref<PlanData>(props.data);
+const shortLink = ref<Shortlink>({ link: '' } as Shortlink);
+
 const { t } = useI18n();
 
-defineEmits(['reset', 'prev', 'share']);
+defineEmits(['reset', 'prev']);
+
+const longUrl = computed(() => createUrl(planData.value));
+
+// navigator.clipboard.writeText(shareLink);
+// alert(t('common.success_link_copied_to_clipboard'));
+// const planUrl = ref<string | null>(null);
+//
+// watch(
+//   [planData, shortlink],
+//   async () => {
+//     const data: SharedData = {
+//       planData: planData.value,
+//       shortlink: shortlink.value,
+//     };
+//     const sharedData = await getShareLink(data);
+//     planUrl.value = sharedData.link ?? null;
+//   },
+//   { immediate: true },
+// );
 
 const exportToExcel = () => {
-  if (!props.plan || props.plan.length === 0) {
+  if (!planData.value.plan || planData.value.plan.length === 0) {
     alert('Es gibt keinen Plan, der exportiert werden kann!');
     return;
   }
 
   // Convert plan into a 2D Array for Excel
   const worksheetData = [['Runde', 'Platz', 'Team 1', 'Team 2']];
-  props.plan.forEach((round, roundIndex) => {
+  planData.value.plan.forEach((round, roundIndex) => {
     round.forEach((match) => {
       worksheetData.push([
         `Runde ${roundIndex + 1}`,

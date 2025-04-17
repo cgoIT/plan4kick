@@ -38,6 +38,8 @@ const props = defineProps({
 
 const { t } = useI18n();
 
+useAutoFocusFirstInput();
+
 // Emit functions for navigation buttons
 defineEmits(['prev', 'next']);
 

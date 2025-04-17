@@ -22,5 +22,7 @@ const model = defineModel<number>({ default: 2 });
 
 const { t } = useI18n();
 
+useAutoFocusFirstInput();
+
 defineEmits(['next']);
 </script>

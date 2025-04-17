@@ -38,10 +38,10 @@
     <!-- Step 5 -->
     <tournament-plan
       v-if="step === 5"
-      :plan="matchPlan"
+      :data="planData"
+      @next="goToNextStep"
       @prev="goToPreviousStep"
       @reset="reset"
-      @share="sharePlanUrl"
     />
   </div>
 </template>
@@ -52,29 +52,32 @@ import CourtCountInput from './steps/CourtCountInput.vue';
 import TeamCountInput from './steps/TeamCountInput.vue';
 import TeamNamesInput from './steps/TeamNamesInput.vue';
 import TournamentPlan from './steps/TournamentPlan.vue';
-import { compressJson, decompressJson } from '~/utils/compress-lz';
-
-type AppData = {
-  numberOfTeams: number;
-  teamNames: string[];
-  conflictPairs: Pair[];
-  numberOfKleinfeldToreFelder: number;
-  numberOfMinitoreFelder: number;
-  onlyCompleteRounds: boolean;
-  plan: Array<Match[]>;
-  step: number;
-};
-
-const { t } = useI18n();
+import type { PlanData } from '~/utils/types/types';
+import { decompressJson } from '~/utils/compress-lz';
 
 const step = defineModel<number>('currentStep', { default: 1 });
-const numberOfTeams = ref<number>(0);
+const numberOfTeams = ref<number>(8);
 const teamNames = ref<Array<string>>([]);
 const conflictPairs = ref<Array<Pair>>([]);
-const numberOfKleinfeldToreFelder = ref<number>(0);
-const numberOfMinitoreFelder = ref<number>(0);
-const onlyCompleteRounds = ref<boolean>(false);
+const numberOfKleinfeldToreFelder = ref<number>(2);
+const numberOfMinitoreFelder = ref<number>(2);
+const onlyCompleteRounds = ref<boolean>(true);
 const matchPlan = ref<Array<Match[]>>([]);
+
+// Properties for shortened link
+// const shortlink = ref<Shortlink | undefined>();
+
+const planData = computed<PlanData>(() => {
+  return {
+    numberOfTeams: numberOfTeams.value,
+    teamNames: teamNames.value,
+    conflictPairs: conflictPairs.value,
+    numberOfKleinfeldToreFelder: numberOfKleinfeldToreFelder.value,
+    numberOfMinitoreFelder: numberOfMinitoreFelder.value,
+    onlyCompleteRounds: onlyCompleteRounds.value,
+    plan: matchPlan.value,
+  };
+});
 
 // Load the plan from the URL on component mount
 onMounted(() => {
@@ -88,6 +91,8 @@ onMounted(() => {
     onlyCompleteRounds.value = urlPlan.onlyCompleteRounds || false;
     matchPlan.value = urlPlan.plan || [];
     step.value = 5;
+
+    // shortlink.value = urlPlan.shortlink;
   }
 });
 
@@ -103,44 +108,14 @@ const generateTournament = () => {
   step.value++;
 };
 
-const sharePlanUrl = async () => {
-  const data = {
-    numberOfTeams: numberOfTeams.value,
-    teamNames: teamNames.value,
-    conflictPairs: conflictPairs.value,
-    numberOfKleinfeldToreFelder: numberOfKleinfeldToreFelder.value,
-    numberOfMinitoreFelder: numberOfMinitoreFelder.value,
-    onlyCompleteRounds: onlyCompleteRounds.value,
-    plan: matchPlan.value,
-  };
-
-  const compressedPlan = compressJson(data);
-  const shareableURL = `${window.location.origin}${window.location.pathname}?plan=${compressedPlan}`;
-
-  let linkToCopy = shareableURL;
-  try {
-    const { address } = await $fetch('/api/shorten', {
-      method: 'POST',
-      body: { targetUrl: shareableURL },
-    });
-    linkToCopy = address ?? shareableURL;
-  }
-  catch (error) {
-    console.error('Error while shortening URL:', error);
-  }
-
-  navigator.clipboard.writeText(linkToCopy);
-  alert(t('common.success_link_copied_to_clipboard'));
-};
-
-const loadPlanFromUrl = (): AppData | null => {
+const loadPlanFromUrl = (): PlanData | null => {
   const urlParams = new URLSearchParams(window.location.search);
-  const compressedPlan = urlParams.get('plan');
+  const compressedPlan = urlParams.get('d');
 
   if (compressedPlan) {
     try {
       // Decode Base64 data
-      return decompressJson(compressedPlan) as AppData;
+      return decompressJson(compressedPlan) as PlanData;
     }
     catch (e) {
       console.error('Invalid plan in URL:', e);
@@ -158,11 +133,11 @@ const goToPreviousStep = () => {
 };
 const reset = () => {
   step.value = 1;
-  numberOfTeams.value = 0;
+  numberOfTeams.value = 8;
   teamNames.value = [];
   conflictPairs.value = [];
-  numberOfKleinfeldToreFelder.value = 0;
-  numberOfMinitoreFelder.value = 0;
+  numberOfKleinfeldToreFelder.value = 2;
+  numberOfMinitoreFelder.value = 2;
   matchPlan.value = [];
 };
 </script>
