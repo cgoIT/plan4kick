@@ -1,0 +1,22 @@
+<testExecutions version="1">
+  <file path="tests/components/TournamentGenerator.spec.ts">
+
+  </file>
+  <file path="tests/components/steps/TeamCountInput.spec.ts">
+
+  </file>
+  <file path="tests/components/steps/TeamNamesInput.spec.ts">
+
+  </file>
+  <file path="tests/e2e/tournament-generation-flow.spec.ts">
+
+  </file>
+  <file path="tests/utils/spielplan-generator.spec.ts">
+    <testCase name="SpielplanGenerator - Pair - should create a pair with teams in alphabetical order" duration="11" />
+    <testCase name="SpielplanGenerator - Pair - should correctly check equality between pairs" duration="0" />
+    <testCase name="SpielplanGenerator - generate - should generate a valid tournament plan with no forbidden pairs" duration="1" />
+    <testCase name="SpielplanGenerator - generate - should respect forbidden pairs when generating a tournament plan" duration="0" />
+    <testCase name="SpielplanGenerator - generate - should generate a plan with the correct number of courts" duration="1" />
+    <testCase name="SpielplanGenerator - generate - should handle the case when nurVollstaendigeRunden is false" duration="0" />
+  </file>
+</testExecutions>

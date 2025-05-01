@@ -6,8 +6,9 @@
   >
     <label>Mannschaft {{ index + 1 }}: </label>
     <input
-      v-model="model[index]"
+      :value="model[index]"
       :placeholder="'Mannschaft ' + (index + 1)"
+      @input="updateTeamName(index, $event)"
       @keydown.enter="$emit('next')"
     >
   </div>
@@ -47,12 +48,14 @@ defineEmits(['prev', 'next']);
 watch(
   () => props.numberOfTeams,
   (newNumber) => {
-    while (model.value.length < newNumber) {
-      model.value.push(`Mannschaft ${model.value.length + 1}`);
+    const newArray = [...model.value];
+    while (newArray.length < newNumber) {
+      newArray.push(`Mannschaft ${newArray.length + 1}`);
     }
-    while (model.value.length > newNumber) {
-      model.value.pop();
+    while (newArray.length > newNumber) {
+      newArray.pop();
     }
+    model.value = newArray;
   },
   { immediate: true },
 );
@@ -61,4 +64,11 @@ watch(
 const areAllTeamNamesFilled = computed(() =>
   model.value.every((name: string) => name.trim() !== ''),
 );
+
+const updateTeamName = (index: number, event: Event) => {
+  const value = (event.target as HTMLInputElement).value;
+  const newArray = [...model.value];
+  newArray[index] = value;
+  model.value = newArray;
+};
 </script>
