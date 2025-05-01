@@ -51,7 +51,7 @@ watch(
 
 const copyToClipboard = async () => {
   try {
-    await navigator.clipboard.writeText(props.url);
+    await navigator.clipboard.writeText(model.value.link);
     copied.value = true;
     setTimeout(() => {
       copied.value = false;
