@@ -12,6 +12,8 @@
 </template>
 
 <script setup lang="ts">
+import type { Script } from '@unhead/schema';
+
 const config = useRuntimeConfig();
 
 const { t } = useI18n();
@@ -34,5 +36,18 @@ useHeadSafe({
     ? t('common.meta.pageTitle', { title: siteName })
     : t('common.meta.pageTitle')
   ),
+});
+
+const plausibleScript: Script = {
+  src: '/analytics/script.js',
+  async: true,
+  defer: true,
+};
+
+plausibleScript['data-domain'] = 'spielplan.svv10.de';
+plausibleScript['data-api'] = '/analytics/event';
+
+useHead({
+  script: [plausibleScript],
 });
 </script>
