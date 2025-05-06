@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.4](https://github.com/cgoIT/plan4kick/compare/v0.1.3...v0.1.4) (2025-05-06)
+
+
+### Bug Fixes
+
+* update favicon ([2f67fd4](https://github.com/cgoIT/plan4kick/commit/2f67fd413f23cb602306f6ce27d2aef7cdb2bd9f))
+
 ## [0.1.3](https://github.com/cgoIT/plan4kick/compare/v0.1.2...v0.1.3) (2025-05-06)
 
 
