@@ -27,6 +27,7 @@ jobs:
         with:
           node-version: '20'
 
+      # Step 4: Run release-please
       - name: Release Please
         uses: googleapis/release-please-action@v4
         with:
