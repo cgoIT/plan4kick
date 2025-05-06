@@ -1,0 +1,13 @@
+{
+  "include-v-in-tag": true,
+  "tag-separator": "@",
+  "packages": {
+    ".": {
+      "component": "plan4kick",
+      "release-type": "node",
+      "changelog-path": "CHANGELOG.md"
+    }
+  },
+  "bump-minor-pre-major": true,
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json"
+}
