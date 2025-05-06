@@ -3,7 +3,7 @@
   "private": true,
   "author": "Carsten Götzinger <carsten@plan4kick.de>",
   "homepage": "https://plan4kick.de",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "type": "module",
   "repository": {
     "type": "git",
