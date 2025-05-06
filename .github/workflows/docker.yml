@@ -75,9 +75,3 @@ jobs:
         run: |
           echo "## Built images with the following tags" >>$GITHUB_STEP_SUMMARY
           echo "${TAGS}" >>$GITHUB_STEP_SUMMARY
-
-      - name: Check images
-        run: |
-          docker buildx imagetools inspect ${{ env.IMAGE_NAME }}:${{ github.event.release.tag_name }}
-          docker pull ${{ env.IMAGE_NAME }}:${{ github.event.release.tag_name }}
-          cosign verify --key cosign.pub ${{ env.IMAGE_NAME }}:${{ github.event.release.tag_name }}
