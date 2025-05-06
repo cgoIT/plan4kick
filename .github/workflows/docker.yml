@@ -1,10 +1,12 @@
 name: Build and Sign Docker Image
 
 on:
-  workflow_run:
-    workflows: ["Build and Test"]
+  release:
     types:
-      - completed
+      - published
+
+env:
+  IMAGE_NAME: harbor.cgo-it.de/tools/plan4kick
 
 jobs:
   build-and-sign:
@@ -16,12 +18,27 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      - name: Docker meta
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          # list of Docker images to use as base name for tags
+          images: |
+            ${{ env.IMAGE_NAME }}
+          # generate Docker tags based on the following events/attributes
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=semver,pattern={{major}}
+            type=sha
+            type=raw,latest
+
       # Step 2: Set up Docker Buildx and Cosign
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v2
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v2
+        uses: docker/setup-buildx-action@v3
 
       - name: Install Cosign
         uses: sigstore/cosign-installer@main
@@ -36,22 +53,30 @@ jobs:
 
       # Step 4: Build and Push Multi-Architecture Image
       - name: Build and Push
-        run: |
-          docker buildx build --platform linux/amd64,linux/arm64 \
-            -t harbor.cgo-it.de/tools/spielplan-generator-nuxt:latest \
-            --push .
+        id: build-and-push
+        uses: docker/build-push-action@v6
+        with:
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
 
-      # Step 5: Sign Image with Cosign
-      - name: Sign Image with Cosign
-        run: |
-          cosign sign --yes --key env://COSIGN_KEY harbor.cgo-it.de/tools/spielplan-generator-nuxt:latest
-        shell: bash
+      - name: Sign container images with a key
+        uses: dodopizza/cosign-sign-push-action@0.0.7
+        with:
+          image-tags: ${{ steps.meta.outputs.tags }}
+          image-digest: ${{ steps.build-and-push.outputs.digest }}
+          cosign-private-key: ${{secrets.COSIGN_KEY}}
+          cosign-password: ${{ secrets.COSIGN_PASSWORD }}
+
+      - name: Output image tags
         env:
-          COSIGN_KEY: ${{secrets.COSIGN_KEY}}
-          COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
+          TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          echo "## Built images with the following tags" >>$GITHUB_STEP_SUMMARY
+          echo "${TAGS}" >>$GITHUB_STEP_SUMMARY
 
       - name: Check images
         run: |
-          docker buildx imagetools inspect harbor.cgo-it.de/tools/spielplan-generator-nuxt:latest
-          docker pull harbor.cgo-it.de/tools/spielplan-generator-nuxt:latest
-          cosign verify --key cosign.pub harbor.cgo-it.de/tools/spielplan-generator-nuxt:latest
+          docker buildx imagetools inspect ${{ env.IMAGE_NAME }}:${{ github.event.release.tag_name }}
+          docker pull ${{ env.IMAGE_NAME }}:${{ github.event.release.tag_name }}
+          cosign verify --key cosign.pub ${{ env.IMAGE_NAME }}:${{ github.event.release.tag_name }}
