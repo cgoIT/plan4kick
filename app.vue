@@ -44,7 +44,7 @@ const plausibleScript: Script = {
   defer: true,
 };
 
-plausibleScript['data-domain'] = 'spielplan.svv10.de';
+plausibleScript['data-domain'] = 'plan4kick.de';
 plausibleScript['data-api'] = '/analytics/event';
 
 useHead({

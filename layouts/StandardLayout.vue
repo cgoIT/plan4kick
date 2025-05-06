@@ -15,6 +15,32 @@
       </div>
     </header>
 
-    <slot />
+    <main>
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <nav class="footer-links">
+        <NuxtLink to="/impressum">Impressum</NuxtLink>
+        <span>&nbsp;|&nbsp;</span>
+        <NuxtLink to="/datenschutz">Datenschutz</NuxtLink>
+      </nav>
+    </footer>
   </div>
 </template>
+
+<script setup lang="ts">
+</script>
+
+<style scoped>
+.footer {
+  margin-top: 2rem;
+  padding: 1rem;
+  border-top: 1px solid #ccc;
+  text-align: center;
+}
+.footer-links a {
+  margin: 0 0.5rem;
+  text-decoration: none;
+}
+</style>
