@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.1.3](https://github.com/cgoIT/plan4kick/compare/v0.1.2...v0.1.3) (2025-05-06)
+
+
+### Bug Fixes
+
+* checkout tag instead of main branch ([67b71d9](https://github.com/cgoIT/plan4kick/commit/67b71d96618438197998a76fae53669234168d59))
+* don't check images ([504540a](https://github.com/cgoIT/plan4kick/commit/504540a5d3598eee1cb93fe7f12d8a2720c52dee))
+* don't include component in tag ([d37c5c7](https://github.com/cgoIT/plan4kick/commit/d37c5c7babc5c9b57ae7db1d52f5e347049652c8))
+* don't include v in tag ([560f36d](https://github.com/cgoIT/plan4kick/commit/560f36d05b141e21bd30c3bf35f66ce4e23c9aa6))
+* fix release-please ([e9e19d2](https://github.com/cgoIT/plan4kick/commit/e9e19d2de56df4d06a976407dc9b02484bc28674))
+* remove wrong if from docker.yml ([c854d31](https://github.com/cgoIT/plan4kick/commit/c854d3176f578707e6b98bcb281af1e5afd0b63e))
+* updated docker build ([2b63b95](https://github.com/cgoIT/plan4kick/commit/2b63b952fef1b26fe6cb982c397667b17c424fed))
+
 ## [0.1.2](https://github.com/cgoIT/plan4kick/compare/plan4kick@v0.1.1...plan4kick@v0.1.2) (2025-05-06)
 
 
