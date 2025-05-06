@@ -1,7 +1,7 @@
 {
   "common": {
     "meta": {
-      "pageTitle": "{title} - Spielplan Generator"
+      "siteName": "Plan4Kick"
     },
     "success_link_copied_to_clipboard": "Der Link wurde in die Zwischenablage kopiert.",
     "labels": {

@@ -1,6 +1,6 @@
 <template>
   <div>
-    <h1>Impressum</h1>
+    <h1>{{ t('title') }}</h1>
 
     <p>Angaben gemäß § 5 TMG:</p>
 
@@ -31,8 +31,23 @@
   </div>
 </template>
 
+<script setup lang="ts">
+const { t } = useI18n({
+  useScope: 'local',
+});
+
+useSeoMeta({
+  title: t('title'),
+});
+</script>
+
 <style scoped>
 h2 {
   margin-top: 1rem;
 }
 </style>
+
+<i18n lang="yaml">
+de:
+  title: "Impressum"
+</i18n>

@@ -8,6 +8,7 @@
 <template>
   <nuxt-layout name="standard-layout">
     <nuxt-page />
+    <div>Bla: {{ t('common.meta.siteName') }}</div>
   </nuxt-layout>
 </template>
 
@@ -27,15 +28,15 @@ const { t } = useI18n();
  * variables within the Nuxt config isn't an alternative, because those values are
  * statically replaced at build-time.
  */
-const baseURL = config.app.baseURL !== '/' ? config.app.baseURL : '';
 useHeadSafe({
-  link: [
-    { rel: 'icon', href: `${baseURL}/favicon.ico` },
-  ],
-  titleTemplate: (siteName: string | undefined) => ((siteName != null)
-    ? t('common.meta.pageTitle', { title: siteName })
-    : t('common.meta.pageTitle')
+  titleTemplate: (pageTitle: string | undefined) => ((pageTitle != null)
+    ? `${pageTitle} %separator %siteName`
+    : '%siteName'
   ),
+  templateParams: {
+    siteName: t('common.meta.siteName'),
+    separator: '-',
+  },
 });
 
 const plausibleScript: Script = {

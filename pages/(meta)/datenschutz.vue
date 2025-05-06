@@ -1,6 +1,6 @@
 <template>
   <div>
-    <h1>Datenschutzerklärung</h1>
+    <h1>{{ t('title') }}</h1>
 
     <p>
       Der Schutz Ihrer persönlichen Daten ist uns ein besonderes Anliegen.
@@ -18,7 +18,7 @@
     <h2>Zugriffsdaten / Server-Logfiles</h2>
     <p>
       Der Hosting-Provider dieser Website kann automatisch Informationen über Zugriffe auf die Seite erheben
-      (sogenannte Server-Logfiles). Diese beinhalten z. B. IP-Adresse, Uhrzeit des Zugriffs, verwendeter Browser
+      (sogenannte Server-Logfiles). Diese beinhalten z.B. IP-Adresse, Uhrzeit des Zugriffs, verwendeter Browser
       und Betriebssystem. Diese Daten dienen ausschließlich der technischen Absicherung und werden nicht zur
       Erstellung von Nutzerprofilen verwendet.
     </p>
@@ -41,7 +41,7 @@
 
     <h2>Kontaktaufnahme</h2>
     <p>
-      Bei Fragen zum Datenschutz wenden Sie sich bitte an die im <NuxtLink to="/impressum">Impressum</NuxtLink>
+      Bei Fragen zum Datenschutz wenden Sie sich bitte an die im <NuxtLink to="/(meta)/impressum">Impressum</NuxtLink>
       angegebenen Kontaktdaten.
     </p>
 
@@ -54,8 +54,23 @@
   </div>
 </template>
 
+<script setup lang="ts">
+const { t } = useI18n({
+  useScope: 'local',
+});
+
+useSeoMeta({
+  title: t('title'),
+});
+</script>
+
 <style scoped>
 h2 {
   margin-top: 1rem;
 }
 </style>
+
+<i18n lang="yaml">
+de:
+  title: "Datenschutzerklärung"
+</i18n>

@@ -23,7 +23,7 @@ export default defineNuxtConfig({
   app: {
     // Global page headers: https://v3.nuxtjs.org/api/configuration/nuxt.config#head
     head: {
-      title: 'Spielplan Generator',
+      title: 'Plan4Kick',
       htmlAttrs: { lang: 'de' },
       meta: [
         { charset: 'utf-8' },
