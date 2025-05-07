@@ -1,14 +1,19 @@
 <template>
   <div id="app">
     <header>
-      <nuxt-img
-        fit="inside"
-        alt="SVV logo"
-        class="logo"
-        src="/images/logo.png"
-        width="125"
-        height="125"
-      />
+      <nuxt-link
+        to="/"
+        class="no-hover"
+      >
+        <nuxt-img
+          fit="inside"
+          alt="SVV logo"
+          class="logo"
+          src="/images/logo.png"
+          width="125"
+          height="125"
+        />
+      </nuxt-link>
 
       <div class="wrapper">
         <welcome-component headline="Herzlich willkommen!" />
@@ -21,9 +26,9 @@
 
     <footer class="footer">
       <nav class="footer-links">
-        <NuxtLink to="/impressum">Impressum</NuxtLink>
+        <nuxt-link to="/impressum">Impressum</nuxt-link>
         <span>&nbsp;|&nbsp;</span>
-        <NuxtLink to="/datenschutz">Datenschutz</NuxtLink>
+        <nuxt-link to="/datenschutz">Datenschutz</nuxt-link>
       </nav>
     </footer>
   </div>

@@ -42,7 +42,7 @@ a,
   transition: 0.4s;
   padding: 3px;
 
-  &:hover {
+  &:hover:not(.no-hover) {
     background-color: var(--color-primary);
     color: var(--color-background);
     border-radius: 4px;

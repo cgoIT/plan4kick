@@ -8,47 +8,35 @@
 <template>
   <nuxt-layout name="standard-layout">
     <nuxt-page />
-    <div>Bla: {{ t('common.meta.siteName') }}</div>
   </nuxt-layout>
 </template>
 
 <script setup lang="ts">
-import type { Script } from '@unhead/schema';
-
-const config = useRuntimeConfig();
-
 const { t } = useI18n();
 
-/**
- * This is a replacement for the same configuration within the 'nuxt.config.ts'.
- *
- * This is necessary, because we want to use ENV variables within the definition,
- * but within the 'nuxt.config.ts' you cannot use the runtime-config, because the
- * Nuxt config needs to be initialized before it can be used. Using 'process.env'
- * variables within the Nuxt config isn't an alternative, because those values are
- * statically replaced at build-time.
- */
-useHeadSafe({
-  titleTemplate: (pageTitle: string | undefined) => ((pageTitle != null)
-    ? `${pageTitle} %separator %siteName`
-    : '%siteName'
-  ),
-  templateParams: {
-    siteName: t('common.meta.siteName'),
-    separator: '-',
-  },
-});
-
-const plausibleScript: Script = {
-  src: '/analytics/script.js',
-  async: true,
-  defer: true,
+const plausibleScript: {
+  'src': string;
+  'async': boolean;
+  'defer': boolean;
+  'data-domain': string;
+  'data-api': string;
+} = {
+  'src': '/analytics/script.js',
+  'async': true,
+  'defer': true,
+  'data-domain': 'plan4kick.de',
+  'data-api': '/analytics/event',
 };
-
-plausibleScript['data-domain'] = 'plan4kick.de';
-plausibleScript['data-api'] = '/analytics/event';
 
 useHead({
   script: [plausibleScript],
+  titleTemplate: (pageTitle: string | undefined) => ((pageTitle != null)
+    ? `${pageTitle} - ${t('common.meta.siteName')}`
+    : t('common.meta.siteName')),
+});
+
+useSeoMeta({
+  robots: 'index, follow',
+  ogImage: 'https://plan4kick.de/images/logo.png',
 });
 </script>

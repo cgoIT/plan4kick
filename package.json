@@ -14,7 +14,8 @@
   },
   "scripts": {
     "build": "nuxt build",
-    "dev": "nuxt dev --host --dotenv .env.local",
+    "dev": "nuxt dev --dotenv .env.local",
+    "dev:host": "nuxt dev --host --dotenv .env.local",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
