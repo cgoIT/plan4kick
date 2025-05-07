@@ -44,6 +44,7 @@
     "@types/luxon": "^3.6.2",
     "@types/node": "^22.14.1",
     "@unhead/schema": "^2.0.8",
+    "@vueuse/head": "^2.0.0",
     "eslint": "^9.0.0",
     "husky": "^9.1.7",
     "sass-embedded": "^1.86.3",
