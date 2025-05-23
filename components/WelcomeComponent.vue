@@ -4,20 +4,7 @@
       {{ headline }}
     </h1>
     <h3>
-      Spielplan Generator für U9 Turniere des
-      <a
-        class="white-space-nowrap"
-        href="https://svv10.de/"
-        target="_blank"
-        rel="noopener"
-      >SV Vorwärts Kleinostheim</a>
-      entwickelt von der
-      <a
-        class="white-space-nowrap"
-        href="https://cgo-it.de/"
-        target="_blank"
-        rel="noopener"
-      >cgo IT</a>.
+      Spielplan Generator für U9 Turniere.
     </h3>
   </div>
 </template>
