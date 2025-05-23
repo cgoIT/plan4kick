@@ -13,7 +13,7 @@
 
     <p>
       Kontakt:<br>
-      E-Mail: <a href="mailto:carsten.goetzinger@svv10.de">carsten.goetzinger@svv10.de</a>
+      E-Mail: <a href="mailto:kontakt@plan4kick.de">kontakt@plan4kick.de</a>
     </p>
 
     <h2>Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
