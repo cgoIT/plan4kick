@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.2.0](https://github.com/cgoIT/plan4kick/compare/v0.1.4...v0.2.0) (2025-05-23)
+
+
+### Features
+
+* add dynamic page title ([ce71a68](https://github.com/cgoIT/plan4kick/commit/ce71a684cfcfb06ad4c4fa3e1ad6ddb5481aa054))
+* fixed contact email ([831fdfe](https://github.com/cgoIT/plan4kick/commit/831fdfeeac33c65d1b496b4c00c81ac68ba68c73))
+* fixed intro text ([4976da6](https://github.com/cgoIT/plan4kick/commit/4976da6c2ae664e1cba820319e4082c90a79407d))
+
+
+### Bug Fixes
+
+* add missing library ([ff2685b](https://github.com/cgoIT/plan4kick/commit/ff2685bcdb714bbcb08f0be2540ca56c729327b0))
+* add some more localization ([e06acd0](https://github.com/cgoIT/plan4kick/commit/e06acd06940c2a3cef43e4d141b5b881e9ff5d3e))
+
 ## [0.1.4](https://github.com/cgoIT/plan4kick/compare/v0.1.3...v0.1.4) (2025-05-06)
 
 
