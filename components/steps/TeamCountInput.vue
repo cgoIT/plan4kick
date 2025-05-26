@@ -9,18 +9,10 @@
       @keydown.enter="$emit('next')"
     >
   </div>
-  <button
-    :disabled="model < 2"
-    @click="$emit('next')"
-  >
-    {{ t('common.labels.continue') }}
-  </button>
 </template>
 
 <script setup lang="ts">
 const model = defineModel<number>({ default: 2 });
-
-const { t } = useI18n();
 
 useAutoFocusFirstInput();
 

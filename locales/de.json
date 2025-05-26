@@ -7,6 +7,7 @@
     "labels": {
       "back": "Zurück",
       "continue": "Weiter",
+      "generate": "Spielplan generieren",
       "restart":  "Neu starten"
     }
   },

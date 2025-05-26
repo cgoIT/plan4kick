@@ -58,14 +58,6 @@
   <div v-else>
     <p>Plan konnte nicht berechnet werden.</p>
   </div>
-  <div class="button-group mt-3">
-    <button @click="$emit('prev')">
-      {{ t('common.labels.back') }}
-    </button>
-    <button @click="$emit('reset')">
-      {{ t('common.labels.restart') }}
-    </button>
-  </div>
 </template>
 
 <script setup lang="ts">
@@ -84,8 +76,6 @@ const props = defineProps({
 
 const planData = ref<PlanData>(props.data);
 const shortLink = ref<Shortlink>({ link: '' } as Shortlink);
-
-const { t } = useI18n();
 
 defineEmits(['reset', 'prev']);
 
