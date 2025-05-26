@@ -1,5 +1,5 @@
 <template>
-  <h1>{{ t('steps.conflicting_pairs.hl') }}</h1>
+  <h2>{{ t('steps.conflicting_pairs.hl') }}</h2>
   <div
     v-for="(pair, index) in model"
     :key="index"
@@ -51,17 +51,6 @@
     <button @click="addConflictPair">
       Paarung hinzufügen
     </button>
-    <div class="button-group">
-      <button @click="$emit('prev')">
-        {{ t('common.labels.back') }}
-      </button>
-      <button
-        :disabled="!areAllPairsValid"
-        @click="$emit('next')"
-      >
-        {{ t('common.labels.continue') }}
-      </button>
-    </div>
   </div>
 </template>
 

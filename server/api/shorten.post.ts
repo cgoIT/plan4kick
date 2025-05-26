@@ -1,5 +1,6 @@
 import Kutt from 'kutt';
 import type { H3Event } from 'h3';
+import { defineEventHandler, readBody } from 'h3';
 import type { Shortlink } from '~/utils/types/types';
 
 export default defineEventHandler(async (event: H3Event): Promise<Shortlink> => {

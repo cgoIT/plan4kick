@@ -1,5 +1,5 @@
 <template>
-  <h1>Teamnamen</h1>
+  <h2>Teamnamen</h2>
   <div
     v-for="(name, index) in model"
     :key="index"
@@ -10,17 +10,6 @@
       :placeholder="'Mannschaft ' + (index + 1)"
       @keydown.enter="$emit('next')"
     >
-  </div>
-  <div class="button-group">
-    <button @click="$emit('prev')">
-      {{ t('common.labels.back') }}
-    </button>
-    <button
-      :disabled="!areAllTeamNamesFilled"
-      @click="$emit('next')"
-    >
-      {{ t('common.labels.continue') }}
-    </button>
   </div>
 </template>
 

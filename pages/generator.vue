@@ -10,7 +10,7 @@
           <h1>Spielplan generieren</h1>
         </template>
         <template #content>
-          <div class="card flex justify-center">
+          <div class="card">
             <Stepper
               v-model:value="activeStep"
               class="basis-[50rem]"
@@ -39,7 +39,7 @@
                   v-slot="{ activateCallback }"
                   :value="1"
                 >
-                  <div class="flex flex-col">
+                  <div class="flex flex-col w-full">
                     <team-count-input
                       v-model="numberOfTeams"
                       @next="activateCallback(2)"
@@ -48,6 +48,7 @@
                   <div class="flex pt-6 justify-end">
                     <Button
                       :label="nextLabel?.toLocaleString()"
+                      severity="success"
                       icon="pi pi-arrow-right"
                       icon-pos="right"
                       @click="activateCallback(2)"
@@ -74,6 +75,7 @@
                     />
                     <Button
                       :label="nextLabel?.toLocaleString()"
+                      severity="success"
                       icon="pi pi-arrow-right"
                       icon-pos="right"
                       @click="activateCallback(3)"
@@ -100,6 +102,7 @@
                     />
                     <Button
                       :label="nextLabel?.toLocaleString()"
+                      severity="success"
                       icon="pi pi-arrow-right"
                       icon-pos="right"
                       @click="activateCallback(4)"
@@ -127,6 +130,7 @@
                     />
                     <Button
                       :label="generateLabel?.toLocaleString()"
+                      severity="success"
                       icon="pi pi-arrow-right"
                       icon-pos="right"
                       @click="generateTournament(activateCallback)"
@@ -169,11 +173,11 @@
 <script setup lang="ts">
 import type { PlanData } from '~/utils/types/types';
 import { decompressJson } from '~/utils/compress-lz';
-import TeamCountInput from '~/components/steps/TeamCountInput.vue';
-import TeamNamesInput from '~/components/steps/TeamNamesInput.vue';
-import ConflictPairSelector from '~/components/steps/ConflictPairSelector.vue';
-import CourtCountInput from '~/components/steps/CourtCountInput.vue';
-import TournamentPlan from '~/components/steps/TournamentPlan.vue';
+import TeamCountInput from '~/components/generator-steps/TeamCountInput.vue';
+import TeamNamesInput from '~/components/generator-steps/TeamNamesInput.vue';
+import ConflictPairSelector from '~/components/generator-steps/ConflictPairSelector.vue';
+import CourtCountInput from '~/components/generator-steps/CourtCountInput.vue';
+import TournamentPlan from '~/components/generator-steps/TournamentPlan.vue';
 
 const { t } = useI18n();
 

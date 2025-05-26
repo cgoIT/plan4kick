@@ -1,5 +1,5 @@
 <template>
-  <h1>Spielplan</h1>
+  <h2>Spielplan</h2>
   <div v-if="planData.plan">
     <div class="tournament-bracket">
       <!-- Loop over Rounds -->
@@ -48,7 +48,7 @@
       </div>
 
       <div class="mt-3">
-        <ShortLinkComponent
+        <short-link
           v-model="shortLink"
           :url="longUrl"
         />
@@ -62,7 +62,7 @@
 
 <script setup lang="ts">
 import * as XLSX from 'xlsx';
-import ShortLinkComponent from './ShortLinkComponent.vue';
+import ShortLink from '../short-link/ShortLink.vue';
 import type { PlanData, Shortlink } from '~/utils/types/types';
 
 const props = defineProps({

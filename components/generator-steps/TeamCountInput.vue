@@ -1,5 +1,5 @@
 <template>
-  <h1>Anzahl Teams</h1>
+  <h2>Anzahl Teams</h2>
   <div>
     <input
       v-model="model"

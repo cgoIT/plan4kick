@@ -13,6 +13,6 @@ useHead({
 
 useSeoMeta({
   robots: 'index, follow',
-  ogImage: 'https://plan4kick.de/images/logo.png',
+  ogImage: 'https://plan4kick.de/logo.svg',
 });
 </script>

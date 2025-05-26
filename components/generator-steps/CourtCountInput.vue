@@ -1,5 +1,5 @@
 <template>
-  <h1>{{ t('steps.court_count.hl') }}</h1>
+  <h2>{{ t('steps.court_count.hl') }}</h2>
   <div class="input-group">
     <label for="kleinfeldtoren">{{ t('steps.court_count.labels.anz_kleinfeldtore') }}</label>
     <input
@@ -34,17 +34,6 @@
   >
     {{ errorMessage }}
   </p>
-  <div class="button-group">
-    <button @click="$emit('prev')">
-      {{ t('common.labels.back') }}
-    </button>
-    <button
-      :disabled="anzKleinfeldtore + anzMinitore < 1"
-      @click="$emit('generate')"
-    >
-      {{ t('steps.court_count.labels.generate_button') }}
-    </button>
-  </div>
 </template>
 
 <script setup lang="ts">

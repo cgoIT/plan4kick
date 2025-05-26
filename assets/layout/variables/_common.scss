@@ -21,4 +21,7 @@
 
     --p-menubar-border-color: transparent;
     --p-menubar-gap: calc(var(--spacing) * 10);
+    --p-stepper-step-number-active-color: var(--red-color);
+    --p-stepper-step-title-active-color: var(--red-color);
+    --p-stepper-separator-active-background: var(--red-color);
 }
