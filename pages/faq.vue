@@ -27,7 +27,7 @@
                 <p class="m-0">
                   Im Unterschied zu allgemeinen Turnierplanungs-Tools wie "MeinTurnierplan.de" wurde dieses Tool speziell
                   für die Organisation von U9-Fußball5-Spieltagen entwickelt. Es sorgt dafür, dass alle teilnehmenden
-                  Mannschaften möglichst gleich oft auf den unterschiedlichen Feldtypen (z. B. mit Mini- und Kleinfeldtoren)
+                  Mannschaften möglichst gleich oft auf den unterschiedlichen Feldtypen (z.B. mit Mini- und Kleinfeldtoren)
                   eingesetzt werden – das sorgt für eine faire und ausgewogene Nutzung der Spielflächen.
                 </p>
                 <p class="m-0">
