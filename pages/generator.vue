@@ -236,7 +236,6 @@ const generateTournament = (cb: (value: number | string) => void) => {
     numberOfMinitoreFelder.value,
     onlyCompleteRounds.value,
   );
-  activeStep.value++;
 
   cb(5);
 };
