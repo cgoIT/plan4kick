@@ -1,56 +1,84 @@
 <template>
-  <h2>Teamnamen</h2>
-  <div
-    v-for="(name, index) in model"
-    :key="index"
-  >
-    <label>Mannschaft {{ index + 1 }}: </label>
-    <input
-      v-model="model[index]"
-      :placeholder="'Mannschaft ' + (index + 1)"
+  <div class="card">
+    <p class="font-semibold font-2xl">
+      Bitte erfasse die Namen der einzelnen Teams.
+    </p>
+    <message
+      v-if="error != null"
+      severity="error"
     >
+      {{ error }}
+    </message>
+    <div
+      v-for="(name, index) in teamNames"
+      :key="index"
+    >
+      <label>Mannschaft {{ index + 1 }}: </label>
+      <input-text
+        type="text"
+        :value="name"
+        :placeholder="'Mannschaft ' + (index + 1)"
+      />
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-// Define the v-model for team names
-import type { PlanData } from '~/utils/types/types';
+import { z } from 'zod';
+import type { GeneratorStepProps, PlanData } from '~/utils/types/types';
 
-const model = defineModel<Array<string>>({ default: [] });
+useAutoFocusFirstInput();
 
-// Accept `numberOfTeams` as a prop from the parent
-const props = defineProps({
-  numberOfTeams: {
-    type: Number,
-    default: () => 0,
-  },
-});
+const props = defineProps<GeneratorStepProps & {
+  data: PlanData;
+}>();
 const emit = defineEmits<{
   update: [Pick<PlanData, 'teamNames'>];
   valid: [];
   invalid: [];
 }>();
 
-const { t } = useI18n();
+const teamCount = ref<number>(props.data.numberOfTeams);
+const teamNames = ref<string[]>(props.data.teamNames);
+const error = ref<string | null>(null);
 
-useAutoFocusFirstInput();
+const schema = z.array(
+  z.string().min(1, { message: 'Bitte geben sie jeweils einen Mannschaftsnamen ein.' })
+    .nullable()
+    .refine(val => val !== null, {
+      message: 'Der Wert darf nicht NULL sein.',
+    }),
+).length(teamCount.value, {
+  message: `Du musst genau ${teamCount.value} Mannschaftsnamen eingeben.`,
+},
+);
+
+const validate = () => {
+  const result = schema.safeParse(teamNames.value);
+  if (result.success) {
+    emit('valid');
+    emit('update', { teamNames: teamNames.value });
+    error.value = null;
+  }
+  else {
+    emit('invalid');
+    error.value = result.error.issues[0].message;
+  }
+};
+
+watch(teamNames, validate);
 
 // Dynamically adjust the size of the team names array based on `numberOfTeams`
 watch(
-  () => props.numberOfTeams,
+  () => teamCount.value,
   (newNumber) => {
-    while (model.value.length < newNumber) {
-      model.value.push(`Mannschaft ${model.value.length + 1}`);
+    while (teamNames.value.length < newNumber) {
+      teamNames.value.push(`Mannschaft ${teamNames.value.length + 1}`);
     }
-    while (model.value.length > newNumber) {
-      model.value.pop();
+    while (teamNames.value.length > newNumber) {
+      teamNames.value.pop();
     }
   },
   { immediate: true },
-);
-
-// Computed property to ensure all team names are filled
-const areAllTeamNamesFilled = computed(() =>
-  model.value.every((name: string) => name.trim() !== ''),
 );
 </script>

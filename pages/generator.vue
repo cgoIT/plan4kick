@@ -56,6 +56,15 @@ const prevLabel = t('common.labels.back');
 const nextLabel = t('common.labels.continue');
 const generateLabel = t('common.labels.generate');
 const restartLabel = t('common.labels.restart');
+const defaultPlanData: PlanData = {
+  numberOfTeams: 8,
+  teamNames: [],
+  conflictPairs: [],
+  numberOfKleinfeldToreFelder: 2,
+  numberOfMinitoreFelder: 2,
+  onlyCompleteRounds: false,
+  plan: [],
+};
 
 const stepValid = (valid: boolean) => isStepValid.value = valid;
 
@@ -167,13 +176,7 @@ const stepItems = computed<GeneratorStepProps[]>(() => [
 ]);
 
 const formData = ref<PlanData>({
-  numberOfTeams: 0,
-  teamNames: [],
-  conflictPairs: [],
-  numberOfKleinfeldToreFelder: 0,
-  numberOfMinitoreFelder: 0,
-  onlyCompleteRounds: false,
-  plan: [],
+  ...defaultPlanData,
 });
 
 const stepProps = computed<GeneratorStepProps & {
@@ -200,16 +203,6 @@ function prevStep() {
     isStepValid.value = true;
   }
 }
-
-const defaultPlanData: PlanData = {
-  numberOfTeams: 0,
-  teamNames: [],
-  conflictPairs: [],
-  numberOfKleinfeldToreFelder: 0,
-  numberOfMinitoreFelder: 0,
-  onlyCompleteRounds: false,
-  plan: [],
-};
 
 // Load the plan from the URL on component mount
 onMounted(() => {

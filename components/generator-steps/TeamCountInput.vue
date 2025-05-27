@@ -3,12 +3,6 @@
     <p class="font-semibold font-2xl">
       Wie viele Mannschaften nehmen an dem Minifußball-Turnier teil?
     </p>
-    <input-number
-      v-model="count"
-      :min="1"
-      fluid
-      @input="validate"
-    />
     <message
       v-if="error != null"
       class="mt-2"
@@ -16,6 +10,12 @@
     >
       {{ error }}
     </message>
+    <input-number
+      v-model="count"
+      :min="1"
+      fluid
+      @input="validate"
+    />
   </div>
 </template>
 
@@ -34,7 +34,7 @@ const emit = defineEmits<{
   invalid: [];
 }>();
 
-const count = ref<number>(props.data?.numberOfTeams ?? 0);
+const count = ref<number>(props.data.numberOfTeams);
 const error = ref<string | null>(null);
 
 const schema = z.union([
