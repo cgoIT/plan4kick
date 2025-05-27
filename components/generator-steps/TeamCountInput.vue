@@ -1,59 +1,62 @@
 <template>
-  <p class="font-semibold font-2xl">
-    Wie viele Mannschaften nehmen an dem Minifußball-Turnier teil?
-  </p>
   <div class="card">
-    <Form
-      v-slot="$form"
-      v-model="model"
-      :resolver="resolver"
-      :initial-values="initialValues"
+    <p class="font-semibold font-2xl">
+      Wie viele Mannschaften nehmen an dem Minifußball-Turnier teil?
+    </p>
+    <input-number
+      v-model="count"
+      :min="1"
+      fluid
+      @input="validate"
+    />
+    <message
+      v-if="error != null"
+      class="mt-2"
+      severity="error"
     >
-      <input-number
-        name="teamCount"
-        placeholder="Anzahl der Mannschaften"
-        fluid
-        @submit="onFormSubmit"
-        @keydown.enter="onFormSubmit"
-      />
-      <message
-        v-if="$form.teamCount?.invalid"
-        severity="error"
-        size="small"
-        variant="simple"
-      >
-        {{ $form.teamCount.error?.message }}
-      </message>
-    </Form>
+      {{ error }}
+    </message>
   </div>
 </template>
 
 <script setup lang="ts">
-import { zodResolver } from '@primevue/forms/resolvers/zod';
 import { z } from 'zod';
-
-const model = defineModel<number>();
-
-defineEmits(['next']);
+import type { GeneratorStepProps, PlanData } from '~/utils/types/types';
 
 useAutoFocusFirstInput();
 
-const initialValues = ref({
-  teamCount: 2,
-});
-const resolver = ref(zodResolver(
-  z.object({
-    amount: z.union([
-      z.number()
-        .gt(1, { message: 'Die Anzahl der Mannschaften muss mind. 2 betragen.' })
-        .lt(32, { message: 'Die Anzahl der Mannschaften darf max. 32 betragen.' }),
-      z.literal(null)]).refine(val => val !== null, { message: 'Bitte gib die Anzahl der Mannschaften ein.' }),
-  }),
-));
+const props = defineProps<GeneratorStepProps & {
+  data: PlanData;
+}>();
+const emit = defineEmits<{
+  update: [Pick<PlanData, 'numberOfTeams'>];
+  valid: [];
+  invalid: [];
+}>();
 
-const onFormSubmit = ({ valid }) => {
-  if (valid) {
-    model.value = $form.teamCount.value;
+const count = ref<number>(props.data?.numberOfTeams ?? 0);
+const error = ref<string | null>(null);
+
+const schema = z.union([
+  z.number()
+    .gt(1, { message: 'Die Anzahl der Mannschaften muss mind. 2 betragen.' })
+    .lt(32, { message: 'Die Anzahl der Mannschaften darf max. 32 betragen.' }),
+  z.literal(null),
+]).refine(val => val !== null, { message: 'Bitte gib die Anzahl der Mannschaften ein.' })
+;
+
+const validate = () => {
+  const result = schema.safeParse(count.value);
+  if (result.success) {
+    emit('valid');
+    emit('update', { numberOfTeams: count.value });
+    error.value = null;
+  }
+  else {
+    emit('invalid');
+    error.value = result.error.issues[0].message;
   }
 };
+
+watch(count, validate);
 </script>

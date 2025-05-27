@@ -1,3 +1,5 @@
+import type { ButtonProps } from 'primevue';
+
 export interface SharedData {
   planData: PlanData;
   shortlink?: Shortlink;
@@ -17,4 +19,10 @@ export interface Shortlink {
   id?: string;
   address?: string;
   link: string;
+}
+
+export interface GeneratorStepProps {
+  label: string | undefined;
+  component: Component;
+  buttons: ButtonProps[];
 }

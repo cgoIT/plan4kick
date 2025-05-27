@@ -55,6 +55,8 @@
 </template>
 
 <script setup lang="ts">
+import type { PlanData } from '~/utils/types/types';
+
 const model = defineModel<Array<Pair>>({ default: [] });
 const props = defineProps({
   teamNames: {
@@ -62,12 +64,15 @@ const props = defineProps({
     default: () => [],
   },
 });
+const emit = defineEmits<{
+  update: [Pick<PlanData, 'conflictPairs'>];
+  valid: [];
+  invalid: [];
+}>();
 
 const { t } = useI18n();
 
 useAutoFocusFirstInput();
-
-defineEmits(['prev', 'next']);
 
 // Computed property, die die Verfügbarkeit von Teams für den zweiten Select dynamisch berechnet
 const availableTeamsForPair = (index: number, firstSelectedTeam?: string) => {

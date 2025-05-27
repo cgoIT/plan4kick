@@ -4,9 +4,9 @@
     <div class="tournament-bracket">
       <!-- Loop over Rounds -->
       <div
-        v-for="(round, roundIndex) in planData.plan"
-        :key="'round-' + roundIndex"
-        class="round"
+          v-for="(round, roundIndex) in planData.plan"
+          :key="'round-' + roundIndex"
+          class="round"
       >
         <!-- Round Title -->
         <h2 class="round-title">
@@ -15,17 +15,17 @@
 
         <!-- Loop over Matches of the Round -->
         <div
-          v-for="(match, matchIndex) in round"
-          :key="'match-' + matchIndex"
-          class="match"
+            v-for="(match, matchIndex) in round"
+            :key="'match-' + matchIndex"
+            class="match"
         >
           <!-- Court Info -->
           <div class="court">
             Platz: {{ match.court }}
           </div>
           <div
-            v-if="match.pair != null"
-            class="match-content"
+              v-if="match.pair != null"
+              class="match-content"
           >
             <!-- Teams -->
             <div class="team">
@@ -49,8 +49,8 @@
 
       <div class="mt-3">
         <short-link
-          v-model="shortLink"
-          :url="longUrl"
+            v-model="shortLink"
+            :url="longUrl"
         />
       </div>
     </div>
@@ -63,7 +63,7 @@
 <script setup lang="ts">
 import * as XLSX from 'xlsx';
 import ShortLink from '../short-link/ShortLink.vue';
-import type { PlanData, Shortlink } from '~/utils/types/types';
+import type {PlanData, Shortlink} from '~/utils/types/types';
 
 const props = defineProps({
   data: {
@@ -75,9 +75,13 @@ const props = defineProps({
 // const shortlink = defineModel<Shortlink>('shortlink', { default: null });
 
 const planData = ref<PlanData>(props.data);
-const shortLink = ref<Shortlink>({ link: '' } as Shortlink);
+const shortLink = ref<Shortlink>({link: ''} as Shortlink);
 
-defineEmits(['reset', 'prev']);
+const emit = defineEmits<{
+  update: [];
+  valid: [];
+  invalid: [];
+}>();
 
 const longUrl = computed(() => createUrl(planData.value));
 
@@ -153,6 +157,7 @@ h1 {
 .match {
   margin: 10px 0;
 }
+
 .match-content {
   display: flex;
   justify-content: space-between;

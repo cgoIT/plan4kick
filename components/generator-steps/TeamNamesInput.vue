@@ -8,13 +8,14 @@
     <input
       v-model="model[index]"
       :placeholder="'Mannschaft ' + (index + 1)"
-      @keydown.enter="$emit('next')"
     >
   </div>
 </template>
 
 <script setup lang="ts">
 // Define the v-model for team names
+import type { PlanData } from '~/utils/types/types';
+
 const model = defineModel<Array<string>>({ default: [] });
 
 // Accept `numberOfTeams` as a prop from the parent
@@ -24,13 +25,15 @@ const props = defineProps({
     default: () => 0,
   },
 });
+const emit = defineEmits<{
+  update: [Pick<PlanData, 'teamNames'>];
+  valid: [];
+  invalid: [];
+}>();
 
 const { t } = useI18n();
 
 useAutoFocusFirstInput();
-
-// Emit functions for navigation buttons
-defineEmits(['prev', 'next']);
 
 // Dynamically adjust the size of the team names array based on `numberOfTeams`
 watch(

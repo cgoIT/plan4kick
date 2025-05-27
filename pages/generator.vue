@@ -4,166 +4,34 @@
       <card
         :pt="{
           root: { class: 'p-6' },
+          footer: {
+            class: 'flex ' + (stepProps.buttons.length > 1 ? 'justify-between' : 'justify-end'),
+          },
         }"
       >
         <template #header>
           <h1>Spielplan generieren</h1>
         </template>
         <template #content>
-          <div class="card">
-            <Stepper
-              v-model:value="activeStep"
-              class="basis-[50rem]"
-              linear
-              @update:value="gotoStep"
-            >
-              <StepList>
-                <Step :value="1">
-                  {{ t('steps.team_count.name') }}
-                </Step>
-                <Step :value="2">
-                  {{ t('steps.team_names.name') }}
-                </Step>
-                <Step :value="3">
-                  {{ t('steps.conflicting_pairs.name') }}
-                </Step>
-                <Step :value="4">
-                  {{ t('steps.court_count.name') }}
-                </Step>
-                <Step :value="5">
-                  {{ t('steps.match_plan.name') }}
-                </Step>
-              </StepList>
-              <StepPanels>
-                <StepPanel
-                  v-slot="{ activateCallback }"
-                  :value="1"
-                >
-                  <div class="flex flex-col w-full">
-                    <team-count-input
-                      v-model="numberOfTeams"
-                      @next="activateCallback(2)"
-                    />
-                  </div>
-                  <div class="flex pt-6 justify-end">
-                    <Button
-                      :label="nextLabel?.toLocaleString()"
-                      severity="success"
-                      icon="pi pi-arrow-right"
-                      icon-pos="right"
-                      @click="activateCallback(2)"
-                    />
-                  </div>
-                </StepPanel>
-                <StepPanel
-                  v-slot="{ activateCallback }"
-                  :value="2"
-                >
-                  <div class="flex flex-col">
-                    <team-names-input
-                      v-model="teamNames"
-                      :number-of-teams="numberOfTeams"
-                      @next="activateCallback(3)"
-                    />
-                  </div>
-                  <div class="flex pt-6 justify-between">
-                    <Button
-                      :label="prevLabel?.toLocaleString()"
-                      severity="secondary"
-                      icon="pi pi-arrow-left"
-                      @click="activateCallback(1)"
-                    />
-                    <Button
-                      :label="nextLabel?.toLocaleString()"
-                      severity="success"
-                      icon="pi pi-arrow-right"
-                      icon-pos="right"
-                      @click="activateCallback(3)"
-                    />
-                  </div>
-                </StepPanel>
-                <StepPanel
-                  v-slot="{ activateCallback }"
-                  :value="3"
-                >
-                  <div class="flex flex-col">
-                    <conflict-pair-selector
-                      v-model="conflictPairs"
-                      :team-names="teamNames"
-                      @next="activateCallback(4)"
-                    />
-                  </div>
-                  <div class="flex pt-6 justify-between">
-                    <Button
-                      :label="prevLabel?.toLocaleString()"
-                      severity="secondary"
-                      icon="pi pi-arrow-left"
-                      @click="activateCallback(2)"
-                    />
-                    <Button
-                      :label="nextLabel?.toLocaleString()"
-                      severity="success"
-                      icon="pi pi-arrow-right"
-                      icon-pos="right"
-                      @click="activateCallback(4)"
-                    />
-                  </div>
-                </StepPanel>
-                <StepPanel
-                  v-slot="{ activateCallback }"
-                  :value="4"
-                >
-                  <div class="flex flex-col">
-                    <court-count-input
-                      v-model:anz-kleinfeldtore="numberOfKleinfeldToreFelder"
-                      v-model:anz-minitore="numberOfMinitoreFelder"
-                      v-model:nur-vollstaendige-runden="onlyCompleteRounds"
-                      @generate="generateTournament(activateCallback)"
-                    />
-                  </div>
-                  <div class="flex pt-6 justify-between">
-                    <Button
-                      :label="prevLabel?.toLocaleString()"
-                      severity="secondary"
-                      icon="pi pi-arrow-left"
-                      @click="activateCallback(3)"
-                    />
-                    <Button
-                      :label="generateLabel?.toLocaleString()"
-                      severity="success"
-                      icon="pi pi-arrow-right"
-                      icon-pos="right"
-                      @click="generateTournament(activateCallback)"
-                    />
-                  </div>
-                </StepPanel>
-                <StepPanel
-                  v-slot="{ activateCallback }"
-                  :value="5"
-                >
-                  <div class="flex flex-col h-48">
-                    <tournament-plan
-                      :data="planData"
-                      @reset="reset"
-                    />
-                  </div>
-                  <div class="flex pt-6 justify-between">
-                    <Button
-                      :label="prevLabel?.toLocaleString()"
-                      severity="secondary"
-                      icon="pi pi-arrow-left"
-                      @click="activateCallback(4)"
-                    />
-                    <Button
-                      :label="restartLabel?.toLocaleString()"
-                      severity="secondary"
-                      @click="reset"
-                    />
-                  </div>
-                </StepPanel>
-              </StepPanels>
-            </Stepper>
-          </div>
+          <Steps
+            :model="stepItems"
+            :active-index="activeStep"
+          />
+
+          <component
+            :is="stepProps.component"
+            v-bind="stepProps"
+            @update="onStepUpdate"
+            @valid="stepValid(true)"
+            @invalid="stepValid(false)"
+          />
+        </template>
+        <template #footer>
+          <Button
+            v-for="buttonProps in stepProps.buttons"
+            :key="buttonProps.label"
+            v-bind="buttonProps"
+          />
         </template>
       </card>
     </div>
@@ -171,7 +39,7 @@
 </template>
 
 <script setup lang="ts">
-import type { PlanData } from '~/utils/types/types';
+import type { GeneratorStepProps, PlanData } from '~/utils/types/types';
 import { decompressJson } from '~/utils/compress-lz';
 import TeamCountInput from '~/components/generator-steps/TeamCountInput.vue';
 import TeamNamesInput from '~/components/generator-steps/TeamNamesInput.vue';
@@ -181,64 +49,175 @@ import TournamentPlan from '~/components/generator-steps/TournamentPlan.vue';
 
 const { t } = useI18n();
 
-const activeStep = ref<number>(1);
-const numberOfTeams = ref<number>(8);
-const teamNames = ref<Array<string>>([]);
-const conflictPairs = ref<Array<Pair>>([]);
-const numberOfKleinfeldToreFelder = ref<number>(2);
-const numberOfMinitoreFelder = ref<number>(2);
-const onlyCompleteRounds = ref<boolean>(true);
-const matchPlan = ref<Array<Match[]>>([]);
+const activeStep = ref(0);
+const isStepValid = ref(false);
 
 const prevLabel = t('common.labels.back');
 const nextLabel = t('common.labels.continue');
 const generateLabel = t('common.labels.generate');
 const restartLabel = t('common.labels.restart');
 
-const gotoStep = (index: number) => {
-  activeStep.value = index;
+const stepValid = (valid: boolean) => isStepValid.value = valid;
+
+const generateTournament = () => {
+  const generator = new SpielplanGenerator();
+  formData.value.plan = generator.generate(
+    formData.value.teamNames,
+    formData.value.conflictPairs,
+    formData.value.numberOfKleinfeldToreFelder,
+    formData.value.numberOfMinitoreFelder,
+    formData.value.onlyCompleteRounds,
+  );
 };
-const planData = computed<PlanData>(() => {
-  return {
-    numberOfTeams: numberOfTeams.value,
-    teamNames: teamNames.value,
-    conflictPairs: conflictPairs.value,
-    numberOfKleinfeldToreFelder: numberOfKleinfeldToreFelder.value,
-    numberOfMinitoreFelder: numberOfMinitoreFelder.value,
-    onlyCompleteRounds: onlyCompleteRounds.value,
-    plan: matchPlan.value,
-  };
+
+const reset = () => {
+  formData.value = defaultPlanData;
+  activeStep.value = 0;
+  isStepValid.value = false;
+};
+
+const stepItems = computed<GeneratorStepProps[]>(() => [
+  {
+    label: t('steps.team_count.hl')?.toLocaleString(),
+    component: TeamCountInput,
+    buttons: [
+      {
+        label: nextLabel?.toLocaleString(),
+        severity: 'success',
+        icon: 'pi pi-arrow-right',
+        onClick: nextStep,
+        disabled: !isStepValid.value,
+      },
+    ],
+  },
+  {
+    label: t('steps.team_names.hl')?.toLocaleString(),
+    component: TeamNamesInput,
+    buttons: [
+      {
+        label: prevLabel?.toLocaleString(),
+        severity: 'secondary',
+        icon: 'pi pi-arrow-left',
+        onClick: prevStep,
+      },
+      {
+        label: nextLabel?.toLocaleString(),
+        severity: 'success',
+        icon: 'pi pi-arrow-right',
+        onClick: nextStep,
+        disabled: !isStepValid.value,
+      },
+    ],
+  },
+  {
+    label: t('steps.conflicting_pairs.hl')?.toLocaleString(),
+    component: ConflictPairSelector,
+    buttons: [
+      {
+        label: prevLabel?.toLocaleString(),
+        severity: 'secondary',
+        icon: 'pi pi-arrow-left',
+        onClick: prevStep,
+      },
+      {
+        label: nextLabel?.toLocaleString(),
+        severity: 'success',
+        icon: 'pi pi-arrow-right',
+        onClick: nextStep,
+        disabled: !isStepValid.value,
+      },
+    ],
+  },
+  {
+    label: t('steps.court_count.hl')?.toLocaleString(),
+    component: CourtCountInput,
+    buttons: [
+      {
+        label: prevLabel?.toLocaleString(),
+        severity: 'secondary',
+        icon: 'pi pi-arrow-left',
+        onClick: prevStep,
+      },
+      {
+        label: generateLabel?.toLocaleString(),
+        severity: 'success',
+        icon: 'pi pi-cog',
+        onClick: generateTournament,
+        disabled: !isStepValid.value,
+      },
+    ],
+  },
+  {
+    label: t('steps.match_plan.hl')?.toLocaleString(),
+    component: TournamentPlan,
+    buttons: [
+      {
+        label: prevLabel?.toLocaleString(),
+        severity: 'secondary',
+        icon: '',
+        onClick: prevStep,
+      },
+      {
+        label: restartLabel?.toLocaleString(),
+        severity: 'danger',
+        onClick: reset,
+      },
+    ],
+  },
+]);
+
+const formData = ref<PlanData>({
+  numberOfTeams: 0,
+  teamNames: [],
+  conflictPairs: [],
+  numberOfKleinfeldToreFelder: 0,
+  numberOfMinitoreFelder: 0,
+  onlyCompleteRounds: false,
+  plan: [],
 });
+
+const stepProps = computed<GeneratorStepProps & {
+  data: PlanData;
+}>(() => ({
+  ...stepItems.value[activeStep.value],
+  data: formData.value,
+}));
+
+function onStepUpdate(updatedData: Partial<PlanData>) {
+  formData.value = { ...formData.value, ...updatedData };
+}
+
+function nextStep() {
+  if (activeStep.value < stepItems.value.length - 1) {
+    activeStep.value++;
+    isStepValid.value = false;
+  }
+}
+
+function prevStep() {
+  if (activeStep.value > 0) {
+    activeStep.value--;
+    isStepValid.value = true;
+  }
+}
+
+const defaultPlanData: PlanData = {
+  numberOfTeams: 0,
+  teamNames: [],
+  conflictPairs: [],
+  numberOfKleinfeldToreFelder: 0,
+  numberOfMinitoreFelder: 0,
+  onlyCompleteRounds: false,
+  plan: [],
+};
 
 // Load the plan from the URL on component mount
 onMounted(() => {
   const urlPlan = loadPlanFromUrl(); // Get the plan data from the URL
   if (urlPlan) {
-    numberOfTeams.value = urlPlan.numberOfTeams || 0;
-    teamNames.value = urlPlan.teamNames || [];
-    conflictPairs.value = urlPlan.conflictPairs || [];
-    numberOfKleinfeldToreFelder.value = urlPlan.numberOfKleinfeldToreFelder || 0;
-    numberOfMinitoreFelder.value = urlPlan.numberOfMinitoreFelder || 0;
-    onlyCompleteRounds.value = urlPlan.onlyCompleteRounds || false;
-    matchPlan.value = urlPlan.plan || [];
-    activeStep.value = 5;
-
-    // shortlink.value = urlPlan.shortlink;
+    formData.value = urlPlan;
   }
 });
-
-const generateTournament = (cb: (value: number | string) => void) => {
-  const generator = new SpielplanGenerator();
-  matchPlan.value = generator.generate(
-    teamNames.value,
-    conflictPairs.value,
-    numberOfKleinfeldToreFelder.value,
-    numberOfMinitoreFelder.value,
-    onlyCompleteRounds.value,
-  );
-
-  cb(5);
-};
 
 const loadPlanFromUrl = (): PlanData | null => {
   const urlParams = new URLSearchParams(window.location.search);
@@ -247,23 +226,16 @@ const loadPlanFromUrl = (): PlanData | null => {
   if (compressedPlan) {
     try {
       // Decode Base64 data
-      return decompressJson(compressedPlan) as PlanData;
+      return {
+        ...defaultPlanData,
+        ...decompressJson(compressedPlan),
+      };
     }
     catch (e) {
       console.error('Invalid plan in URL:', e);
     }
   }
   return null;
-};
-
-const reset = () => {
-  activeStep.value = 1;
-  numberOfTeams.value = 8;
-  teamNames.value = [];
-  conflictPairs.value = [];
-  numberOfKleinfeldToreFelder.value = 2;
-  numberOfMinitoreFelder.value = 2;
-  matchPlan.value = [];
 };
 </script>
 

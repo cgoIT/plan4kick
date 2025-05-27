@@ -7,7 +7,6 @@
       v-model.number="anzKleinfeldtore"
       type="number"
       min="0"
-      @keydown.enter="$emit('generate')"
     >
   </div>
   <div class="input-group">
@@ -17,7 +16,6 @@
       v-model.number="anzMinitore"
       type="number"
       min="0"
-      @keydown.enter="$emit('generate')"
     >
   </div>
   <div class="input-group checkbox-group">
@@ -37,6 +35,8 @@
 </template>
 
 <script setup lang="ts">
+import type { PlanData } from '~/utils/types/types';
+
 const anzKleinfeldtore = defineModel<number>('anzKleinfeldtore', { default: 0 });
 const anzMinitore = defineModel<number>('anzMinitore', { default: 0 });
 const nurVollstaendigeRunden = defineModel<boolean>('nurVollstaendigeRunden', { default: false });
@@ -48,8 +48,11 @@ const errorMessage = ref('');
 
 useAutoFocusFirstInput();
 
-// Emit definition
-defineEmits(['prev', 'generate']);
+const emit = defineEmits<{
+  update: [Pick<PlanData, 'numberOfKleinfeldToreFelder' | 'numberOfMinitoreFelder'>];
+  valid: [];
+  invalid: [];
+}>();
 
 // Function to validate the total number of courts
 const validateCourts = () => {
