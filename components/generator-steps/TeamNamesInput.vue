@@ -12,13 +12,18 @@
     <div
       v-for="(name, index) in teamNames"
       :key="index"
+      class="mb-3"
     >
-      <label>Mannschaft {{ index + 1 }}: </label>
-      <input-text
-        type="text"
-        :value="name"
-        :placeholder="'Mannschaft ' + (index + 1)"
-      />
+      <ifta-label>
+        <input-text
+          type="text"
+          :name="`teamName[${index}]`"
+          :value="name"
+          :placeholder="'Mannschaft ' + (index + 1)"
+          fluid
+        />
+        <label class="mr-3">Mannschaft {{ index + 1 }}:</label>
+      </ifta-label>
     </div>
   </div>
 </template>
@@ -73,7 +78,7 @@ watch(
   () => teamCount.value,
   (newNumber) => {
     while (teamNames.value.length < newNumber) {
-      teamNames.value.push(`Mannschaft ${teamNames.value.length + 1}`);
+      teamNames.value.push('');
     }
     while (teamNames.value.length > newNumber) {
       teamNames.value.pop();

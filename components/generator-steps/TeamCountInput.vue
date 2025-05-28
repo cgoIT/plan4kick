@@ -5,7 +5,7 @@
     </p>
     <message
       v-if="error != null"
-      class="mt-2"
+      class="mb-2"
       severity="error"
     >
       {{ error }}
@@ -58,5 +58,5 @@ const validate = () => {
   }
 };
 
-watch(count, validate);
+watch(count, validate, { immediate: true });
 </script>

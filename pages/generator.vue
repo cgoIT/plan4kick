@@ -13,18 +13,27 @@
           <h1>Spielplan generieren</h1>
         </template>
         <template #content>
-          <Steps
-            :model="stepItems"
-            :active-index="activeStep"
-          />
-
-          <component
-            :is="stepProps.component"
-            v-bind="stepProps"
-            @update="onStepUpdate"
-            @valid="stepValid(true)"
-            @invalid="stepValid(false)"
-          />
+          <stepper
+            :value="activeStep"
+            linear
+          >
+            <step-item
+              v-for="(step, index) in stepItems"
+              :key="index"
+              :value="index + 1"
+            >
+              <step>{{ step.label }}</step>
+              <step-panel>
+                <component
+                  :is="step.component"
+                  v-bind="stepProps"
+                  @update="onStepUpdate"
+                  @valid="stepValid(true)"
+                  @invalid="stepValid(false)"
+                />
+              </step-panel>
+            </step-item>
+          </stepper>
         </template>
         <template #footer>
           <Button
@@ -49,7 +58,7 @@ import TournamentPlan from '~/components/generator-steps/TournamentPlan.vue';
 
 const { t } = useI18n();
 
-const activeStep = ref(0);
+const activeStep = ref(1);
 const isStepValid = ref(false);
 
 const prevLabel = t('common.labels.back');
@@ -81,7 +90,7 @@ const generateTournament = () => {
 
 const reset = () => {
   formData.value = defaultPlanData;
-  activeStep.value = 0;
+  activeStep.value = 1;
   isStepValid.value = false;
 };
 
@@ -191,14 +200,14 @@ function onStepUpdate(updatedData: Partial<PlanData>) {
 }
 
 function nextStep() {
-  if (activeStep.value < stepItems.value.length - 1) {
+  if (activeStep.value < stepItems.value.length) {
     activeStep.value++;
     isStepValid.value = false;
   }
 }
 
 function prevStep() {
-  if (activeStep.value > 0) {
+  if (activeStep.value > 1) {
     activeStep.value--;
     isStepValid.value = true;
   }
