@@ -49,8 +49,7 @@
 
 <script setup lang="ts">
 import * as XLSX from 'xlsx';
-import type { GeneratorStepProps, PlanData } from '~/utils/types/types';
-import { decompressJson } from '~/utils/compress-lz';
+import type { GeneratorStepProps, PlanData } from '~/utils/types';
 import TeamCountInput from '~/components/generator-steps/TeamCountInput.vue';
 import TeamNamesInput from '~/components/generator-steps/TeamNamesInput.vue';
 import ConflictPairSelector from '~/components/generator-steps/ConflictPairSelector.vue';
@@ -67,6 +66,8 @@ const isStepValid = ref<Record<number, boolean>>({
   4: false,
 });
 const toast = useToast();
+const { decompressJson } = useCompress();
+const { generate } = useSpielplanGenerator();
 
 const prevLabel = t('common.labels.back');
 const nextLabel = t('common.labels.continue');
@@ -83,8 +84,7 @@ const defaultPlanData: PlanData = {
 };
 
 const generateTournament = () => {
-  const generator = new SpielplanGenerator();
-  formData.value.plan = generator.generate(
+  formData.value.plan = generate(
     formData.value.teamNames,
     formData.value.conflictPairs,
     formData.value.numberOfKleinfeldToreFelder,

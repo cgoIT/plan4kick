@@ -25,7 +25,7 @@
 </template>
 
 <script setup lang="ts">
-import type { GeneratorStepProps, PlanData } from '~/utils/types/types';
+import type { GeneratorStepProps, PlanData } from '~/utils/types';
 
 useAutoFocusFirstInput();
 

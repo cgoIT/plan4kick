@@ -71,9 +71,10 @@
 </template>
 
 <script setup lang="ts">
-import type { GeneratorStepProps, PlanData } from '~/utils/types/types';
+import type { GeneratorStepProps, PlanData } from '~/utils/types';
 import LinkWithCopy from '~/components/common/link/LinkWithCopy.vue';
 import ShortLinkDialog from '~/components/app/ShortLinkDialog.vue';
+import type { Match } from '~/composables/useSpielplanGenerator';
 
 const props = defineProps<GeneratorStepProps & {
   data: PlanData;

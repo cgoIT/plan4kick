@@ -1,4 +1,6 @@
-import type { PlanData, Shortlink } from '~/utils/types/types';
+import type { PlanData, Shortlink } from '~/utils/types';
+
+const { compressJson } = useCompress();
 
 async function shortenUrl(url: string, shortLink?: Shortlink): Promise<Shortlink> {
   const body: {

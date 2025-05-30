@@ -4,7 +4,7 @@
 
 <script setup lang="ts">
 import LinkWithCopy from '~/components/common/link/LinkWithCopy.vue';
-import type { Shortlink } from '~/utils/types/types';
+import type { Shortlink } from '~/utils/types';
 
 const props = defineProps<{
   url: string;
