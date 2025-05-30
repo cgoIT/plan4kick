@@ -69,6 +69,10 @@ const toast = useToast();
 const { decompressJson } = useCompress();
 const { generate } = useSpielplanGenerator();
 
+useSeoMeta({
+  title: 'Spielplan generieren',
+});
+
 const prevLabel = t('common.labels.back');
 const nextLabel = t('common.labels.continue');
 const generateLabel = t('common.labels.generate');
@@ -84,6 +88,8 @@ const defaultPlanData: PlanData = {
 };
 
 const generateTournament = () => {
+  useTrackEvent('Spielplan Generator: Generate');
+
   formData.value.plan = generate(
     formData.value.teamNames,
     formData.value.conflictPairs,
@@ -139,6 +145,8 @@ const exportToExcel = () => {
 
   // Write the file and trigger a download
   XLSX.writeFile(workbook, 'Spielplan.xlsx');
+
+  useTrackEvent('Spielplan Generator: Export');
 };
 
 const stepItems = computed<GeneratorStepProps[]>(() => [
@@ -249,12 +257,24 @@ function onStepUpdate(updatedData: Partial<PlanData>) {
 
 function nextStep() {
   if (activeStep.value < stepItems.value.length) {
+    useTrackEvent('Spielplan Generator: Weiter', {
+      props: {
+        fromStep: stepItems.value[activeStep.value - 1]?.label ?? activeStep.value,
+        toStep: stepItems.value[activeStep.value]?.label ?? activeStep.value + 1,
+      },
+    });
     activeStep.value++;
   }
 }
 
 function prevStep() {
   if (activeStep.value > 1) {
+    useTrackEvent('Spielplan Generator: Zurück', {
+      props: {
+        fromStep: stepItems.value[activeStep.value - 1]?.label ?? activeStep.value,
+        toStep: stepItems.value[activeStep.value - 2]?.label ?? activeStep.value - 1,
+      },
+    });
     activeStep.value--;
   }
 }

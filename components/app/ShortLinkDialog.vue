@@ -80,7 +80,10 @@ const showShortLink = ref<boolean>(false);
 
 const longUrl = ref<string>(props.url);
 
-const generate = () => showShortLink.value = true;
+const generate = () => {
+  useTrackEvent('Spielplan Generator: Shortlink');
+  showShortLink.value = true;
+};
 const hide = () => {
   accepted.value = false;
   showShortLink.value = false;
