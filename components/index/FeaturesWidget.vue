@@ -32,8 +32,10 @@
             class="text-gray-900 sm:line-height-2 md:line-height-4 lg:text-2xl mt-6"
             style="max-width: 800px"
           >
-            “Ich habe selbst lange nach einem geeigneten Tool gesucht, um unsere Spieltage einfach und schnell planen zu können.
-            Leider habe ich nie das richtige gefunden. Entweder fehlte eine passende Funktion oder es war nicht kostenlos. Nach
+            “Ich habe selbst lange nach einem geeigneten Tool gesucht, um unsere Spieltage einfach und schnell planen zu
+            können.
+            Leider habe ich nie das richtige gefunden. Entweder fehlte eine passende Funktion oder es war nicht
+            kostenlos. Nach
             einigem Suchen ist dann nach und nach die Idee gereift dieses Tool hier zu entwickeln.”
           </p>
           <nuxt-img

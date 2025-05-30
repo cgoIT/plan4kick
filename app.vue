@@ -1,10 +1,17 @@
 <template>
   <NuxtLayout>
-    <NuxtPage />
+    <NuxtErrorBoundary>
+      <NuxtPage />
+      <template #error="{ error }">
+        <ErrorDisplay :error="error" />
+      </template>
+    </NuxtErrorBoundary>
   </NuxtLayout>
 </template>
 
 <script setup lang="ts">
+import ErrorDisplay from '~/components/common/error/ErrorDisplay.vue';
+
 useHead({
   titleTemplate: (titleChunk) => {
     return titleChunk ? `${titleChunk} - Plan4Kick` : 'Plan4Kick';

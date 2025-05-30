@@ -13,6 +13,6 @@
 </template>
 
 <script setup lang="ts">
-import WelcomeWidget from '~/components/dashboard/WelcomeWidget.vue';
-import FeaturesWidget from '~/components/dashboard/FeaturesWidget.vue';
+import WelcomeWidget from '~/components/index/WelcomeWidget.vue';
+import FeaturesWidget from '~/components/index/FeaturesWidget.vue';
 </script>
