@@ -69,6 +69,7 @@
     "nuxt-security": "2.2.0",
     "nuxt-typed-router": "3.8.0",
     "prettier": "^3.5.3",
+    "rollup-plugin-visualizer": "^6.0.1",
     "sass-embedded": "^1.88.0",
     "typescript": "^5.8.3",
     "vue-tsc": "^2.2.10"

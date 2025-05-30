@@ -4,6 +4,7 @@
 .nuxt
 .nitro
 .cache
+stats.html
 dist
 
 # Node dependencies

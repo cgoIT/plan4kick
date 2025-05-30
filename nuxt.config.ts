@@ -1,6 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import { readFileSync } from 'fs';
 import tailwindcss from '@tailwindcss/vite';
+import { visualizer } from 'rollup-plugin-visualizer';
 
 const pkg = JSON.parse(readFileSync('./package.json', 'utf-8'));
 
@@ -75,8 +76,14 @@ export default defineNuxtConfig({
     server: {
       allowedHosts: ['spielplan.cgoit.de', 'plan4kick.de'],
     },
+    build: {
+      chunkSizeWarningLimit: 600,
+    },
     plugins: [
       tailwindcss(),
+      visualizer({
+        filename: './stats.html', // Outputs the analysis to stats.html
+      }),
       {
         apply: 'build',
         name: 'vite-plugin-ignore-sourcemap-warnings',
