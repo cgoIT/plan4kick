@@ -1,5 +1,29 @@
 # Changelog
 
+## [1.0.0](https://github.com/cgoIT/plan4kick/compare/v0.2.0...v1.0.0) (2025-05-30)
+
+
+### Features
+
+* add tracking events ([dfc1bfa](https://github.com/cgoIT/plan4kick/commit/dfc1bfa4e799a40cd8cb0bf78e004123566c2956))
+* change layout and use primevue ([5abbbb2](https://github.com/cgoIT/plan4kick/commit/5abbbb212822b257bdc2885708cf18f567fb921e))
+* load saved plan from url on index and generator page ([185553d](https://github.com/cgoIT/plan4kick/commit/185553db741819252119ae5e59a6e1cf148b0b24))
+* plan4kick uses now primevue components ([392e03e](https://github.com/cgoIT/plan4kick/commit/392e03ee6472feb7c11f074aeec656a21487bfba))
+* show short link only after license accepted ([3ce5b66](https://github.com/cgoIT/plan4kick/commit/3ce5b66f40b4e3b2b679c836de8f86ea2cb1be6f))
+* use composables for spielplan generator, json compress and link tools ([8cdb3b2](https://github.com/cgoIT/plan4kick/commit/8cdb3b2e5f987e3745479a49c082a9d75a0b23c3))
+
+
+### Bug Fixes
+
+* dynamically import DefaultLayout in error.vue ([90b079e](https://github.com/cgoIT/plan4kick/commit/90b079e1385d0a5ba1964bad24abb7337082621b))
+* lint errors ([fee28ab](https://github.com/cgoIT/plan4kick/commit/fee28ab600f65bbcd58ad2bec316807c3e6833de))
+* optimize display conflict pairs on smaller screens ([5538277](https://github.com/cgoIT/plan4kick/commit/55382774a4f61b486aa8c4dec9aba9ff19028d27))
+
+
+### Build System
+
+* increase heap space for build ([02bfa16](https://github.com/cgoIT/plan4kick/commit/02bfa16059590d5c0acbd31cd5dbc4bf594e9d6a))
+
 ## [0.2.0](https://github.com/cgoIT/plan4kick/compare/v0.1.4...v0.2.0) (2025-05-23)
 
 
