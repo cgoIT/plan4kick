@@ -16,28 +16,31 @@
     <div
       v-for="(pair, index) in pairs"
       :key="index"
-      class="flex items-center gap-2 mb-2"
+      class="flex flex-col gap-4 md:flex-row md:items-center md:gap-2 p-2 md:p-0 mb-2 md:border-none border border-gray-300"
     >
       <dropdown
         v-model="pair.team1"
         :options="getAvailableTeams(index, 'A')"
         placeholder="Team 1"
-        class="w-1/3"
+        class="w-full md:w-5/12"
       />
-      <dropdown
-        v-model="pair.team2"
-        :options="getAvailableTeams(index, 'B')"
-        :disabled="!pair.team1"
-        placeholder="Team 2"
-        class="w-1/3"
-        @change="onChange"
-      />
+      <div class="flex flex-col md:flex-row justify-between items-center w-full md:w-7/12 gap-4">
+        <dropdown
+          v-model="pair.team2"
+          :options="getAvailableTeams(index, 'B')"
+          :disabled="!pair.team1"
+          placeholder="Team 2"
+          class="w-full md:w-2/3"
+          @change="onChange"
+        />
 
-      <p-button
-        icon="pi pi-minus"
-        severity="danger"
-        @click="remove(index)"
-      />
+        <p-button
+          icon="pi pi-minus"
+          severity="danger"
+          class="self-center md:self-auto"
+          @click="remove(index)"
+        />
+      </div>
     </div>
     <p-button
       label="Paarung hinzufügen"
