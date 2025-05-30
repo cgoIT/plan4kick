@@ -264,6 +264,7 @@ onMounted(() => {
   const urlPlan = loadPlanFromUrl(); // Get the plan data from the URL
   if (urlPlan) {
     formData.value = urlPlan;
+    activeStep.value = stepItems.value.length;
   }
 });
 
@@ -280,6 +281,13 @@ const loadPlanFromUrl = (): PlanData | null => {
       };
     }
     catch (e) {
+      const errorMessage = e instanceof Error ? e.message : 'Unbekannter Fehler';
+      toast.add({
+        severity: 'error',
+        summary: 'Fehler beim Laden des Spielplans',
+        detail: `Der Spielplan konnte nicht geladen werden (${errorMessage}).`,
+        life: 5000,
+      });
       console.error('Invalid plan in URL:', e);
     }
   }

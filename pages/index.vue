@@ -15,4 +15,21 @@
 <script setup lang="ts">
 import WelcomeWidget from '~/components/index/WelcomeWidget.vue';
 import FeaturesWidget from '~/components/index/FeaturesWidget.vue';
+
+onMounted(() => {
+  checkPlanParamInUrl();
+});
+
+const checkPlanParamInUrl = (): void => {
+  const urlParams = new URLSearchParams(window.location.search);
+  const compressedPlan = urlParams.get('d');
+
+  if (compressedPlan) {
+    const router = useRouter();
+    router.push({
+      path: '/generator',
+      query: { d: compressedPlan },
+    });
+  }
+};
 </script>
