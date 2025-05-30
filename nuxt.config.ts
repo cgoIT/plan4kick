@@ -149,8 +149,8 @@ export default defineNuxtConfig({
       name: ({ name }) => {
         switch (name) {
           case 'Button':
-            return `P${name}`;
           case 'Select':
+          case 'Dialog':
             return `P${name}`;
           default:
             return name;

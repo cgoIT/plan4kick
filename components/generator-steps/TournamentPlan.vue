@@ -8,9 +8,9 @@
       <div class="grid lg:grid-cols-3 gap-6">
         <!-- Loop over Rounds -->
         <card
-            v-for="(round, roundIndex) in tournamentPlan"
-            :key="roundIndex"
-            :pt="{
+          v-for="(round, roundIndex) in tournamentPlan"
+          :key="roundIndex"
+          :pt="{
             root: { class: 'p-4' },
             header: { class: 'font-bold text-2xl' },
             content: { class: 'grid gap-3' },
@@ -23,8 +23,8 @@
           <template #content>
             <!-- Loop over Matches of the Round -->
             <div
-                v-for="(match, matchIndex) in round"
-                :key="matchIndex"
+              v-for="(match, matchIndex) in round"
+              :key="matchIndex"
             >
               <div>
                 <!-- Court Info -->
@@ -32,8 +32,8 @@
                   Platz {{ match.court }}
                 </div>
                 <div
-                    v-if="match.pair != null"
-                    class="flex col-span-12"
+                  v-if="match.pair != null"
+                  class="flex col-span-12"
                 >
                   {{ match.pair.team1 }} - {{ match.pair.team2 }}
                 </div>
@@ -44,20 +44,25 @@
       </div>
       <div class="mt-6">
         <p-button
-            label="Exportieren als Excel"
-            severity="success"
-            @click="emit('export')"
-            class="mb-6"
+          label="Exportieren als Excel"
+          severity="success"
+          class="mb-6"
+          @click="exportToExcel"
         />
-        <short-link
-            v-model="shortLink"
+        <div class="link">
+          <link-with-copy
             :url="longUrl"
+          />
+        </div>
+        <div />
+        <short-link-dialog
+          :url="longUrl"
         />
       </div>
     </div>
     <div v-else>
       <message
-          severity="error"
+        severity="error"
       >
         Es konnte leider kein Plan berechnet werden.
       </message>
@@ -66,43 +71,31 @@
 </template>
 
 <script setup lang="ts">
-import ShortLink from '../short-link/ShortLink.vue';
-import type {GeneratorStepProps, PlanData, Shortlink} from '~/utils/types/types';
+import type { GeneratorStepProps, PlanData } from '~/utils/types/types';
+import LinkWithCopy from '~/components/common/link/LinkWithCopy.vue';
+import ShortLinkDialog from '~/components/app/ShortLinkDialog.vue';
 
 const props = defineProps<GeneratorStepProps & {
   data: PlanData;
 }>();
 
 const tournamentPlan = ref<Match[][]>(props.data.plan);
-const shortLink = ref<Shortlink>({link: ''} as Shortlink);
 
 const emit = defineEmits<{
   export: [];
 }>();
 
+const { createUrl } = useLinkTools();
+
 const longUrl = computed(() => createUrl(props.data));
 
-// navigator.clipboard.writeText(shareLink);
-// alert(t('common.success_link_copied_to_clipboard'));
-// const planUrl = ref<string | null>(null);
-//
-// watch(
-//   [planData, shortlink],
-//   async () => {
-//     const data: SharedData = {
-//       planData: planData.value,
-//       shortlink: shortlink.value,
-//     };
-//     const sharedData = await getShareLink(data);
-//     planUrl.value = sharedData.link ?? null;
-//   },
-//   { immediate: true },
-// );
-
-const exportToExcel = () => {
-  emit('export');
-};
+const exportToExcel = () => emit('export');
 </script>
 
 <style scoped lang="scss">
+.link {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 </style>
