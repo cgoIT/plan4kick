@@ -3,16 +3,16 @@ name: Build and Test
 on:
   # Trigger the workflow on pushes and pull requests
   push:
-    branches: [main]
+    branches: [ main ]
   pull_request:
-    branches: [main]
+    branches: [ main ]
 
 jobs:
   build:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [18, 20, 22] # Define the Node versions to test
+        node-version: [ 18, 20, 22 ] # Define the Node versions to test
 
     steps:
       # Step 1: Check out the code
@@ -37,3 +37,5 @@ jobs:
       # Step 5: Build the project
       - name: Run build script
         run: pnpm run build
+        env:
+          NODE_OPTIONS: "--max-old-space-size=4096"
