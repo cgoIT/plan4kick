@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.1](https://github.com/cgoIT/plan4kick/compare/v1.0.0...v1.0.1) (2025-05-30)
+
+
+### Bug Fixes
+
+* increase heap space for docker build ([65030d2](https://github.com/cgoIT/plan4kick/commit/65030d249c33da596784e2d9ad6142acae09e324))
+* increase heap space for docker build ([9edba52](https://github.com/cgoIT/plan4kick/commit/9edba5258cb8b66e0865472c574e5f4f6593bd34))
+
 ## [1.0.0](https://github.com/cgoIT/plan4kick/compare/v0.2.0...v1.0.0) (2025-05-30)
 
 
