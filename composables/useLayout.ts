@@ -18,7 +18,7 @@ const layoutState = reactive<{
   menuHoverActive: false,
 });
 
-export function useLayout() {
+export const useLayout = () => {
   const toggleDarkMode = () => {
     if (!document.startViewTransition) {
       executeDarkModeToggle();
@@ -47,4 +47,4 @@ export function useLayout() {
     getSurface,
     toggleDarkMode,
   };
-}
+};

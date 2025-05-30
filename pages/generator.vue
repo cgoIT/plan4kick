@@ -26,10 +26,10 @@
               <step-panel>
                 <component
                   :is="step.component"
+                  v-if="index + 1 === activeStep"
                   v-bind="stepProps"
+                  v-model:valid="isStepValid[index + 1]"
                   @update="onStepUpdate"
-                  @valid="stepValid(true)"
-                  @invalid="stepValid(false)"
                 />
               </step-panel>
             </step-item>
@@ -48,6 +48,7 @@
 </template>
 
 <script setup lang="ts">
+import * as XLSX from 'xlsx';
 import type { GeneratorStepProps, PlanData } from '~/utils/types/types';
 import { decompressJson } from '~/utils/compress-lz';
 import TeamCountInput from '~/components/generator-steps/TeamCountInput.vue';
@@ -58,8 +59,14 @@ import TournamentPlan from '~/components/generator-steps/TournamentPlan.vue';
 
 const { t } = useI18n();
 
-const activeStep = ref(1);
-const isStepValid = ref(false);
+const activeStep = ref<number>(1);
+const isStepValid = ref<Record<number, boolean>>({
+  1: false,
+  2: false,
+  3: false,
+  4: false,
+});
+const toast = useToast();
 
 const prevLabel = t('common.labels.back');
 const nextLabel = t('common.labels.continue');
@@ -75,8 +82,6 @@ const defaultPlanData: PlanData = {
   plan: [],
 };
 
-const stepValid = (valid: boolean) => isStepValid.value = valid;
-
 const generateTournament = () => {
   const generator = new SpielplanGenerator();
   formData.value.plan = generator.generate(
@@ -86,12 +91,54 @@ const generateTournament = () => {
     formData.value.numberOfMinitoreFelder,
     formData.value.onlyCompleteRounds,
   );
+
+  // goto last step
+  if (activeStep.value < stepItems.value.length) {
+    activeStep.value = stepItems.value.length;
+  }
 };
 
 const reset = () => {
   formData.value = defaultPlanData;
   activeStep.value = 1;
-  isStepValid.value = false;
+  for (const step in isStepValid.value) {
+    isStepValid.value[step] = false;
+  }
+};
+
+const exportToExcel = () => {
+  if (!formData.value.plan || formData.value.plan.length === 0) {
+    toast.add({
+      severity: 'error',
+      summary: 'Export nach Excel',
+      detail: 'Es gibt keinen Spielplan, der exportiert werden kann!',
+      life: 3000,
+    });
+    return;
+  }
+
+  // Convert plan into a 2D Array for Excel
+  const worksheetData = [['Runde', 'Platz', 'Team 1', 'Team 2']];
+  formData.value.plan.forEach((round, roundIndex) => {
+    round.forEach((match) => {
+      worksheetData.push([
+        `Runde ${roundIndex + 1}`,
+        `Platz ${match.court}`,
+        match.pair?.team1 ?? '',
+        match.pair?.team2 ?? '',
+      ]);
+    });
+  });
+
+  // Create a worksheet from the data
+  const worksheet = XLSX.utils.aoa_to_sheet(worksheetData);
+
+  // Create a workbook and append the worksheet
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, worksheet, 'Spielplan');
+
+  // Write the file and trigger a download
+  XLSX.writeFile(workbook, 'Spielplan.xlsx');
 };
 
 const stepItems = computed<GeneratorStepProps[]>(() => [
@@ -104,7 +151,7 @@ const stepItems = computed<GeneratorStepProps[]>(() => [
         severity: 'success',
         icon: 'pi pi-arrow-right',
         onClick: nextStep,
-        disabled: !isStepValid.value,
+        disabled: !isStepValid.value[1],
       },
     ],
   },
@@ -123,7 +170,7 @@ const stepItems = computed<GeneratorStepProps[]>(() => [
         severity: 'success',
         icon: 'pi pi-arrow-right',
         onClick: nextStep,
-        disabled: !isStepValid.value,
+        disabled: !isStepValid.value[2],
       },
     ],
   },
@@ -142,7 +189,7 @@ const stepItems = computed<GeneratorStepProps[]>(() => [
         severity: 'success',
         icon: 'pi pi-arrow-right',
         onClick: nextStep,
-        disabled: !isStepValid.value,
+        disabled: !isStepValid.value[3],
       },
     ],
   },
@@ -161,13 +208,14 @@ const stepItems = computed<GeneratorStepProps[]>(() => [
         severity: 'success',
         icon: 'pi pi-cog',
         onClick: generateTournament,
-        disabled: !isStepValid.value,
+        disabled: !isStepValid.value[4],
       },
     ],
   },
   {
     label: t('steps.match_plan.hl')?.toLocaleString(),
     component: TournamentPlan,
+    onExport: exportToExcel,
     buttons: [
       {
         label: prevLabel?.toLocaleString(),
@@ -188,10 +236,10 @@ const formData = ref<PlanData>({
   ...defaultPlanData,
 });
 
-const stepProps = computed<GeneratorStepProps & {
+const stepProps = computed<Omit<GeneratorStepProps, 'label' | 'component'> & {
   data: PlanData;
 }>(() => ({
-  ...stepItems.value[activeStep.value],
+  ...stepItems.value[activeStep.value - 1],
   data: formData.value,
 }));
 
@@ -202,14 +250,12 @@ function onStepUpdate(updatedData: Partial<PlanData>) {
 function nextStep() {
   if (activeStep.value < stepItems.value.length) {
     activeStep.value++;
-    isStepValid.value = false;
   }
 }
 
 function prevStep() {
   if (activeStep.value > 1) {
     activeStep.value--;
-    isStepValid.value = true;
   }
 }
 
@@ -242,4 +288,7 @@ const loadPlanFromUrl = (): PlanData | null => {
 </script>
 
 <style scoped lang="scss">
+.p-stepitem:last-of-type .p-steppanel {
+  padding-inline-start: 0;
+}
 </style>

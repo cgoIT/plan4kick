@@ -1,92 +1,101 @@
 <template>
-  <h2>{{ t('steps.court_count.hl') }}</h2>
-  <div class="input-group">
-    <label for="kleinfeldtoren">{{ t('steps.court_count.labels.anz_kleinfeldtore') }}</label>
-    <input
-      id="kleinfeldtoren"
-      v-model.number="anzKleinfeldtore"
-      type="number"
-      min="0"
+  <div>
+    <p class="font-semibold font-2xl">
+      Bitte erfasse die Anzahl der Felder. Wähle außerdem, ob im Spielplan nur "vollständige Runden"
+      (Runden, bei denen alle Felder belegt sind) erzeugt werden sollen.
+    </p>
+    <message
+      v-for="error in globalError"
+      :key="error"
+      class="mb-2"
+      severity="error"
     >
+      {{ error }}
+    </message>
+    <div class="grid gap-2">
+      <ifta-label>
+        <input-number
+          v-model="numberOfKleinfeldToreFelder"
+          :invalid="'numberOfKleinfeldToreFelder' in fieldErrors"
+          fluid
+          show-buttons
+        />
+        <label class="mr-3">{{ t('steps.court_count.labels.anz_kleinfeldtore') }}</label>
+      </ifta-label>
+      <ifta-label>
+        <input-number
+          v-model="numberOfMinitoreFelder"
+          :invalid="'numberOfMinitoreFelder' in fieldErrors"
+          fluid
+          show-buttons
+        />
+        <label class="mr-3">{{ t('steps.court_count.labels.anz_minitore') }}</label>
+      </ifta-label>
+      <div class="flex gap-2">
+        <checkbox
+          v-model="onlyCompleteRounds"
+          input-id="onlyCompleteRounds"
+          binary
+        />
+        <label for="onlyCompleteRounds">{{ t('steps.court_count.labels.only_complete_rounds') }}</label>
+      </div>
+    </div>
   </div>
-  <div class="input-group">
-    <label for="minitoren">{{ t('steps.court_count.labels.anz_minitore') }}</label>
-    <input
-      id="minitoren"
-      v-model.number="anzMinitore"
-      type="number"
-      min="0"
-    >
-  </div>
-  <div class="input-group checkbox-group">
-    <input
-      id="nurVollstaendigeRunden"
-      v-model="nurVollstaendigeRunden"
-      type="checkbox"
-    >
-    <label for="nurVollstaendigeRunden">{{ t('steps.court_count.labels.only_complete_rounds') }}</label>
-  </div>
-  <p
-    v-if="errorMessage"
-    style="color: red;"
-  >
-    {{ errorMessage }}
-  </p>
 </template>
 
 <script setup lang="ts">
-import type { PlanData } from '~/utils/types/types';
-
-const anzKleinfeldtore = defineModel<number>('anzKleinfeldtore', { default: 0 });
-const anzMinitore = defineModel<number>('anzMinitore', { default: 0 });
-const nurVollstaendigeRunden = defineModel<boolean>('nurVollstaendigeRunden', { default: false });
-
-const { t } = useI18n();
-
-// Validation error message
-const errorMessage = ref('');
+import { z } from 'zod';
+import type { GeneratorStepProps, PlanData } from '~/utils/types/types';
 
 useAutoFocusFirstInput();
+const { t } = useI18n();
 
+type returnType = Pick<PlanData, 'numberOfKleinfeldToreFelder' | 'numberOfMinitoreFelder' | 'onlyCompleteRounds'>;
+const model = defineModel<boolean>('valid', {
+  default: () => false,
+},
+);
+const props = defineProps<GeneratorStepProps & {
+  data: PlanData;
+}>();
 const emit = defineEmits<{
-  update: [Pick<PlanData, 'numberOfKleinfeldToreFelder' | 'numberOfMinitoreFelder'>];
-  valid: [];
-  invalid: [];
+  update: [returnType];
 }>();
 
-// Function to validate the total number of courts
-const validateCourts = () => {
-  const totalCourts = anzKleinfeldtore.value + anzMinitore.value;
-  if (totalCourts < 1) {
-    errorMessage.value = 'Die Gesamtanzahl der Plätze muss mindestens 1 betragen.';
-  }
-  else {
-    errorMessage.value = '';
-  }
-};
+const numberOfKleinfeldToreFelder = ref<number>(props.data.numberOfKleinfeldToreFelder);
+const numberOfMinitoreFelder = ref<number>(props.data.numberOfMinitoreFelder);
+const onlyCompleteRounds = ref<boolean>(props.data.onlyCompleteRounds);
 
-watch([anzKleinfeldtore, anzMinitore], () => {
-  validateCourts();
-});
+const schema = z.object({
+  numberOfKleinfeldToreFelder: z.number(),
+  numberOfMinitoreFelder: z.number(),
+  onlyCompleteRounds: z.boolean(),
+})
+  .refine(({
+    numberOfKleinfeldToreFelder,
+    numberOfMinitoreFelder,
+  }) => numberOfKleinfeldToreFelder + numberOfMinitoreFelder > 0,
+  { message: 'Die Anzahl der Spielfelder muss mindestens 1 betragen.' },
+  );
+
+const { validate, globalError, fieldErrors } = useZodValidation<returnType>(schema);
+
+function validateAndEmit() {
+  const { parsedValue, valid } = validate({
+    numberOfKleinfeldToreFelder: numberOfKleinfeldToreFelder.value,
+    numberOfMinitoreFelder: numberOfMinitoreFelder.value,
+    onlyCompleteRounds: onlyCompleteRounds.value,
+  });
+  model.value = valid;
+
+  if (valid) {
+    emit('update', parsedValue);
+  }
+}
+
+watch([
+  numberOfKleinfeldToreFelder,
+  numberOfMinitoreFelder,
+  onlyCompleteRounds,
+], validateAndEmit, { immediate: true });
 </script>
-
-<style scoped lang="scss">
-.input-group {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 1rem;
-}
-
-.checkbox-group {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-}
-
-/* Optional: Styling for the container for consistency */
-.button-group {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 1rem;
-}
-</style>

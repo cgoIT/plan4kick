@@ -1,89 +1,86 @@
 <template>
-  <h2>Spielplan</h2>
-  <div v-if="planData.plan">
-    <div class="tournament-bracket">
-      <!-- Loop over Rounds -->
-      <div
-          v-for="(round, roundIndex) in planData.plan"
-          :key="'round-' + roundIndex"
-          class="round"
-      >
-        <!-- Round Title -->
-        <h2 class="round-title">
-          Runde {{ roundIndex + 1 }}
-        </h2>
-
-        <!-- Loop over Matches of the Round -->
-        <div
-            v-for="(match, matchIndex) in round"
-            :key="'match-' + matchIndex"
-            class="match"
+  <div>
+    <p class="font-semibold font-2xl">
+      Du kannst den erzeugten Spielplan als Excel-Arbeitsmappe exportieren. Außerdem hast du die
+      Möglichkeit einen Kurz-Link für den Spielplan zu generieren.
+    </p>
+    <div v-if="tournamentPlan.length > 0">
+      <div class="grid lg:grid-cols-3 gap-6">
+        <!-- Loop over Rounds -->
+        <card
+            v-for="(round, roundIndex) in tournamentPlan"
+            :key="roundIndex"
+            :pt="{
+            root: { class: 'p-4' },
+            header: { class: 'font-bold text-2xl' },
+            content: { class: 'grid gap-3' },
+          }"
         >
-          <!-- Court Info -->
-          <div class="court">
-            Platz: {{ match.court }}
-          </div>
-          <div
-              v-if="match.pair != null"
-              class="match-content"
-          >
-            <!-- Teams -->
-            <div class="team">
-              {{ match.pair.team1 }}
-            </div>
-            <div class="score">
-              -
-            </div>
-            <div class="team">
-              {{ match.pair.team2 }}
-            </div>
-          </div>
-        </div>
-      </div>
+          <template #header>
+            <div>Runde {{ roundIndex + 1 }}</div>
+          </template>
 
-      <div class="button-group mt-3">
-        <button @click="exportToExcel">
-          Exportieren als Excel
-        </button>
+          <template #content>
+            <!-- Loop over Matches of the Round -->
+            <div
+                v-for="(match, matchIndex) in round"
+                :key="matchIndex"
+            >
+              <div>
+                <!-- Court Info -->
+                <div class="text-sm text-color-muted">
+                  Platz {{ match.court }}
+                </div>
+                <div
+                    v-if="match.pair != null"
+                    class="flex col-span-12"
+                >
+                  {{ match.pair.team1 }} - {{ match.pair.team2 }}
+                </div>
+              </div>
+            </div>
+          </template>
+        </card>
       </div>
-
-      <div class="mt-3">
+      <div class="mt-6">
+        <p-button
+            label="Exportieren als Excel"
+            severity="success"
+            @click="emit('export')"
+            class="mb-6"
+        />
         <short-link
             v-model="shortLink"
             :url="longUrl"
         />
       </div>
     </div>
-  </div>
-  <div v-else>
-    <p>Plan konnte nicht berechnet werden.</p>
+    <div v-else>
+      <message
+          severity="error"
+      >
+        Es konnte leider kein Plan berechnet werden.
+      </message>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import * as XLSX from 'xlsx';
 import ShortLink from '../short-link/ShortLink.vue';
-import type {PlanData, Shortlink} from '~/utils/types/types';
+import type {GeneratorStepProps, PlanData, Shortlink} from '~/utils/types/types';
 
-const props = defineProps({
-  data: {
-    type: Object as PropType<PlanData>,
-    required: true,
-  },
-});
+const props = defineProps<GeneratorStepProps & {
+  data: PlanData;
+}>();
 
-// const shortlink = defineModel<Shortlink>('shortlink', { default: null });
-
-const planData = ref<PlanData>(props.data);
+const tournamentPlan = ref<Match[][]>(props.data.plan);
 const shortLink = ref<Shortlink>({link: ''} as Shortlink);
 
 const emit = defineEmits<{
-  update: [];
-  valid: [];
-  invalid: [];
+  export: [];
 }>();
 
-const longUrl = computed(() => createUrl(planData.value));
+const longUrl = computed(() => createUrl(props.data));
 
 // navigator.clipboard.writeText(shareLink);
 // alert(t('common.success_link_copied_to_clipboard'));
@@ -103,86 +100,9 @@ const longUrl = computed(() => createUrl(planData.value));
 // );
 
 const exportToExcel = () => {
-  if (!planData.value.plan || planData.value.plan.length === 0) {
-    alert('Es gibt keinen Plan, der exportiert werden kann!');
-    return;
-  }
-
-  // Convert plan into a 2D Array for Excel
-  const worksheetData = [['Runde', 'Platz', 'Team 1', 'Team 2']];
-  planData.value.plan.forEach((round, roundIndex) => {
-    round.forEach((match) => {
-      worksheetData.push([
-        `Runde ${roundIndex + 1}`,
-        `Platz ${match.court}`,
-        match.pair?.team1 ?? '',
-        match.pair?.team2 ?? '',
-      ]);
-    });
-  });
-
-  // Create a worksheet from the data
-  const worksheet = XLSX.utils.aoa_to_sheet(worksheetData);
-
-  // Create a workbook and append the worksheet
-  const workbook = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(workbook, worksheet, 'Spielplan');
-
-  // Write the file and trigger a download
-  XLSX.writeFile(workbook, 'Spielplan.xlsx');
+  emit('export');
 };
 </script>
 
 <style scoped lang="scss">
-.mt-3 {
-  margin-top: 1rem;
-}
-
-h1 {
-  text-align: center;
-}
-
-.round {
-  margin-bottom: 20px;
-  padding: 10px;
-  border: 2px solid var(--color-primary);
-  border-radius: 8px;
-}
-
-.round-title {
-  color: var(--color-primary);
-  text-align: center;
-}
-
-.match {
-  margin: 10px 0;
-}
-
-.match-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 5px;
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  color: var(--color-heading);
-}
-
-.team {
-  flex: 1;
-  text-align: center;
-}
-
-.score {
-  width: 50px;
-  text-align: center;
-  font-weight: bold;
-}
-
-.court {
-  font-size: 12px;
-  color: var(--color-heading);
-  text-align: center;
-}
 </style>

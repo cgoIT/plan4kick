@@ -5,7 +5,7 @@ export interface SharedData {
   shortlink?: Shortlink;
 }
 
-export interface PlanData {
+export type PlanData = {
   numberOfTeams: number;
   teamNames: string[];
   conflictPairs: Pair[];
@@ -13,7 +13,7 @@ export interface PlanData {
   numberOfMinitoreFelder: number;
   onlyCompleteRounds: boolean;
   plan: Array<Match[]>;
-}
+};
 
 export interface Shortlink {
   id?: string;

@@ -1,106 +1,168 @@
 <template>
-  <h2>{{ t('steps.conflicting_pairs.hl') }}</h2>
-  <div
-    v-for="(pair, index) in model"
-    :key="index"
-  >
-    <div class="no-break">
-      <select
+  <div>
+    <p class="font-semibold font-2xl">
+      Bitte erfasse in diesem Schritt alle Paarungen, die bei der Erzeugung des Spielplans
+      <strong>ausgeschlossen</strong> werden sollen. Wenn du keine Paarungen ausschließen
+      willst, dann klicke einfach auf "Weiter".
+    </p>
+    <message
+      v-for="error in globalError"
+      :key="error"
+      class="mb-2"
+      severity="error"
+    >
+      {{ error }}
+    </message>
+    <div
+      v-for="(pair, index) in pairs"
+      :key="index"
+      class="flex items-center gap-2 mb-2"
+    >
+      <dropdown
         v-model="pair.team1"
-        class="compact"
-      >
-        <option
-          value=""
-          disabled
-        >
-          Mannschaft wählen
-        </option>
-        <option
-          v-for="team in teamNames"
-          :key="team"
-          :value="team"
-        >
-          {{ team }}
-        </option>
-      </select>
-      <span> - </span>
-      <select
+        :options="getAvailableTeams(index, 'A')"
+        placeholder="Team 1"
+        class="w-1/3"
+      />
+      <dropdown
         v-model="pair.team2"
-        class="compact"
-      >
-        <option
-          value=""
-          disabled
-        >
-          Mannschaft wählen
-        </option>
-        <option
-          v-for="team in availableTeamsForPair(index, pair.team1)"
-          :key="team"
-          :value="team"
-        >
-          {{ team }}
-        </option>
-      </select>
-      <button @click="removePair(index)">
-        Entfernen
-      </button>
+        :options="getAvailableTeams(index, 'B')"
+        :disabled="!pair.team1"
+        placeholder="Team 2"
+        class="w-1/3"
+        @change="onChange"
+      />
+
+      <p-button
+        icon="pi pi-minus"
+        severity="danger"
+        @click="remove(index)"
+      />
     </div>
-  </div>
-  <div class="button-group vertical">
-    <button @click="addConflictPair">
-      Paarung hinzufügen
-    </button>
+    <p-button
+      label="Paarung hinzufügen"
+      icon="pi pi-plus"
+      severity="success"
+      @click="add"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-import type { PlanData } from '~/utils/types/types';
-
-const model = defineModel<Array<Pair>>({ default: [] });
-const props = defineProps({
-  teamNames: {
-    type: Array<string>,
-    default: () => [],
-  },
-});
-const emit = defineEmits<{
-  update: [Pick<PlanData, 'conflictPairs'>];
-  valid: [];
-  invalid: [];
-}>();
-
-const { t } = useI18n();
+import { z } from 'zod';
+import type { GeneratorStepProps, PlanData } from '~/utils/types/types';
 
 useAutoFocusFirstInput();
 
-// Computed property, die die Verfügbarkeit von Teams für den zweiten Select dynamisch berechnet
-const availableTeamsForPair = (index: number, firstSelectedTeam?: string) => {
-  return props.teamNames.filter(
-    (team: string) =>
-      team !== firstSelectedTeam // Ausschließen, dass beide Selects dasselbe Team haben
-      && !model.value.some(
-        (pair, pairIndex) =>
-          pairIndex !== index // Vermeide, dass der aktuelle Eintrag sich selbst blockiert
-          && ((pair.team1 === firstSelectedTeam && pair.team2 === team) // Paar existiert in Vorwärtsrichtung
-            || (pair.team1 === team && pair.team2 === firstSelectedTeam)), // Paar existiert in umgekehrter Richtung
-      ),
-  );
-};
-
-const addConflictPair = () => {
-  model.value.push(new Pair('', ''));
-};
-
-const removePair = (index: number) => {
-  model.value.splice(index, 1);
-};
-
-const areAllPairsValid = computed(() =>
-  model.value.every(
-    pair => pair.team1 && pair.team2 && pair.team1 !== pair.team2,
-  ),
+type returnType = Pick<PlanData, 'conflictPairs'>;
+const model = defineModel<boolean>('valid', {
+  default: () => false,
+},
 );
+const props = defineProps<GeneratorStepProps & {
+  data: PlanData;
+}>();
+const emit = defineEmits<{
+  update: [returnType];
+}>();
+
+const teamOptions = ref<string[]>(props.data.teamNames);
+const pairs = ref<Pair[]>(props.data.conflictPairs.length ? props.data.conflictPairs : []);
+
+const schema = z.object({
+  conflictPairs: z.array(
+    z.object({
+      team1: z.string().min(1, 'Bitte wähle eine Mannschaft aus.'),
+      team2: z.string().min(1, 'Bitte wähle eine Mannschaft aus.'),
+    })
+      .transform(({ team1, team2 }) => {
+        return new Pair(team1, team2);
+      }),
+  )
+    .refine(
+      (arr) => {
+        const seen = new Set();
+        for (const p of arr) {
+          const key = [p.team1, p.team2].sort().join('-');
+          if (seen.has(key)) return false;
+          seen.add(key);
+        }
+        return true;
+      },
+      { message: 'Bitte erfasse keine Paarung doppelt. Dabei spielt die Reihenfolge der Mannschaften keine Rolle.' },
+    ),
+});
+
+const { validate, globalError } = useZodValidation<returnType>(schema);
+
+function validateAndEmit() {
+  const { parsedValue, valid } = validate({ conflictPairs: pairs.value });
+  model.value = valid;
+
+  if (valid) {
+    emit('update', parsedValue);
+  }
+}
+
+function onChange() {
+  validateAndEmit();
+}
+
+function add() {
+  pairs.value.push(new Pair('', ''));
+}
+
+function remove(index: number) {
+  pairs.value.splice(index, 1);
+  validateAndEmit();
+}
+
+function getBlockedPairs(currentIndex: number) {
+  const blocked = new Set();
+
+  pairs.value.forEach((p, idx) => {
+    if (idx === currentIndex || !p.team1 || !p.team2) return;
+
+    const key1 = `${p.team1}-${p.team2}`;
+    const key2 = `${p.team2}-${p.team1}`;
+    blocked.add(key1);
+    blocked.add(key2);
+  });
+
+  return blocked;
+}
+
+function getAvailableTeams(index: number, side: string) {
+  const selected = pairs.value[index];
+  const blockedPairs = getBlockedPairs(index);
+
+  return teamOptions.value.filter((team) => {
+    if (side === 'A') {
+      if (selected.team1) {
+        const key1 = `${team}-${selected.team2}`;
+        const key2 = `${selected.team2}-${team}`;
+        return !blockedPairs.has(key1) && !blockedPairs.has(key2);
+      }
+    }
+    else if (side === 'B') {
+      if (selected.team1) {
+        const key1 = `${selected.team1}-${team}`;
+        const key2 = `${team}-${selected.team1}`;
+        return team !== selected.team1 && !blockedPairs.has(key1) && !blockedPairs.has(key2);
+      }
+    }
+
+    return true;
+  });
+}
+
+onMounted(() => {
+  validateAndEmit();
+});
+
+watch(() => props.data.teamNames, () => {
+  teamOptions.value = props.data.teamNames;
+});
 </script>
 
 <style scoped lang="scss">

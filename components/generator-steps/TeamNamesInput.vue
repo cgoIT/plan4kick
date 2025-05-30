@@ -1,26 +1,29 @@
 <template>
-  <div class="card">
+  <div>
     <p class="font-semibold font-2xl">
       Bitte erfasse die Namen der einzelnen Teams.
     </p>
     <message
-      v-if="error != null"
+      v-for="error in globalError"
+      :key="error"
+      class="mb-2"
       severity="error"
     >
       {{ error }}
     </message>
     <div
-      v-for="(name, index) in teamNames"
+      v-for="(_, index) in teamNames"
       :key="index"
       class="mb-3"
     >
       <ifta-label>
         <input-text
-          type="text"
-          :name="`teamName[${index}]`"
-          :value="name"
+          v-model="teamNames[index]"
+          :invalid="`teamNames.${index}` in fieldErrors"
           :placeholder="'Mannschaft ' + (index + 1)"
           fluid
+          @blur="handleBlur"
+          @focus="handleFocus"
         />
         <label class="mr-3">Mannschaft {{ index + 1 }}:</label>
       </ifta-label>
@@ -34,56 +37,59 @@ import type { GeneratorStepProps, PlanData } from '~/utils/types/types';
 
 useAutoFocusFirstInput();
 
+type returnType = Pick<PlanData, 'teamNames'>;
+const model = defineModel<boolean>('valid', {
+  default: () => false,
+},
+);
 const props = defineProps<GeneratorStepProps & {
   data: PlanData;
 }>();
 const emit = defineEmits<{
-  update: [Pick<PlanData, 'teamNames'>];
-  valid: [];
-  invalid: [];
+  update: [returnType];
 }>();
 
 const teamCount = ref<number>(props.data.numberOfTeams);
 const teamNames = ref<string[]>(props.data.teamNames);
-const error = ref<string | null>(null);
+const isFieldFocused = ref(false);
 
-const schema = z.array(
-  z.string().min(1, { message: 'Bitte geben sie jeweils einen Mannschaftsnamen ein.' })
-    .nullable()
-    .refine(val => val !== null, {
-      message: 'Der Wert darf nicht NULL sein.',
-    }),
-).length(teamCount.value, {
-  message: `Du musst genau ${teamCount.value} Mannschaftsnamen eingeben.`,
-},
-);
+const schema = z.object({
+  teamNames: z.array(
+    z.string().min(1, 'Bitte gib einen Mannschaftsnamen ein.'),
+  ),
+});
 
-const validate = () => {
-  const result = schema.safeParse(teamNames.value);
-  if (result.success) {
-    emit('valid');
-    emit('update', { teamNames: teamNames.value });
-    error.value = null;
+const { validate, globalError, fieldErrors } = useZodValidation<returnType>(schema);
+
+function initTeamNames() {
+  teamNames.value = Array.from({ length: teamCount.value }, (_, i) => teamNames.value[i] || `Mannschaft ${i + 1}`);
+  validateAndEmit();
+}
+
+watch(teamCount, initTeamNames, { immediate: true });
+
+function validateAndEmit() {
+  const { parsedValue, valid } = validate({ teamNames: teamNames.value });
+  model.value = valid;
+
+  if (valid) {
+    emit('update', parsedValue);
   }
-  else {
-    emit('invalid');
-    error.value = result.error.issues[0].message;
-  }
-};
+}
 
-watch(teamNames, validate);
+function handleFocus() {
+  isFieldFocused.value = true;
+}
 
-// Dynamically adjust the size of the team names array based on `numberOfTeams`
-watch(
-  () => teamCount.value,
-  (newNumber) => {
-    while (teamNames.value.length < newNumber) {
-      teamNames.value.push('');
+function handleBlur() {
+  isFieldFocused.value = false;
+
+  // Wait a tick to ensure no other input gains focus
+  setTimeout(() => {
+    if (!isFieldFocused.value) {
+      // Trigger validation if all fields are blurred
+      validateAndEmit();
     }
-    while (teamNames.value.length > newNumber) {
-      teamNames.value.pop();
-    }
-  },
-  { immediate: true },
-);
+  }, 0);
+}
 </script>
