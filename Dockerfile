@@ -3,6 +3,8 @@
 # ----------------------------
 FROM --platform=$BUILDPLATFORM node:20 AS build
 
+ENV NODE_OPTIONS "--max-old-space-size=4096"
+
 WORKDIR /app
 
 # Install pnpm globally
