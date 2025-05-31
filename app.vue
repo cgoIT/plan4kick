@@ -1,12 +1,13 @@
 <template>
-  <NuxtLayout>
-    <NuxtErrorBoundary>
-      <NuxtPage />
+  <nuxt-loading-indicator />
+  <nuxt-layout>
+    <nuxt-error-boundary>
+      <nuxt-page />
       <template #error="{ error }">
-        <ErrorDisplay :error="error" />
+        <error-display :error="error" />
       </template>
-    </NuxtErrorBoundary>
-  </NuxtLayout>
+    </nuxt-error-boundary>
+  </nuxt-layout>
 </template>
 
 <script setup lang="ts">
