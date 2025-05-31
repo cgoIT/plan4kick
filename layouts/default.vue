@@ -9,6 +9,7 @@
       />
       <div class="layout-main-container">
         <div class="layout-main">
+          <nuxt-loading-indicator />
           <slot />
         </div>
         <app-footer />
