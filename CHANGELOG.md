@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/cgoIT/plan4kick/compare/v1.1.0...v1.1.1) (2025-06-01)
+
+
+### Bug Fixes
+
+* optimize message ([356b7bb](https://github.com/cgoIT/plan4kick/commit/356b7bb5321cf07aae3c338ba14242c17fd2e541))
+
 ## [1.1.0](https://github.com/cgoIT/plan4kick/compare/v1.0.1...v1.1.0) (2025-06-01)
 
 
