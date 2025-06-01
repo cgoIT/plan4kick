@@ -27,8 +27,6 @@
 <script setup lang="ts">
 import type { GeneratorStepProps, PlanData } from '~/utils/types';
 
-useAutoFocusFirstInput();
-
 const { t } = useI18n();
 
 type returnType = Pick<PlanData, 'numberOfTeams'>;

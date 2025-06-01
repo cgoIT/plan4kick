@@ -56,8 +56,6 @@ import { z } from 'zod';
 import type { GeneratorStepProps, PlanData } from '~/utils/types';
 import { Pair } from '~/composables/useSpielplanGenerator';
 
-useAutoFocusFirstInput();
-
 type returnType = Pick<PlanData, 'conflictPairs'>;
 const model = defineModel<boolean>('valid', {
   default: () => false,

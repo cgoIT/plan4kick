@@ -35,8 +35,6 @@
 import { z } from 'zod';
 import type { GeneratorStepProps, PlanData } from '~/utils/types';
 
-useAutoFocusFirstInput();
-
 type returnType = Pick<PlanData, 'teamNames'>;
 const model = defineModel<boolean>('valid', {
   default: () => false,

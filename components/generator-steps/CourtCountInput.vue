@@ -47,7 +47,6 @@
 import { z } from 'zod';
 import type { GeneratorStepProps, PlanData } from '~/utils/types';
 
-useAutoFocusFirstInput();
 const { t } = useI18n();
 
 type returnType = Pick<PlanData, 'numberOfKleinfeldToreFelder' | 'numberOfMinitoreFelder' | 'onlyCompleteRounds'>;
