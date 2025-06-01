@@ -1,4 +1,5 @@
 <template>
+  <nuxt-pwa-manifest />
   <nuxt-loading-indicator />
   <nuxt-layout>
     <nuxt-error-boundary>

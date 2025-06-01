@@ -15,7 +15,8 @@
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev --dotenv .env.local",
-    "dev:host": "nuxt dev --host --dotenv .env.local",
+    "dev:pwa": "VITE_DEV_PWA=true nuxi dev --host --dotenv .env.local",
+    "dev:host": "SW=true nuxt dev --host --dotenv .env.local",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
@@ -25,13 +26,15 @@
     "test:unit": "vitest",
     "tsc": "vue-tsc --noEmit",
     "test": "vitest run --coverage",
-    "commitlint": "commitlint --edit"
+    "commitlint": "commitlint --edit",
+    "generate-pwa-assets": "pwa-assets-generator"
   },
   "dependencies": {
     "@primeuix/themes": "^1.1.1",
     "@primevue/core": "^4.3.4",
     "@primevue/forms": "^4.3.4",
     "@unhead/vue": "^2.0.10",
+    "@vite-pwa/nuxt": "1.0.1",
     "chart.js": "^4.4.9",
     "kutt": "^3.0.2",
     "luxon": "^3.6.1",
@@ -63,13 +66,13 @@
     "@tailwindcss/vite": "^4.1.6",
     "@types/luxon": "^3.6.2",
     "@types/node": "^22.15.17",
+    "@vite-pwa/assets-generator": "^1.0.0",
     "eslint": "^9.0.0",
     "husky": "^9.1.7",
     "nuxt-i18n-micro": "^1.87.0",
     "nuxt-security": "2.2.0",
     "nuxt-typed-router": "3.8.0",
     "prettier": "^3.5.3",
-    "rollup-plugin-visualizer": "^6.0.1",
     "sass-embedded": "^1.88.0",
     "typescript": "^5.8.3",
     "vue-tsc": "^2.2.10"
