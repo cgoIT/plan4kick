@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.1](https://github.com/cgoIT/plan4kick/compare/v1.2.0...v1.2.1) (2025-06-01)
+
+
+### Bug Fixes
+
+* better display of rounds in tournament ([1b42d5d](https://github.com/cgoIT/plan4kick/commit/1b42d5dbc8ceec24b20f0a734ee61568795cfb54))
+* don't autofocus first input on page ([a5d6b27](https://github.com/cgoIT/plan4kick/commit/a5d6b276de9e499be9bf71b5fcacdb4bd358de92))
+
 ## [1.2.0](https://github.com/cgoIT/plan4kick/compare/v1.1.2...v1.2.0) (2025-06-01)
 
 
