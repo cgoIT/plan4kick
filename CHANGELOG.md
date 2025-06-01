@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/cgoIT/plan4kick/compare/v1.1.2...v1.2.0) (2025-06-01)
+
+
+### Features
+
+* check network state to decide if shortlink should be createable or not ([4a3ed2c](https://github.com/cgoIT/plan4kick/commit/4a3ed2c15f4fbb8a3705c8f98ad9fc8a74d3aee9))
+
 ## [1.1.2](https://github.com/cgoIT/plan4kick/compare/v1.1.1...v1.1.2) (2025-06-01)
 
 
