@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.1.0](https://github.com/cgoIT/plan4kick/compare/v1.0.1...v1.1.0) (2025-06-01)
+
+
+### Features
+
+* add nuxt-loading-indicator to layout ([419398e](https://github.com/cgoIT/plan4kick/commit/419398e54b6e7e897e99220901788f952dd87725))
+* add pwa install prompt ([210971d](https://github.com/cgoIT/plan4kick/commit/210971d0d63682002bdf680f5eef65ca5239ca5f))
+* add pwa stuff ([d90b6c4](https://github.com/cgoIT/plan4kick/commit/d90b6c492efdb8241b60339bf2fea4c598fb88d2))
+
 ## [1.0.1](https://github.com/cgoIT/plan4kick/compare/v1.0.0...v1.0.1) (2025-05-30)
 
 
