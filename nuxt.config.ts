@@ -493,9 +493,48 @@ export default defineNuxtConfig({
           purpose: 'any maskable',
         },
       ],
+      screenshots: [
+        {
+          src: 'screenshot-homepage-wide-1569x698.png',
+          sizes: '1569x698',
+          type: 'image/png',
+          form_factor: 'wide',
+          label: 'Plan4Kick - Startseite',
+        },
+        {
+          src: 'screenshot-homepage-774x1062.png',
+          sizes: '774x1062',
+          type: 'image/png',
+          label: 'Plan4Kick - Spielplan-Generator',
+        },
+      ],
     },
     workbox: {
       globPatterns: ['**/*.{js,css,html,png,svg,ico}'],
+      runtimeCaching: [
+        {
+          urlPattern: 'https://(spielplan.cgoit.de|plan4kick.de)/.*',
+          handler: 'NetworkFirst',
+          options: {
+            cacheName: 'api-cache',
+            expiration: {
+              maxEntries: 50,
+              maxAgeSeconds: 86400,
+            },
+          },
+        },
+        {
+          urlPattern: /\.(?:png|jpg|jpeg|svg|gif)$/,
+          handler: 'CacheFirst',
+          options: {
+            cacheName: 'image-cache',
+            expiration: {
+              maxEntries: 100,
+              maxAgeSeconds: 7 * 24 * 60 * 60, // 1 week
+            },
+          },
+        },
+      ],
     },
     injectManifest: {
       globPatterns: ['**/*.{js,css,html,png,svg,ico}'],
