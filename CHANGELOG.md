@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.2](https://github.com/cgoIT/plan4kick/compare/v1.1.1...v1.1.2) (2025-06-01)
+
+
+### Bug Fixes
+
+* make application work offline ([50a2787](https://github.com/cgoIT/plan4kick/commit/50a2787b30f2c97f29c39516e5e88159871f17bf))
+
 ## [1.1.1](https://github.com/cgoIT/plan4kick/compare/v1.1.0...v1.1.1) (2025-06-01)
 
 
