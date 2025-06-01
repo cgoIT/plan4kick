@@ -7,40 +7,36 @@
     <div v-if="tournamentPlan.length > 0">
       <div class="grid lg:grid-cols-3 gap-6">
         <!-- Loop over Rounds -->
-        <card
+        <panel
           v-for="(round, roundIndex) in tournamentPlan"
           :key="roundIndex"
+          :header="`Runde ${roundIndex + 1}`"
           :pt="{
-            root: { class: 'p-4' },
-            header: { class: 'font-bold text-2xl' },
+            // root: { class: 'p-4' },
+            // header: { class: 'font-bold text-2xl' },
             content: { class: 'grid gap-3' },
           }"
+          toggleable
         >
-          <template #header>
-            <div>Runde {{ roundIndex + 1 }}</div>
-          </template>
-
-          <template #content>
-            <!-- Loop over Matches of the Round -->
-            <div
-              v-for="(match, matchIndex) in round"
-              :key="matchIndex"
-            >
-              <div>
-                <!-- Court Info -->
-                <div class="text-sm text-color-muted">
-                  Platz {{ match.court }}
-                </div>
-                <div
-                  v-if="match.pair != null"
-                  class="flex col-span-12"
-                >
-                  {{ match.pair.team1 }} - {{ match.pair.team2 }}
-                </div>
+          <!-- Loop over Matches of the Round -->
+          <div
+            v-for="(match, matchIndex) in round"
+            :key="matchIndex"
+          >
+            <div>
+              <!-- Court Info -->
+              <div class="text-sm text-color-muted">
+                Platz {{ match.court }}
+              </div>
+              <div
+                v-if="match.pair != null"
+                class="flex col-span-12"
+              >
+                {{ match.pair.team1 }} - {{ match.pair.team2 }}
               </div>
             </div>
-          </template>
-        </card>
+          </div>
+        </panel>
       </div>
       <div class="mt-6">
         <p-button
