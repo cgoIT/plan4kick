@@ -1,12 +1,20 @@
 <template>
   <div>
     <p-button
+      v-if="isOnline"
       label="Kurz-Link erstellen"
       severity="info"
       variant="text"
       @click="visible = true"
     />
+    <message
+      v-else
+      severity="info"
+    >
+      Um einen Kurzlink erstellen zu können, musst du Online sein.
+    </message>
     <p-dialog
+      v-if="isOnline"
       v-model:visible="visible"
       modal
       header="Kurz-Link erstellen"
@@ -73,6 +81,8 @@ import CreateShortLink from '~/components/common/link/CreateShortLink.vue';
 const props = defineProps<{
   url: string;
 }>();
+
+const { isOnline } = useNetworkStatus();
 
 const visible = ref<boolean>(false);
 const accepted = ref<boolean>(false);

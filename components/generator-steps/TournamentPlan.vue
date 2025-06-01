@@ -54,7 +54,6 @@
             :url="longUrl"
           />
         </div>
-        <div />
         <short-link-dialog
           :url="longUrl"
         />
