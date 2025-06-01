@@ -372,6 +372,9 @@ export default defineNuxtConfig({
       // @ts-expect-error: allow ist korrekt, aber in den Typen nicht bekannt
       allow: ['sharp'],
     },
+    prerender: {
+      routes: ['/'],
+    },
   },
 
   vite: {
@@ -511,18 +514,9 @@ export default defineNuxtConfig({
     },
     workbox: {
       globPatterns: ['**/*.{js,css,html,png,svg,ico}'],
+      cleanupOutdatedCaches: true,
+      clientsClaim: true,
       runtimeCaching: [
-        {
-          urlPattern: 'https://(spielplan.cgoit.de|plan4kick.de)/.*',
-          handler: 'NetworkFirst',
-          options: {
-            cacheName: 'api-cache',
-            expiration: {
-              maxEntries: 50,
-              maxAgeSeconds: 86400,
-            },
-          },
-        },
         {
           urlPattern: /\.(?:png|jpg|jpeg|svg|gif)$/,
           handler: 'CacheFirst',
