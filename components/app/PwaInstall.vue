@@ -48,7 +48,7 @@
         PWA installieren
       </div>
       <div class="text-base text-gray-500">
-        Du kannst Plan4Kick als PWA installieren und dann auch offline nutzen.
+        Du kannst Plan4Kick nun auch offline nutzen.
       </div>
     </div>
     <div class="flex justify-between items-center w-full">
