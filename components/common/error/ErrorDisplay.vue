@@ -17,7 +17,7 @@
       </template>
       <template #footer>
         <p-button
-          label="Zur Startseite"
+          :label="t('common.labels.back_to_home')?.toLocaleString()"
           icon="pi pi-home"
           severity="success"
           class="mt-4"
@@ -33,19 +33,24 @@ const props = defineProps<{
   error: object;
 }>();
 
+const { t } = useI18n();
 const router = useRouter();
 
-const pageTitle = computed<string>(() => {
+const pageTitle = computed<string | undefined>(() => {
   if ('statusCode' in props.error && props.error.statusCode === 404) {
-    return 'Seite nicht gefunden';
+    return t('common.errors.status_code.404')?.toLocaleString();
   }
-  return 'Fehler';
+  return t('common.errors.label')?.toLocaleString();
 });
 const subTitle = computed<string>(() =>
-  'statusCode' in props.error ? `Fehler ${props.error.statusCode}` : 'Unbekannt',
+  'statusCode' in props.error
+    ? t('common.errors.status_code.label', { statusCode: `${props.error.statusCode}` })?.toLocaleString() ?? ''
+    : t('common.errors.unknown.short')?.toLocaleString() ?? '',
 );
 const message = computed<string>(() =>
-  'message' in props.error ? `${props.error.message}` : 'Ein unerwarteter Fehler ist aufgetreten.',
+  'message' in props.error
+    ? `${props.error.message}`
+    : t('common.errors.unknown.short')?.toLocaleString() ?? '',
 );
 
 useSeoMeta({

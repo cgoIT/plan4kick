@@ -1,5 +1,5 @@
 <template>
-  <div class="highlight">
+  <div class="h-[180px] p-[2px] rounded-[10px] bg-surface-200">
     <div
       class="p-4 bg-surface-0 dark:bg-surface-900 h-full"
       style="border-radius: 8px"
@@ -42,12 +42,3 @@ const colorVariants: ColorVariants = {
   purple: { color: 'text-purple-700', bgColor: 'bg-purple-200' },
 };
 </script>
-
-<style scoped lang="scss">
-.highlight {
-  height: 180px;
-  padding: 2px;
-  border-radius: 10px;
-  background-color: var(--color-surface-200);
-}
-</style>

@@ -4,13 +4,13 @@
       <i18n-link :to="{ name: 'impressum' }">
         {{ t('footer.impressum') }}
       </i18n-link>
-      |
+      {{ t('footer.separator') }}
       <i18n-link :to="{ name: 'datenschutz' }">
         {{ t('footer.datenschutz') }}
       </i18n-link>
     </div>
     <div class="col-span-12 mb-2">
-      &copy; Plan4Kick, Version: {{ version }}
+      {{ t('footer.copyright', { version }) }}
     </div>
   </footer>
 </template>

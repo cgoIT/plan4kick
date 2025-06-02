@@ -4,7 +4,7 @@
       :to="url"
       target="_blank"
       external
-      class="w-2/3 link"
+      class="w-2/3 overflow-hidden text-ellipsis whitespace-nowrap"
     >
       {{ url }}
     </nuxt-link>
@@ -12,7 +12,7 @@
       icon="pi pi-clipboard"
       severity="secondary"
       text
-      title="Link kopieren"
+      :title="t('link_with_copy.label')?.toLocaleString()"
       @click="copy"
     />
   </div>
@@ -25,6 +25,7 @@ const props = defineProps<{
 
 const url = computed<string>(() => props.url);
 
+const { t } = useI18n();
 const { copyToClipboard } = useClipboard();
 const toast = useToast();
 
@@ -32,8 +33,8 @@ const copy = async () => {
   if (await copyToClipboard(url.value)) {
     toast.add({
       severity: 'success',
-      summary: 'Link kopiert',
-      detail: 'Der Link wurde in die Zwischenablage kopiert.',
+      summary: t('link_with_copy.success.summary')?.toLocaleString(),
+      detail: t('link_with_copy.success.detail')?.toLocaleString(),
       life: 5000,
     });
   }
@@ -47,11 +48,3 @@ const copy = async () => {
   }
 };
 </script>
-
-<style scoped lang="scss">
-.link {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-</style>

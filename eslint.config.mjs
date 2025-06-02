@@ -14,6 +14,7 @@ const ignores = [
   '**/_locales/*',
   '**/*.json',
   '**/*.yaml',
+  '**/*.yml',
 ];
 
 const nuxtConfig = await createConfigForNuxt({

@@ -21,7 +21,7 @@
         </h1>
       </template>
       <template #subtitle>
-        <p>Der Spielplan-Generator für U9-Fußball5-Spieltage</p>
+        <p>{{ t('welcome_widget.sub_title') }}</p>
       </template>
     </card>
   </div>
@@ -29,4 +29,6 @@
 
 <script setup lang="ts">
 import Plan4KickText from '~/components/app/Plan4KickText.vue';
+
+const { t } = useI18n();
 </script>

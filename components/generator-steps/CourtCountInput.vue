@@ -1,8 +1,7 @@
 <template>
   <div>
     <p class="font-semibold font-2xl">
-      Bitte erfasse die Anzahl der Felder. Wähle außerdem, ob im Spielplan nur "vollständige Runden"
-      (Runden, bei denen alle Felder belegt sind) erzeugt werden sollen.
+      {{ t('steps.court_count.intro') }}
     </p>
     <message
       v-for="error in globalError"
@@ -74,7 +73,7 @@ const schema = z.object({
     numberOfKleinfeldToreFelder,
     numberOfMinitoreFelder,
   }) => numberOfKleinfeldToreFelder + numberOfMinitoreFelder > 0,
-  { message: 'Die Anzahl der Spielfelder muss mindestens 1 betragen.' },
+  { message: t('steps.court_count.errors.min_count')?.toLocaleString() },
   );
 
 const { validate, globalError, fieldErrors } = useZodValidation<returnType>(schema);

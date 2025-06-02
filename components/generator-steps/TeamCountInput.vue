@@ -1,7 +1,7 @@
 <template>
   <div>
     <p class="font-semibold font-2xl">
-      Wie viele Mannschaften nehmen an dem Minifußball-Turnier teil?
+      {{ t('steps.team_count.intro') }}
     </p>
     <message
       v-for="error in globalError"
@@ -19,7 +19,7 @@
         show-buttons
         fluid
       />
-      <label>{{ t('steps.team_count.hl') }}</label>
+      <label>{{ t('steps.team_count.labels.count') }}</label>
     </ifta-label>
   </div>
 </template>
@@ -47,8 +47,8 @@ const count = ref<number>(props.data.numberOfTeams);
 const schemaConfig: SchemaObjectConfig = {
   numberOfTeams: {
     type: 'number',
-    min: { value: 2, msg: 'Die Anzahl der Mannschaften muss mind. 2 betragen.' },
-    max: { value: 32, msg: 'Die Anzahl der Mannschaften darf max. 32 betragen.' },
+    min: { value: 2, msg: t('steps.team_count.errors.min_count')?.toLocaleString() },
+    max: { value: 32, msg: t('steps.team_count.errors.max_count')?.toLocaleString() },
     required: true,
   },
 };

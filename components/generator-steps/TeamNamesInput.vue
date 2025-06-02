@@ -1,7 +1,7 @@
 <template>
   <div>
     <p class="font-semibold font-2xl">
-      Bitte erfasse die Namen der einzelnen Teams.
+      {{ t('steps.team_names.intro') }}
     </p>
     <message
       v-for="error in globalError"
@@ -20,12 +20,12 @@
         <input-text
           v-model="teamNames[index]"
           :invalid="`teamNames.${index}` in fieldErrors"
-          :placeholder="'Mannschaft ' + (index + 1)"
+          :placeholder="t('steps.team_names.labels.team', { n: index + 1 })?.toLocaleString()"
           fluid
           @blur="handleBlur"
           @focus="handleFocus"
         />
-        <label class="mr-3">Mannschaft {{ index + 1 }}:</label>
+        <label class="mr-3">{{ t('steps.team_names.labels.team', { n: index + 1 }) }}</label>
       </ifta-label>
     </div>
   </div>
@@ -47,20 +47,24 @@ const emit = defineEmits<{
   update: [returnType];
 }>();
 
+const { t } = useI18n();
+
 const teamCount = ref<number>(props.data.numberOfTeams);
 const teamNames = ref<string[]>(props.data.teamNames);
 const isFieldFocused = ref(false);
 
 const schema = z.object({
   teamNames: z.array(
-    z.string().min(1, 'Bitte gib einen Mannschaftsnamen ein.'),
+    z.string().min(1, t('steps.team_names.errors.not_empty')?.toLocaleString()),
   ),
 });
 
 const { validate, globalError, fieldErrors } = useZodValidation<returnType>(schema);
 
 function initTeamNames() {
-  teamNames.value = Array.from({ length: teamCount.value }, (_, i) => teamNames.value[i] || `Mannschaft ${i + 1}`);
+  teamNames.value = Array.from({ length: teamCount.value },
+    (_, i) => teamNames.value[i]
+      || (t('steps.team_names.labels.team', { n: i + 1 })?.toLocaleString() ?? ''));
   validateAndEmit();
 }
 

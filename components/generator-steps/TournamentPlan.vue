@@ -1,8 +1,7 @@
 <template>
   <div>
     <p class="font-semibold font-2xl">
-      Du kannst den erzeugten Spielplan als Excel-Arbeitsmappe exportieren. Außerdem hast du die
-      Möglichkeit einen Kurz-Link für den Spielplan zu generieren.
+      {{ t('steps.tournament_plan.intro') }}
     </p>
     <div v-if="tournamentPlan.length > 0">
       <div class="grid lg:grid-cols-3 gap-6">
@@ -10,10 +9,8 @@
         <panel
           v-for="(round, roundIndex) in tournamentPlan"
           :key="roundIndex"
-          :header="`Runde ${roundIndex + 1}`"
+          :header="t('steps.tournament_plan.labels.round_header', { n: roundIndex + 1 })?.toLocaleString()"
           :pt="{
-            // root: { class: 'p-4' },
-            // header: { class: 'font-bold text-2xl' },
             content: { class: 'grid gap-3' },
           }"
           toggleable
@@ -26,13 +23,13 @@
             <div>
               <!-- Court Info -->
               <div class="text-sm text-color-muted">
-                Platz {{ match.court }}
+                {{ t('steps.tournament_plan.labels.round_header', { n: match.court }) }}
               </div>
               <div
                 v-if="match.pair != null"
                 class="flex col-span-12"
               >
-                {{ match.pair.team1 }} - {{ match.pair.team2 }}
+                {{ t('steps.tournament_plan.labels.match', { team_1: match.pair.team1, team_2: match.pair.team2 }) }}
               </div>
             </div>
           </div>
@@ -40,12 +37,12 @@
       </div>
       <div class="mt-6">
         <p-button
-          label="Exportieren als Excel"
+          :label="t('steps.tournament_plan.labels.export_to_excel')?.toLocaleString()"
           severity="success"
           class="mb-6"
           @click="exportToExcel"
         />
-        <div class="link">
+        <div class="overflow-hidden text-ellipsis whitespace-nowrap">
           <link-with-copy
             :url="longUrl"
           />
@@ -59,7 +56,7 @@
       <message
         severity="error"
       >
-        Es konnte leider kein Plan berechnet werden.
+        {{ t('steps.tournament_plan.errors.no_plan') }}
       </message>
     </div>
   </div>
@@ -81,17 +78,10 @@ const emit = defineEmits<{
   export: [];
 }>();
 
+const { t } = useI18n();
 const { createUrl } = useLinkTools();
 
 const longUrl = computed(() => createUrl(props.data));
 
 const exportToExcel = () => emit('export');
 </script>
-
-<style scoped lang="scss">
-.link {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-</style>

@@ -1,9 +1,7 @@
 <template>
   <div>
     <p class="font-semibold font-2xl">
-      Bitte erfasse in diesem Schritt alle Paarungen, die bei der Erzeugung des Spielplans
-      <strong>ausgeschlossen</strong> werden sollen. Wenn du keine Paarungen ausschließen
-      willst, dann klicke einfach auf "Weiter".
+      {{ t('steps.conflicting_pairs.intro') }}
     </p>
     <message
       v-for="error in globalError"
@@ -21,7 +19,7 @@
       <dropdown
         v-model="pair.team1"
         :options="getAvailableTeams(index, 'A')"
-        placeholder="Team 1"
+        :placeholder="t('steps.conflicting_pairs.labels.team_1')?.toLocaleString()"
         class="w-full md:w-5/12"
       />
       <div class="flex flex-col md:flex-row justify-between items-center w-full md:w-7/12 gap-4">
@@ -29,7 +27,7 @@
           v-model="pair.team2"
           :options="getAvailableTeams(index, 'B')"
           :disabled="!pair.team1"
-          placeholder="Team 2"
+          :placeholder="t('steps.conflicting_pairs.labels.team_2')?.toLocaleString()"
           class="w-full md:w-2/3"
           @change="onChange"
         />
@@ -68,14 +66,16 @@ const emit = defineEmits<{
   update: [returnType];
 }>();
 
+const { t } = useI18n();
+
 const teamOptions = ref<string[]>(props.data.teamNames);
 const pairs = ref<Pair[]>(props.data.conflictPairs.length ? props.data.conflictPairs : []);
 
 const schema = z.object({
   conflictPairs: z.array(
     z.object({
-      team1: z.string().min(1, 'Bitte wähle eine Mannschaft aus.'),
-      team2: z.string().min(1, 'Bitte wähle eine Mannschaft aus.'),
+      team1: z.string().min(1, t('steps.conflicting_pairs.errors.select_team')?.toLocaleString()),
+      team2: z.string().min(1, t('steps.conflicting_pairs.errors.select_team')?.toLocaleString()),
     })
       .transform(({ team1, team2 }) => {
         return new Pair(team1, team2);
@@ -91,7 +91,7 @@ const schema = z.object({
         }
         return true;
       },
-      { message: 'Bitte erfasse keine Paarung doppelt. Dabei spielt die Reihenfolge der Mannschaften keine Rolle.' },
+      { message: t('steps.conflicting_pairs.errors.duplicated')?.toLocaleString() },
     ),
 });
 
@@ -166,13 +166,3 @@ watch(() => props.data.teamNames, () => {
   teamOptions.value = props.data.teamNames;
 });
 </script>
-
-<style scoped lang="scss">
-.no-break {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  gap: 3px;
-}
-</style>
