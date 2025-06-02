@@ -8,11 +8,11 @@
         />
       </template>
       <template #subtitle>
-        Fehler {{ error.statusCode || 'Unbekannt' }}
+        {{ subTitle }}
       </template>
       <template #content>
         <p class="text-gray-700 text-lg">
-          {{ error.message || 'Ein unerwarteter Fehler ist aufgetreten.' }}
+          {{ message }}
         </p>
       </template>
       <template #footer>
@@ -21,19 +21,34 @@
           icon="pi pi-home"
           severity="success"
           class="mt-4"
-          @click="$router.push('/')"
+          @click="router.push('/')"
         />
       </template>
     </card>
   </div>
 </template>
 
-<script setup>
-const props = defineProps({
-  error: Object,
+<script setup lang="ts">
+const props = defineProps<{
+  error: object;
+}>();
+
+const router = useRouter();
+
+const pageTitle = computed<string>(() => {
+  if ('statusCode' in props.error && props.error.statusCode === 404) {
+    return 'Seite nicht gefunden';
+  }
+  return 'Fehler';
 });
+const subTitle = computed<string>(() =>
+  'statusCode' in props.error ? `Fehler ${props.error.statusCode}` : 'Unbekannt',
+);
+const message = computed<string>(() =>
+  'message' in props.error ? `${props.error.message}` : 'Ein unerwarteter Fehler ist aufgetreten.',
+);
 
 useSeoMeta({
-  title: props.error.statusCode === 404 ? 'Seite nicht gefunden - Plan4Kick' : 'Fehler - Plan4Kick',
+  title: pageTitle.value,
 });
 </script>

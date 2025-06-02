@@ -420,12 +420,7 @@ export default defineNuxtConfig({
   },
 
   eslint: {
-    config: {
-      stylistic: {
-        semi: true,
-        quotes: 'single',
-      },
-    },
+    checker: true,
   },
 
   i18n: {

@@ -9,10 +9,10 @@ import ErrorDisplay from '~/components/common/error/ErrorDisplay.vue';
 
 const DefaultLayout = defineAsyncComponent(() => import('@/layouts/default.vue'));
 
-defineProps({
+defineProps<{
   error: {
-    type: Object,
-    required: true,
-  },
-});
+    type: object;
+    required: true;
+  };
+}>();
 </script>

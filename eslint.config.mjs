@@ -1,6 +1,36 @@
 // @ts-check
-import withNuxt from './.nuxt/eslint.config.mjs';
+import { createConfigForNuxt } from '@nuxt/eslint-config/flat';
+import vuePlugin from 'eslint-plugin-vue';
+import vueI18n from '@intlify/eslint-plugin-vue-i18n';
 
-export default withNuxt(
-  // Your custom configs here
-);
+const nuxtConfig = await createConfigForNuxt({
+  features: {
+    stylistic: {
+      indent: 2,
+      semi: true,
+      quotes: 'single',
+    },
+  },
+});
+
+// zusätzlicher Block mit plugin:vue/recommended
+const vueRecommendedConfig = {
+  files: ['**/*.vue'],
+  plugins: {
+    vue: vuePlugin,
+  },
+  rules: {
+    ...vuePlugin.configs['strongly-recommended'].rules,
+  },
+};
+
+export default [
+  ...nuxtConfig,
+  vueRecommendedConfig,
+  ...vueI18n.configs.recommended,
+  {
+    rules: {
+      '@intlify/vue-i18n/no-raw-text': 'error',
+    },
+  },
+];
