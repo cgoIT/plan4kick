@@ -10,7 +10,7 @@
         }"
       >
         <template #header>
-          <h1>Spielplan generieren</h1>
+          <h1>{{ t('title') }}</h1>
         </template>
         <template #content>
           <stepper
@@ -70,7 +70,7 @@ const { decompressJson } = useCompress();
 const { generate } = useSpielplanGenerator();
 
 useSeoMeta({
-  title: 'Spielplan generieren',
+  title: t('title')?.toLocaleString(),
 });
 
 const prevLabel = t('common.labels.back');

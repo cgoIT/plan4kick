@@ -49,5 +49,11 @@
       "hl": "Spielplan",
       "name": "Spielplan"
     }
+  },
+  "shortLink": {
+    "intro": "Erzeuge einen Kurz-Link für deinen Spielplan",
+    "to_accept_message": "Ich bin damit einverstanden, dass durch die Erzeugung des Kurz-Links die Daten meines Spielplans auf dem Server des Anbieters für bis zu 60 Tage gespeichert werden.",
+    "to_accept_hint": "Um den Kurz-Link anzeigen zu können, musst du vorab die obige Checkbox aktivieren und anschließen den Button \"Kurz-Link erzeugen\" klicken.",
+    "not_online": "Um einen Kurzlink erstellen zu können, musst du Online sein."
   }
 }

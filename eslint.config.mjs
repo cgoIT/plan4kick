@@ -3,6 +3,19 @@ import { createConfigForNuxt } from '@nuxt/eslint-config/flat';
 import vuePlugin from 'eslint-plugin-vue';
 import vueI18n from '@intlify/eslint-plugin-vue-i18n';
 
+const ignores = [
+  'node_modules/*',
+  '.github/*',
+  '.data/*',
+  '.husky/*',
+  '.idea/*',
+  '.nuxt/*',
+  '.output/*',
+  '**/_locales/*',
+  '**/*.json',
+  '**/*.yaml',
+];
+
 const nuxtConfig = await createConfigForNuxt({
   features: {
     stylistic: {
@@ -25,12 +38,16 @@ const vueRecommendedConfig = {
 };
 
 export default [
+  {
+    ignores,
+  },
   ...nuxtConfig,
   vueRecommendedConfig,
   ...vueI18n.configs.recommended,
   {
     rules: {
       '@intlify/vue-i18n/no-raw-text': 'error',
+      '@intlify/vue-i18n/no-missing-keys': 'off',
     },
   },
 ];

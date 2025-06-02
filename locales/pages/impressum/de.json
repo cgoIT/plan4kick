@@ -1,1 +1,8 @@
-{}
+{
+  "title": "Impressum",
+  "labels": {
+    "contact": "Kontakt",
+    "source": "Quelle: ",
+    "e_recht": "eRecht24"
+  }
+}

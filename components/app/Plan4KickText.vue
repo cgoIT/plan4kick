@@ -1,5 +1,6 @@
 <template>
   <span :class="[{ 'ml-4': !noPadding, '': noPadding }]">
+    <!-- eslint-disable-next-line @intlify/vue-i18n/no-raw-text -->
     <span class="red">Plan</span><span>4Kick</span>
   </span>
 </template>

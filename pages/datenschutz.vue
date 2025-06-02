@@ -1,3 +1,4 @@
+<!-- eslint-disable @intlify/vue-i18n/no-raw-text -->
 <template>
   <div class="grid grid-cols-12 gap-8">
     <div class="col-span-12">
@@ -280,8 +281,10 @@
 </template>
 
 <script setup lang="ts">
+const { t } = useI18n();
+
 useSeoMeta({
-  title: 'Datenschutzerklärung',
+  title: t('title')?.toLocaleString(),
 });
 </script>
 

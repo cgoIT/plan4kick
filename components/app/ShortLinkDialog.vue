@@ -11,7 +11,7 @@
       v-else
       severity="info"
     >
-      Um einen Kurzlink erstellen zu können, musst du Online sein.
+      {{ t('shortLink.not_online') }}
     </message>
     <p-dialog
       v-if="isOnline"
@@ -27,7 +27,7 @@
         <span
           class="text-surface-500 dark:text-surface-400 block mb-8"
         >
-          Erzeuge einen Kurz-Link für deinen Spielplan
+          {{ t('shortLink.intro') }}
         </span>
         <div class="flex gap-2">
           <checkbox
@@ -36,8 +36,7 @@
             binary
           />
           <label for="acceptId">
-            Ich bin damit einverstanden, dass durch die Erzeugung des Kurz-Links die Daten meines
-            Spielplans auf dem Server des Anbieters für bis zu 60 Tage gespeichert werden.
+            {{ t('shortLink.to_accept_message') }}
           </label>
         </div>
         <div class="h-20">
@@ -45,8 +44,7 @@
             v-if="!showShortLink"
             severity="info"
           >
-            Um den Kurz-Link anzeigen zu können, musst du vorab die obige Checkbox aktivieren und
-            anschließen den Button "Kurz-Link erzeugen" klicken.
+            {{ t('shortLink.to_accept_hint') }}
           </message>
           <create-short-link
             v-else
@@ -82,6 +80,7 @@ const props = defineProps<{
   url: string;
 }>();
 
+const { t } = useI18n();
 const { isOnline } = useNetworkStatus();
 
 const visible = ref<boolean>(false);
