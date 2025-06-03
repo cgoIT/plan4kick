@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.2.2](https://github.com/cgoIT/plan4kick/compare/v1.2.1...v1.2.2) (2025-06-03)
+
+
+### Bug Fixes
+
+* adapt texts in PwaInstall prompt ([592b23f](https://github.com/cgoIT/plan4kick/commit/592b23f842eb5d1134d59f3135a6110f1707adb9))
+* add translations ([cbb8de1](https://github.com/cgoIT/plan4kick/commit/cbb8de167fe02db6b5362069f9db6bdab1534d8d))
+* and more translations ([7e50825](https://github.com/cgoIT/plan4kick/commit/7e50825e670dca24baaf82df8d914b827de89935))
+* fix linting errors ([7884602](https://github.com/cgoIT/plan4kick/commit/788460255a4893ec6e004515983f4801be2886f8))
+* prevent duplicated html in PwaInstall ([1dbeaec](https://github.com/cgoIT/plan4kick/commit/1dbeaecc7886fc1bc8e997bfd942788f2e4520bb))
+* use nuxtjs/i18n and component local translations ([27c9600](https://github.com/cgoIT/plan4kick/commit/27c960017364655336887177354ffad9f1e9f218))
+
 ## [1.2.1](https://github.com/cgoIT/plan4kick/compare/v1.2.0...v1.2.1) (2025-06-01)
 
 
