@@ -18,7 +18,7 @@
       <div class="flex items-center gap-2">
         <p-button
           type="button"
-          :title="t('menubar.dark_mode_toggle_title')?.toLocaleString()"
+          :title="t('dark_mode_toggle_title')"
           severity="secondary"
           size="large"
           variant="text"
@@ -51,3 +51,8 @@ const { t } = useI18n();
   margin-left: 2rem;
 }
 </style>
+
+<i18n lang="yaml">
+de:
+  dark_mode_toggle_title: Hell-/Dunkel-Modus umschalten
+</i18n>

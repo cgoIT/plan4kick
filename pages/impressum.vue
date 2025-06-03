@@ -25,11 +25,13 @@
             </p>
 
             <p>
-              {{ t('labels.source') }} <nuxt-link
+              {{ t('labels.source') }}
+              <nuxt-link
                 to="https://www.e-recht24.de"
                 target="_blank"
                 external
-              >{{ t('labels.e_recht') }}</nuxt-link>
+              >{{ t('labels.e_recht') }}
+              </nuxt-link>
             </p>
           </div>
         </template>
@@ -42,7 +44,7 @@
 const { t } = useI18n();
 
 useSeoMeta({
-  title: t('title')?.toLocaleString(),
+  title: t('title'),
 });
 </script>
 
@@ -51,3 +53,12 @@ h2 {
   margin-top: 1rem;
 }
 </style>
+
+<i18n lang="yaml">
+de:
+  title: Impressum
+  labels:
+    contact: Kontakt
+    source: "Quelle: "
+    e_recht: eRecht24
+</i18n>

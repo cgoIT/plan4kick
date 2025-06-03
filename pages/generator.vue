@@ -49,7 +49,7 @@
 
 <script setup lang="ts">
 import * as XLSX from 'xlsx';
-import type { GeneratorStepProps, PlanData } from '~/utils/types';
+import type { GeneratorStepProps, PlanData } from '~/types/generator';
 import TeamCountInput from '~/components/generator-steps/TeamCountInput.vue';
 import TeamNamesInput from '~/components/generator-steps/TeamNamesInput.vue';
 import ConflictPairSelector from '~/components/generator-steps/ConflictPairSelector.vue';
@@ -70,7 +70,7 @@ const { decompressJson } = useCompress();
 const { generate } = useSpielplanGenerator();
 
 useSeoMeta({
-  title: t('title')?.toLocaleString(),
+  title: t('title'),
 });
 
 const prevLabel = t('common.labels.back');
@@ -116,8 +116,8 @@ const exportToExcel = () => {
   if (!formData.value.plan || formData.value.plan.length === 0) {
     toast.add({
       severity: 'error',
-      summary: 'Export nach Excel',
-      detail: 'Es gibt keinen Spielplan, der exportiert werden kann!',
+      summary: t('errors.export.summary'),
+      detail: t('errors.export.detail'),
       life: 3000,
     });
     return;
@@ -151,11 +151,11 @@ const exportToExcel = () => {
 
 const stepItems = computed<GeneratorStepProps[]>(() => [
   {
-    label: t('steps.team_count.hl')?.toLocaleString(),
+    label: t('steps.team_count'),
     component: TeamCountInput,
     buttons: [
       {
-        label: nextLabel?.toLocaleString(),
+        label: nextLabel,
         severity: 'success',
         icon: 'pi pi-arrow-right',
         onClick: nextStep,
@@ -164,17 +164,17 @@ const stepItems = computed<GeneratorStepProps[]>(() => [
     ],
   },
   {
-    label: t('steps.team_names.hl')?.toLocaleString(),
+    label: t('steps.team_names'),
     component: TeamNamesInput,
     buttons: [
       {
-        label: prevLabel?.toLocaleString(),
+        label: prevLabel,
         severity: 'secondary',
         icon: 'pi pi-arrow-left',
         onClick: prevStep,
       },
       {
-        label: nextLabel?.toLocaleString(),
+        label: nextLabel,
         severity: 'success',
         icon: 'pi pi-arrow-right',
         onClick: nextStep,
@@ -183,17 +183,17 @@ const stepItems = computed<GeneratorStepProps[]>(() => [
     ],
   },
   {
-    label: t('steps.conflicting_pairs.hl')?.toLocaleString(),
+    label: t('steps.conflicting_pairs'),
     component: ConflictPairSelector,
     buttons: [
       {
-        label: prevLabel?.toLocaleString(),
+        label: prevLabel,
         severity: 'secondary',
         icon: 'pi pi-arrow-left',
         onClick: prevStep,
       },
       {
-        label: nextLabel?.toLocaleString(),
+        label: nextLabel,
         severity: 'success',
         icon: 'pi pi-arrow-right',
         onClick: nextStep,
@@ -202,17 +202,17 @@ const stepItems = computed<GeneratorStepProps[]>(() => [
     ],
   },
   {
-    label: t('steps.court_count.hl')?.toLocaleString(),
+    label: t('steps.court_count'),
     component: CourtCountInput,
     buttons: [
       {
-        label: prevLabel?.toLocaleString(),
+        label: prevLabel,
         severity: 'secondary',
         icon: 'pi pi-arrow-left',
         onClick: prevStep,
       },
       {
-        label: generateLabel?.toLocaleString(),
+        label: generateLabel,
         severity: 'success',
         icon: 'pi pi-cog',
         onClick: generateTournament,
@@ -221,18 +221,18 @@ const stepItems = computed<GeneratorStepProps[]>(() => [
     ],
   },
   {
-    label: t('steps.match_plan.hl')?.toLocaleString(),
+    label: t('steps.tournament_plan'),
     component: TournamentPlan,
     onExport: exportToExcel,
     buttons: [
       {
-        label: prevLabel?.toLocaleString(),
+        label: prevLabel,
         severity: 'secondary',
         icon: '',
         onClick: prevStep,
       },
       {
-        label: restartLabel?.toLocaleString(),
+        label: restartLabel,
         severity: 'danger',
         onClick: reset,
       },
@@ -301,11 +301,11 @@ const loadPlanFromUrl = (): PlanData | null => {
       };
     }
     catch (e) {
-      const errorMessage = e instanceof Error ? e.message : 'Unbekannter Fehler';
+      const errorMessage = e instanceof Error ? e.message : t('errors.load_plan.default_message');
       toast.add({
         severity: 'error',
-        summary: 'Fehler beim Laden des Spielplans',
-        detail: `Der Spielplan konnte nicht geladen werden (${errorMessage}).`,
+        summary: t('errors.load_plan.summary'),
+        detail: t('errors.load_plan.detail', { errorMessage }),
         life: 5000,
       });
       console.error('Invalid plan in URL:', e);
@@ -320,3 +320,22 @@ const loadPlanFromUrl = (): PlanData | null => {
   padding-inline-start: 0;
 }
 </style>
+
+<i18n lang="yaml">
+de:
+  title: Spielplan erzeugen
+  steps:
+    team_count: Anzahl Mannschaften
+    team_names: Namen der Mannschaften
+    conflicting_pairs: "\"Ausgeschlossene\" Paarungen"
+    court_count: Spielfelder
+    tournament_plan: Spielplan
+  errors:
+    load_plan:
+      summary: Fehler beim Laden des Spielplans
+      detail: Der Spielplan konnte nicht geladen werden ({errorMessage}).
+      default_message: Unbekannter Fehler
+    export:
+      summary: Export nach Excel
+      detail: Es gibt keinen Spielplan, der exportiert werden kann!
+</i18n>

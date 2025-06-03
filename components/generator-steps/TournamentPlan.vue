@@ -1,7 +1,7 @@
 <template>
   <div>
     <p class="font-semibold font-2xl">
-      {{ t('steps.tournament_plan.intro') }}
+      {{ t('intro') }}
     </p>
     <div v-if="tournamentPlan.length > 0">
       <div class="grid lg:grid-cols-3 gap-6">
@@ -9,7 +9,7 @@
         <panel
           v-for="(round, roundIndex) in tournamentPlan"
           :key="roundIndex"
-          :header="t('steps.tournament_plan.labels.round_header', { n: roundIndex + 1 })?.toLocaleString()"
+          :header="t('labels.round_header', { n: roundIndex + 1 })"
           :pt="{
             content: { class: 'grid gap-3' },
           }"
@@ -23,13 +23,18 @@
             <div>
               <!-- Court Info -->
               <div class="text-sm text-color-muted">
-                {{ t('steps.tournament_plan.labels.round_header', { n: match.court }) }}
+                {{ t('labels.round_header', { n: match.court }) }}
               </div>
               <div
                 v-if="match.pair != null"
                 class="flex col-span-12"
               >
-                {{ t('steps.tournament_plan.labels.match', { team_1: match.pair.team1, team_2: match.pair.team2 }) }}
+                {{
+                  t('labels.match', {
+                    team_1: match.pair.team1 ?? '',
+                    team_2: match.pair.team2 ?? '',
+                  })
+                }}
               </div>
             </div>
           </div>
@@ -37,7 +42,7 @@
       </div>
       <div class="mt-6">
         <p-button
-          :label="t('steps.tournament_plan.labels.export_to_excel')?.toLocaleString()"
+          :label="t('labels.export_to_excel')"
           severity="success"
           class="mb-6"
           @click="exportToExcel"
@@ -56,14 +61,14 @@
       <message
         severity="error"
       >
-        {{ t('steps.tournament_plan.errors.no_plan') }}
+        {{ t('errors.no_plan') }}
       </message>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { GeneratorStepProps, PlanData } from '~/utils/types';
+import type { GeneratorStepProps, PlanData } from '~/types/generator';
 import LinkWithCopy from '~/components/common/link/LinkWithCopy.vue';
 import ShortLinkDialog from '~/components/app/ShortLinkDialog.vue';
 import type { Match } from '~/composables/useSpielplanGenerator';
@@ -85,3 +90,17 @@ const longUrl = computed(() => createUrl(props.data));
 
 const exportToExcel = () => emit('export');
 </script>
+
+<i18n lang="yaml">
+de:
+  intro: Du kannst den erzeugten Spielplan als Excel-Arbeitsmappe exportieren.
+    Außerdem hast du die Möglichkeit einen Kurz-Link für den Spielplan zu
+    generieren.
+  labels:
+    round_header: Runde {n}
+    court: Platz {n}
+    match: "{team_1} - {team_2}"
+    export_to_excel: Exportieren als Excel
+  errors:
+    no_plan: Es konnte leider kein Plan berechnet werden.
+</i18n>

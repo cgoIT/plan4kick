@@ -17,23 +17,30 @@
               <accordion-content>
                 <p class="m-0">
                   Mit dem kostenfreien Online-Tool Plan4Kick kannst du ganz einfach Spielpläne für U9-Fußball5-Spieltage
-                  nach den Vorgaben des Bayerischen Fußball-Verbands (BFV) erstellen. Das Tool richtet sich an Jugendtrainer
+                  nach den Vorgaben des Bayerischen Fußball-Verbands (BFV) erstellen. Das Tool richtet sich an
+                  Jugendtrainer
                   und Organisatoren, die den Ablauf eines Spieltags effizient und fair planen möchten.
                 </p>
               </accordion-content>
             </accordion-panel>
             <accordion-panel value="1">
-              <accordion-header>Was unterscheidet dieses Tool von anderen Online-Spielplan-Generatoren?</accordion-header>
+              <accordion-header>
+                Was unterscheidet dieses Tool von anderen Online-Spielplan-Generatoren?
+              </accordion-header>
               <accordion-content>
                 <p class="m-0">
-                  Im Unterschied zu allgemeinen Turnierplanungs-Tools wie "MeinTurnierplan.de" wurde dieses Tool speziell
+                  Im Unterschied zu allgemeinen Turnierplanungs-Tools wie "MeinTurnierplan.de" wurde dieses Tool
+                  speziell
                   für die Organisation von U9-Fußball5-Spieltagen entwickelt. Es sorgt dafür, dass alle teilnehmenden
-                  Mannschaften möglichst gleich oft auf den unterschiedlichen Feldtypen (z.B. mit Mini- und Kleinfeldtoren)
+                  Mannschaften möglichst gleich oft auf den unterschiedlichen Feldtypen (z.B. mit Mini- und
+                  Kleinfeldtoren)
                   eingesetzt werden – das sorgt für eine faire und ausgewogene Nutzung der Spielflächen.
                 </p>
                 <p class="m-0">
-                  Darüber hinaus kannst du bestimmte Paarungen gezielt ausschließen. So lässt sich beispielsweise verhindern,
-                  dass zwei Mannschaften desselben Vereins gegeneinander spielen. Das erleichtert dir die Organisation und hilft,
+                  Darüber hinaus kannst du bestimmte Paarungen gezielt ausschließen. So lässt sich beispielsweise
+                  verhindern,
+                  dass zwei Mannschaften desselben Vereins gegeneinander spielen. Das erleichtert dir die Organisation
+                  und hilft,
                   ungewünschte Konstellationen von Anfang an zu vermeiden. Diese Funktion ist auch für Festivals mit
                   ausschließlich gleichen Feldtypen interessant.
                 </p>
@@ -54,7 +61,8 @@
                 </p>
                 <p class="m-0">
                   Weitere Informationen zur Speicherung und Verarbeitung von Daten findest du in unserer
-                  <nuxt-link to="/datenschutz">Datenschutzerklärung</nuxt-link>.
+                  <nuxt-link to="/datenschutz">Datenschutzerklärung</nuxt-link>
+                  .
                 </p>
               </accordion-content>
             </accordion-panel>
@@ -73,7 +81,9 @@
               </accordion-content>
             </accordion-panel>
             <accordion-panel value="4">
-              <accordion-header>Ich habe einen Fehler gefunden oder eine Idee zur Verbesserung – was kann ich tun?</accordion-header>
+              <accordion-header>
+                Ich habe einen Fehler gefunden oder eine Idee zur Verbesserung – was kann ich tun?
+              </accordion-header>
               <accordion-content>
                 <p class="m-0">
                   Wir freuen uns über jedes Feedback! Wenn dir ein Fehler aufgefallen ist oder du einen Vorschlag hast,
@@ -82,7 +92,9 @@
                     to="mailto:kontakt@plan4kick.de"
                     target="_blank"
                     external
-                  >kontakt@plan4kick.de</nuxt-link>.
+                  >kontakt@plan4kick.de
+                  </nuxt-link>
+                  .
                 </p>
                 <p class="m-0">
                   Jede Rückmeldung hilft uns, das Angebot noch nutzerfreundlicher und besser zu gestalten.
@@ -101,6 +113,11 @@
 const { t } = useI18n();
 
 useSeoMeta({
-  title: t('title')?.toLocaleString(),
+  title: t('title'),
 });
 </script>
+
+<i18n lang="yaml">
+de:
+  title: Häufige Fragen
+</i18n>

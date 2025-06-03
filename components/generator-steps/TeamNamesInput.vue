@@ -1,7 +1,7 @@
 <template>
   <div>
     <p class="font-semibold font-2xl">
-      {{ t('steps.team_names.intro') }}
+      {{ t('intro') }}
     </p>
     <message
       v-for="error in globalError"
@@ -20,12 +20,12 @@
         <input-text
           v-model="teamNames[index]"
           :invalid="`teamNames.${index}` in fieldErrors"
-          :placeholder="t('steps.team_names.labels.team', { n: index + 1 })?.toLocaleString()"
+          :placeholder="t('labels.team', { n: index + 1 })"
           fluid
           @blur="handleBlur"
           @focus="handleFocus"
         />
-        <label class="mr-3">{{ t('steps.team_names.labels.team', { n: index + 1 }) }}</label>
+        <label class="mr-3">{{ t('labels.team', { n: index + 1 }) }}</label>
       </ifta-label>
     </div>
   </div>
@@ -33,7 +33,7 @@
 
 <script setup lang="ts">
 import { z } from 'zod';
-import type { GeneratorStepProps, PlanData } from '~/utils/types';
+import type { GeneratorStepProps, PlanData } from '~/types/generator';
 
 type returnType = Pick<PlanData, 'teamNames'>;
 const model = defineModel<boolean>('valid', {
@@ -55,7 +55,7 @@ const isFieldFocused = ref(false);
 
 const schema = z.object({
   teamNames: z.array(
-    z.string().min(1, t('steps.team_names.errors.not_empty')?.toLocaleString()),
+    z.string().min(1, t('errors.not_empty')),
   ),
 });
 
@@ -64,7 +64,7 @@ const { validate, globalError, fieldErrors } = useZodValidation<returnType>(sche
 function initTeamNames() {
   teamNames.value = Array.from({ length: teamCount.value },
     (_, i) => teamNames.value[i]
-      || (t('steps.team_names.labels.team', { n: i + 1 })?.toLocaleString() ?? ''));
+      || (t('labels.team', { n: i + 1 }) ?? ''));
   validateAndEmit();
 }
 
@@ -95,3 +95,12 @@ function handleBlur() {
   }, 0);
 }
 </script>
+
+<i18n lang="yaml">
+de:
+  intro: Bitte erfasse die Namen der einzelnen Teams.
+  labels:
+    team: Mannschaft {n}
+  errors:
+    not_empty: Bitte gib einen Mannschaftsnamen ein.
+</i18n>

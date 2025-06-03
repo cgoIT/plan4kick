@@ -1,7 +1,7 @@
 <template>
   <div>
     <p class="font-semibold font-2xl">
-      {{ t('steps.conflicting_pairs.intro') }}
+      {{ t('intro') }}
     </p>
     <message
       v-for="error in globalError"
@@ -19,7 +19,7 @@
       <dropdown
         v-model="pair.team1"
         :options="getAvailableTeams(index, 'A')"
-        :placeholder="t('steps.conflicting_pairs.labels.team_1')?.toLocaleString()"
+        :placeholder="t('labels.team_1')"
         class="w-full md:w-5/12"
       />
       <div class="flex flex-col md:flex-row justify-between items-center w-full md:w-7/12 gap-4">
@@ -27,7 +27,7 @@
           v-model="pair.team2"
           :options="getAvailableTeams(index, 'B')"
           :disabled="!pair.team1"
-          :placeholder="t('steps.conflicting_pairs.labels.team_2')?.toLocaleString()"
+          :placeholder="t('labels.team_2')"
           class="w-full md:w-2/3"
           @change="onChange"
         />
@@ -41,7 +41,7 @@
       </div>
     </div>
     <p-button
-      label="Paarung hinzufügen"
+      :label="t('labels.add_pair')"
       icon="pi pi-plus"
       severity="success"
       @click="add"
@@ -51,7 +51,7 @@
 
 <script setup lang="ts">
 import { z } from 'zod';
-import type { GeneratorStepProps, PlanData } from '~/utils/types';
+import type { GeneratorStepProps, PlanData } from '~/types/generator';
 import { Pair } from '~/composables/useSpielplanGenerator';
 
 type returnType = Pick<PlanData, 'conflictPairs'>;
@@ -74,8 +74,8 @@ const pairs = ref<Pair[]>(props.data.conflictPairs.length ? props.data.conflictP
 const schema = z.object({
   conflictPairs: z.array(
     z.object({
-      team1: z.string().min(1, t('steps.conflicting_pairs.errors.select_team')?.toLocaleString()),
-      team2: z.string().min(1, t('steps.conflicting_pairs.errors.select_team')?.toLocaleString()),
+      team1: z.string().min(1, t('errors.select_team')),
+      team2: z.string().min(1, t('errors.select_team')),
     })
       .transform(({ team1, team2 }) => {
         return new Pair(team1, team2);
@@ -91,7 +91,7 @@ const schema = z.object({
         }
         return true;
       },
-      { message: t('steps.conflicting_pairs.errors.duplicated')?.toLocaleString() },
+      { message: t('errors.duplicated') },
     ),
 });
 
@@ -166,3 +166,18 @@ watch(() => props.data.teamNames, () => {
   teamOptions.value = props.data.teamNames;
 });
 </script>
+
+<i18n lang="yaml">
+de:
+  intro: Bitte erfasse in diesem Schritt alle Paarungen, die bei der Erzeugung des
+    Spielplans ausgeschlossen werden sollen. Wenn du keine
+    Paarungen ausschließen willst, dann klicke einfach auf "Weiter".
+  labels:
+    team_1: Mannschaft 1
+    team_2: Mannschaft 2
+    add_pair: Paarung hinzufügen
+  errors:
+    select_team: Bitte wähle eine Mannschaft aus.
+    duplicated: Bitte erfasse keine Paarung doppelt. Dabei spielt die Reihenfolge
+      der Mannschaften keine Rolle.
+</i18n>

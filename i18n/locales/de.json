@@ -1,0 +1,16 @@
+{
+  "common": {
+    "meta": {
+      "siteName": "Plan4Kick"
+    },
+    "labels": {
+      "back": "Zurück",
+      "continue": "Weiter",
+      "generate": "Spielplan generieren",
+      "restart": "Neu starten",
+      "back_to_home": "Zur Startseite",
+      "close": "Schließen",
+      "cancel": "Abbrechen"
+    }
+  }
+}

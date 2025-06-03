@@ -1,5 +1,5 @@
 <template>
-  <i18n-link
+  <nuxt-link
     to="/"
     class="layout-topbar-logo no-color"
   >
@@ -10,7 +10,7 @@
       :placeholder="img(logo, { h: 10, f: 'png', blur: 2, q: 50 })"
     />
     <plan4-kick-text />
-  </i18n-link>
+  </nuxt-link>
 </template>
 
 <script setup lang="ts">

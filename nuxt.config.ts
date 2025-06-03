@@ -11,13 +11,13 @@ export default defineNuxtConfig({
     '@nuxt/image',
     '@nuxt/test-utils',
     '@primevue/nuxt-module',
-    'nuxt-i18n-micro',
     '@nuxt/fonts',
     'nuxt-typed-router',
     'nuxt-security',
     '@nuxt/icon',
     '@nuxtjs/plausible',
     '@vite-pwa/nuxt',
+    '@nuxtjs/i18n',
   ],
 
   devtools: { enabled: true },
@@ -419,23 +419,28 @@ export default defineNuxtConfig({
     typeCheck: true,
   },
 
-  eslint: {
-    checker: true,
-  },
+  eslint: {},
 
   i18n: {
-    baseUrl: 'https://plan4kick.de',
+    bundle: {
+      optimizeTranslationDirective: false,
+    },
+    compilation: {
+      strictMessage: false,
+      escapeHtml: true,
+    },
+    langDir: 'locales',
     locales: [
       {
         code: 'de',
-        iso: 'de-DE',
-        dir: 'ltr',
+        language: 'de-DE',
+        file: 'de.json',
+        name: 'German',
       },
     ],
-    defaultLocale: 'de',
-    meta: true,
-    strategy: 'prefix_except_default',
     debug: false,
+    defaultLocale: 'de',
+    strategy: 'prefix_except_default',
   },
 
   plausible: {

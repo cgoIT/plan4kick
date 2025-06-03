@@ -1,4 +1,5 @@
-import type { PlanData, Shortlink } from '~/utils/types';
+import type { Shortlink } from '~/types/short-link';
+import type { PlanData } from '~/types/generator';
 
 const { compressJson } = useCompress();
 

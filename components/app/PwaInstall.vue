@@ -27,6 +27,7 @@
 <script setup lang="ts">
 import type { ButtonProps } from 'primevue/button';
 
+const { t } = useI18n();
 const pwa = usePWA();
 
 const data = computed<{
@@ -35,24 +36,25 @@ const data = computed<{
   buttons: ButtonProps[];
 } | null>(() => {
   if (pwa?.offlineReady || pwa?.needRefresh) {
-    let headline = 'PWA aktualisieren';
-    let message = 'Es gibt eine neue Version von Plan4Kick. Bitte klicke auf den Button "Aktualisieren", '
-      + 'um die neue Version zu laden.';
+    let headline = t('update.headline');
+    let message = t('update.message');
     const buttons: ButtonProps[] = [{
       severity: 'secondary',
       size: 'small',
       variant: 'text',
-      label: 'Schließen',
+      label: t('common.labels.close'),
       rounded: true,
       onClick: () => pwa.cancelPrompt(),
     }];
     if (pwa?.offlineReady) {
-      headline = 'PWA installiert';
-      message = 'Du kannst Plan4Kick nun offline nutzen.';
+      headline = t('installed.headline');
+      message = t('installed.message');
+    }
+    else {
       buttons.push({
         severity: 'success',
         size: 'small',
-        label: 'Aktualisieren',
+        label: t('update.button'),
         rounded: true,
         onClick: () => pwa.updateServiceWorker(),
       });
@@ -61,21 +63,37 @@ const data = computed<{
   }
   else if (pwa?.showInstallPrompt && !pwa?.offlineReady && !pwa?.needRefresh) {
     return {
-      headline: 'PWA installieren',
-      message: 'Du kannst Plan4Kick als PWA installieren und dann auch offline nutzen.',
+      headline: t('install.headline'),
+      message: t('install.message'),
       buttons: [
         {
           severity: 'danger',
           size: 'small',
-          label: 'Abbrechen',
+          label: t('common.labels.cancel'),
           variant: 'text',
           rounded: true,
           onClick: () => pwa.cancelInstall(),
         },
-        { severity: 'success', size: 'small', label: 'PWA installieren', rounded: true, onClick: () => pwa.install() },
+        { severity: 'success', size: 'small', label: t('install.button'), rounded: true, onClick: () => pwa.install() },
       ],
     };
   }
   return null;
 });
 </script>
+
+<i18n lang="yaml">
+de:
+  install:
+    headline: PWA installieren
+    message: Du kannst Plan4Kick als PWA installieren und dann auch offline nutzen.
+    button: PWA installieren
+  update:
+    headline: PWA aktualisieren
+    message: Es gibt eine neue Version von Plan4Kick. Bitte klicke auf den Button
+      "Aktualisieren", um die neue Version zu laden.
+    button: Aktualisieren
+  installed:
+    headline: PWA installiert
+    message: Du kannst Plan4Kick nun offline nutzen.
+</i18n>

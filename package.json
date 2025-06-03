@@ -30,6 +30,7 @@
     "generate-pwa-assets": "pwa-assets-generator"
   },
   "dependencies": {
+    "@nuxtjs/i18n": "9.5.5",
     "@primeuix/themes": "^1.1.1",
     "@primevue/core": "^4.3.4",
     "@primevue/forms": "^4.3.4",
@@ -72,7 +73,6 @@
     "eslint": "^9.0.0",
     "eslint-plugin-vue": "^10.1.0",
     "husky": "^9.1.7",
-    "nuxt-i18n-micro": "^1.87.0",
     "nuxt-security": "2.2.0",
     "nuxt-typed-router": "3.8.0",
     "prettier": "^3.5.3",

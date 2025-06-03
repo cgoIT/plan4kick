@@ -17,7 +17,7 @@
       </template>
       <template #footer>
         <p-button
-          :label="t('common.labels.back_to_home')?.toLocaleString()"
+          :label="t('common.labels.back_to_home')"
           icon="pi pi-home"
           severity="success"
           class="mt-4"
@@ -38,22 +38,33 @@ const router = useRouter();
 
 const pageTitle = computed<string | undefined>(() => {
   if ('statusCode' in props.error && props.error.statusCode === 404) {
-    return t('common.errors.status_code.404')?.toLocaleString();
+    return t('status_code.404');
   }
-  return t('common.errors.label')?.toLocaleString();
+  return t('label');
 });
 const subTitle = computed<string>(() =>
   'statusCode' in props.error
-    ? t('common.errors.status_code.label', { statusCode: `${props.error.statusCode}` })?.toLocaleString() ?? ''
-    : t('common.errors.unknown.short')?.toLocaleString() ?? '',
+    ? t('status_code.label', { statusCode: `${props.error.statusCode}` }) ?? ''
+    : t('unknown.short') ?? '',
 );
 const message = computed<string>(() =>
   'message' in props.error
     ? `${props.error.message}`
-    : t('common.errors.unknown.short')?.toLocaleString() ?? '',
+    : t('unknown.short') ?? '',
 );
 
 useSeoMeta({
   title: pageTitle.value,
 });
 </script>
+
+<i18n lang="yaml">
+de:
+  label: Fehler
+  status_code:
+    "404": Seite nicht gefunden
+    label: Fehler {statusCode}
+  unknown:
+    short: Unbekannter Fehler
+    long: Es ist ein unerwarteter Fehler aufgetreten.
+</i18n>

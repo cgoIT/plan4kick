@@ -12,7 +12,7 @@
       icon="pi pi-clipboard"
       severity="secondary"
       text
-      :title="t('link_with_copy.label')?.toLocaleString()"
+      :title="t('label')"
       @click="copy"
     />
   </div>
@@ -33,18 +33,29 @@ const copy = async () => {
   if (await copyToClipboard(url.value)) {
     toast.add({
       severity: 'success',
-      summary: t('link_with_copy.success.summary')?.toLocaleString(),
-      detail: t('link_with_copy.success.detail')?.toLocaleString(),
+      summary: t('success.summary'),
+      detail: t('success.detail'),
       life: 5000,
     });
   }
   else {
     toast.add({
       severity: 'error',
-      summary: 'Fehler beim Kopieren',
-      detail: 'Bitte versuchen Sie es erneut.',
+      summary: t('error.summary'),
+      detail: t('error.detail'),
       life: 5000,
     });
   }
 };
 </script>
+
+<i18n lang="yaml">
+de:
+  label: Link kopieren
+  success:
+    summary: Link kopiert
+    detail: Der Link wurde in die Zwischenablage kopiert.
+  error:
+    summary: Fehler beim Kopieren
+    detail: Bitte versuchen Sie es erneut.
+</i18n>

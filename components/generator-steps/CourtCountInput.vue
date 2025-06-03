@@ -1,7 +1,7 @@
 <template>
   <div>
     <p class="font-semibold font-2xl">
-      {{ t('steps.court_count.intro') }}
+      {{ t('intro') }}
     </p>
     <message
       v-for="error in globalError"
@@ -19,7 +19,7 @@
           fluid
           show-buttons
         />
-        <label class="mr-3">{{ t('steps.court_count.labels.anz_kleinfeldtore') }}</label>
+        <label class="mr-3">{{ t('labels.anz_kleinfeldtore') }}</label>
       </ifta-label>
       <ifta-label>
         <input-number
@@ -28,7 +28,7 @@
           fluid
           show-buttons
         />
-        <label class="mr-3">{{ t('steps.court_count.labels.anz_minitore') }}</label>
+        <label class="mr-3">{{ t('labels.anz_minitore') }}</label>
       </ifta-label>
       <div class="flex gap-2">
         <checkbox
@@ -36,7 +36,7 @@
           input-id="onlyCompleteRounds"
           binary
         />
-        <label for="onlyCompleteRounds">{{ t('steps.court_count.labels.only_complete_rounds') }}</label>
+        <label for="onlyCompleteRounds">{{ t('labels.only_complete_rounds') }}</label>
       </div>
     </div>
   </div>
@@ -44,7 +44,7 @@
 
 <script setup lang="ts">
 import { z } from 'zod';
-import type { GeneratorStepProps, PlanData } from '~/utils/types';
+import type { GeneratorStepProps, PlanData } from '~/types/generator';
 
 const { t } = useI18n();
 
@@ -73,7 +73,7 @@ const schema = z.object({
     numberOfKleinfeldToreFelder,
     numberOfMinitoreFelder,
   }) => numberOfKleinfeldToreFelder + numberOfMinitoreFelder > 0,
-  { message: t('steps.court_count.errors.min_count')?.toLocaleString() },
+  { message: t('errors.min_count') },
   );
 
 const { validate, globalError, fieldErrors } = useZodValidation<returnType>(schema);
@@ -97,3 +97,17 @@ watch([
   onlyCompleteRounds,
 ], validateAndEmit, { immediate: true });
 </script>
+
+<i18n lang="yaml">
+de:
+  intro: Bitte erfasse die Anzahl der Felder. Wähle außerdem, ob im Spielplan nur
+    "vollständige Runden" (Runden, bei denen alle Felder belegt sind) erzeugt
+    werden sollen.
+  labels:
+    anz_kleinfeldtore: Felder mit Kleinfeldtoren
+    anz_minitore: Felder mit Minitoren
+    only_complete_rounds: Nur vollständige Runden im Spielplan generieren
+    generate_button: Spielplan generieren
+  errors:
+    min_count: Die Anzahl der Spielfelder muss mindestens 1 betragen.
+</i18n>

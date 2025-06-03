@@ -32,22 +32,22 @@ const { t } = useI18n();
 
 const menuItems = ref<MenuItem[]>([
   {
-    label: t('menubar.home')?.toLocaleString(),
+    label: t('home'),
     icon: 'material-symbols:home',
     route: '/',
   },
   {
-    label: t('menubar.generate')?.toLocaleString(),
+    label: t('generate'),
     icon: 'ri:ai-generate',
     route: '/generator',
   },
   {
-    label: t('menubar.faq')?.toLocaleString(),
+    label: t('faq'),
     icon: 'wpf:faq',
     route: '/faq',
   },
   {
-    label: t('menubar.more_links')?.toLocaleString(),
+    label: t('more_links'),
     items: [
       {
         label: '"Minifußball" in Bayern',
@@ -67,3 +67,11 @@ const menuItems = ref<MenuItem[]>([
   },
 ]);
 </script>
+
+<i18n lang="yaml">
+de:
+  home: Startseite
+  generate: Spielplan erzeugen
+  faq: Häufige Fragen
+  more_links: Weitere Links
+</i18n>
