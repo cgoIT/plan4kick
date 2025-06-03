@@ -46,11 +46,9 @@
 
     <div class="field">
       <label for="captcha">Sicherheitsfrage</label>
-      <altcha-widget
-        ref="altchaWidget"
-        style="--altcha-max-width:100%"
-        debug
-        test
+      <captcha-widget
+        v-if="isFormValid"
+        v-model:payload="captchaPayload"
       />
     </div>
 
@@ -69,9 +67,10 @@
 import { useForm } from 'vee-validate';
 import { z } from 'zod';
 import { toTypedSchema } from '@vee-validate/zod';
-import 'altcha';
+import CaptchaWidget from '~/components/common/captcha/CaptchaWidget.vue';
 
-const altchaWidget = ref<HTMLElement | null>(null);
+const captchaPayload = ref<string>('');
+const isFormValid = computed(() => true);
 
 const categories = [
   { label: 'Support', value: 'support@example.com' },
@@ -104,42 +103,21 @@ const { handleSubmit, errors, values, isSubmitting } = useForm({
   },
 });
 
-const onStateChange = (ev: CustomEvent | Event) => {
-  if ('detail' in ev) {
-    const { payload, state } = ev.detail;
-    if (state === 'verified' && payload) {
-      console.log('verified', payload);
-    }
-    else {
-      console.log('unverified', payload);
-    }
-  }
-};
-
-onMounted(() => {
-  if (altchaWidget.value) {
-    altchaWidget.value.addEventListener('statechange', onStateChange);
-  }
-});
-
-onUnmounted(() => {
-  if (altchaWidget.value) {
-    altchaWidget.value.removeEventListener('statechange', onStateChange);
-  }
-});
-
 const onSubmit = async (values: ContactFormData) => {
-  status.value = 'Nachricht wird gesendet...';
-  try {
-    await $fetch('/api/contact', {
-      method: 'POST',
-      body: values,
-    });
-    status.value = 'Erfolgreich gesendet!';
-  }
-  catch (err) {
-    console.error(err);
-    status.value = 'Fehler beim Senden.';
+  const isPayloadNotEmpty = captchaPayload.value.length > 0;
+  if (isFormValid.value && isPayloadNotEmpty) {
+    status.value = 'Nachricht wird gesendet...';
+    try {
+      await $fetch('/api/contact', {
+        method: 'POST',
+        body: values,
+      });
+      status.value = 'Erfolgreich gesendet!';
+    }
+    catch (err) {
+      console.error(err);
+      status.value = 'Fehler beim Senden.';
+    }
   }
 };
 </script>

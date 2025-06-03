@@ -26,12 +26,12 @@ export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig();
 
   const smtpConfig: SMTPTransport.Options = {
-    host: config.smtpHost,
+    host: config.smtpHost as string,
     port: Number(config.smtpPort),
     secure: false,
     auth: {
-      user: config.smtpUser ?? '',
-      pass: config.smtpPass ?? '',
+      user: config.smtpUser as string ?? '',
+      pass: config.smtpPass as string ?? '',
     },
   };
   const transporter = nodemailer.createTransport(smtpConfig);
