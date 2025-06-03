@@ -1,8 +1,8 @@
 <template>
   <div class="col-span-12">
     <card
-        class="flex items-center justify-center"
-        :pt="{
+      class="flex items-center justify-center"
+      :pt="{
         root: { class: 'pt-10' },
         title: { class: 'text-xl font-bold flex items-center justify-center' },
         subtitle: { class: 'text-xl font-bold text-center' },
@@ -11,13 +11,13 @@
     >
       <template #header>
         <nuxt-img
-            src="/logo.svg"
-            width="400px"
+          src="/logo.svg"
+          width="400px"
         />
       </template>
       <template #title>
         <h1>
-          <plan4-kick-text no-padding/>
+          <plan4-kick-text no-padding />
         </h1>
       </template>
       <template #subtitle>
@@ -30,7 +30,7 @@
 <script setup lang="ts">
 import Plan4KickText from '~/components/app/Plan4KickText.vue';
 
-const {t} = useI18n();
+const { t } = useI18n();
 </script>
 
 <i18n lang="yaml">

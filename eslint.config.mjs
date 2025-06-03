@@ -49,6 +49,9 @@ export default [
     rules: {
       '@intlify/vue-i18n/no-raw-text': 'error',
       '@intlify/vue-i18n/no-missing-keys': 'off',
+      '@intlify/vue-i18n/no-deprecated-modulo-syntax': 'off',
+      'vue/no-v-html': 'off',
+      '@intlify/vue-i18n/no-v-html': 'off',
     },
   },
 ];

@@ -1,39 +1,39 @@
 <template>
   <div>
     <p-button
-        v-if="isOnline"
-        :label="t('labels.header')"
-        severity="info"
-        variant="text"
-        @click="visible = true"
+      v-if="isOnline"
+      :label="t('labels.header')"
+      severity="info"
+      variant="text"
+      @click="visible = true"
     />
     <message
-        v-else
-        severity="info"
+      v-else
+      severity="info"
     >
       {{ t('not_online') }}
     </message>
     <p-dialog
-        v-if="isOnline"
-        v-model:visible="visible"
-        modal
-        :header="t('labels.header')"
-        :pt="{
+      v-if="isOnline"
+      v-model:visible="visible"
+      modal
+      :header="t('labels.header')"
+      :pt="{
         content: { class: 'grid gap-3' },
       }"
-        :style="{ width: '40rem' }"
+      :style="{ width: '40rem' }"
     >
       <template #default>
         <span
-            class="text-surface-500 dark:text-surface-400 block mb-8"
+          class="text-surface-500 dark:text-surface-400 block mb-8"
         >
           {{ t('intro') }}
         </span>
         <div class="flex gap-2">
           <checkbox
-              v-model="accepted"
-              input-id="acceptId"
-              binary
+            v-model="accepted"
+            input-id="acceptId"
+            binary
           />
           <label for="acceptId">
             {{ t('to_accept_message') }}
@@ -41,31 +41,31 @@
         </div>
         <div class="h-20">
           <message
-              v-if="!showShortLink"
-              severity="info"
+            v-if="!showShortLink"
+            severity="info"
           >
             {{ t('to_accept_hint') }}
           </message>
           <create-short-link
-              v-else
-              :url="longUrl"
+            v-else
+            :url="longUrl"
           />
         </div>
       </template>
       <template #footer>
         <div class="flex justify-end gap-2">
           <p-button
-              :label="t('labels.close_dialog')"
-              severity="secondary"
-              variant="text"
-              @click="hide"
+            :label="t('labels.close_dialog')"
+            severity="secondary"
+            variant="text"
+            @click="hide"
           />
           <p-button
-              type="button"
-              severity="success"
-              :label="t('labels.generate_btn')"
-              :disabled="!accepted"
-              @click="generate"
+            type="button"
+            severity="success"
+            :label="t('labels.generate_btn')"
+            :disabled="!accepted"
+            @click="generate"
           />
         </div>
       </template>
@@ -80,8 +80,8 @@ const props = defineProps<{
   url: string;
 }>();
 
-const {t} = useI18n();
-const {isOnline} = useNetworkStatus();
+const { t } = useI18n();
+const { isOnline } = useNetworkStatus();
 
 const visible = ref<boolean>(false);
 const accepted = ref<boolean>(false);
