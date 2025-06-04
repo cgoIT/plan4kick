@@ -31,13 +31,13 @@ const altchaStrings = JSON.stringify({
 });
 const altchaProps = {
   expire: expire,
-  challengeurl: undefined,
+  challengeurl: '/api/captcha/challenge',
   floating: false,
   // hideLogo: false,
   // hideFooter: false,
   strings: altchaStrings,
   debug: true,
-  test: true,
+  // test: false,
 };
 
 const widget = ref<HTMLElement | null>(null);

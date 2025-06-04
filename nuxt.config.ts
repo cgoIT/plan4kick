@@ -363,6 +363,9 @@ export default defineNuxtConfig({
       autoFocusFirstInput: false,
       appVersion: pkg.version,
     },
+    altcha: {
+      hmacKey: '',
+    },
     kutt: {
       enabled: process.env.KUTT_ENABLED === 'true',
       apiUrl: process.env.KUTT_API_URL,
