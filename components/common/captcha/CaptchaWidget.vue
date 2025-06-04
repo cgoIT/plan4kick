@@ -3,6 +3,9 @@
     <altcha-widget
       ref="widget"
       v-bind="altchaProps"
+      style="--altcha-color-base: var(--p-card-background);
+        --altcha-color-text: var(--text-color);
+        --altcha-color-error-text: var(--red-color);"
     />
   </client-only>
 </template>
@@ -18,7 +21,7 @@ const emit = defineEmits<{
 
 const { t } = useI18n();
 
-const expire = 3 * 1000;
+const expire = 120 * 1000;
 const altchaStrings = JSON.stringify({
   ariaLinkLabel: t('ariaLinkLabel'),
   error: t('error'),
@@ -32,12 +35,9 @@ const altchaStrings = JSON.stringify({
 const altchaProps = {
   expire: expire,
   challengeurl: '/api/captcha/challenge',
-  floating: false,
-  // hideLogo: false,
-  // hideFooter: false,
+  floating: true,
+  hideFooter: true,
   strings: altchaStrings,
-  debug: true,
-  // test: false,
 };
 
 const widget = ref<HTMLElement | null>(null);
@@ -70,9 +70,8 @@ onUnmounted(() => {
 </script>
 
 <style scoped lang="scss">
-.altcha-error + svg {
-  width: 48px;
-  height: 48px;
+.altcha-error svg {
+  display: none;
 }
 </style>
 

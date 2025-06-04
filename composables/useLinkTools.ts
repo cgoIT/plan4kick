@@ -17,7 +17,7 @@ async function shortenUrl(url: string, shortLink?: Shortlink): Promise<Shortlink
     body.address = shortLink.address;
   }
 
-  return await $fetch('/api/shorten', {
+  return await $fetch('/api/shortlink/shorten', {
     method: 'POST',
     body,
   });

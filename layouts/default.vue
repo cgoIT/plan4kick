@@ -47,6 +47,11 @@ const menuItems = ref<MenuItem[]>([
     route: '/faq',
   },
   {
+    label: t('contact'),
+    icon: 'mdi:connect-without-contact',
+    route: '/contact',
+  },
+  {
     label: t('more_links'),
     items: [
       {
@@ -73,5 +78,6 @@ de:
   home: Startseite
   generate: Spielplan erzeugen
   faq: Häufige Fragen
+  contact: Kontakt
   more_links: Weitere Links
 </i18n>

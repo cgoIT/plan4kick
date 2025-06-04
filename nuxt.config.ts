@@ -569,4 +569,10 @@ export default defineNuxtConfig({
       origin: '*',
     },
   },
+
+  tailwindcss: {
+    safelist: [
+      'altcha-error',
+    ],
+  },
 });

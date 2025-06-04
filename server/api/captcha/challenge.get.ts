@@ -1,13 +1,13 @@
 import { createChallenge } from 'altcha-lib';
+import logger from '~/utils/logger';
 
 export default defineEventHandler(async () => {
   const config = useRuntimeConfig();
   const hmacKey = config.altcha.hmacKey;
-  const log = logger.child({ logger: 'captcha.challenge' });
 
-  log.debug('Creating captcha challenge');
+  logger.debug('Creating captcha challenge');
   const challenge = await createChallenge({ hmacKey });
-  log.info(`Challenge created: ${challenge}`);
+  logger.info(`Challenge created: ${JSON.stringify(challenge)}`);
 
   return challenge;
 });
