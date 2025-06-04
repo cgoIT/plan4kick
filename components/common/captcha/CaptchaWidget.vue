@@ -18,12 +18,13 @@ const emit = defineEmits<{
 
 const { t } = useI18n();
 
-const expire = 60 * 1000;
+const expire = 3 * 1000;
 const altchaStrings = JSON.stringify({
   ariaLinkLabel: t('ariaLinkLabel'),
   error: t('error'),
   expired: t('expired'),
   label: t('label'),
+  footer: 'Geschützt durch <a href="https://altcha.org/" target="_blank" aria-label="Besuchen Sie Altcha.org">ALTCHA</a>',
   verified: t('verified'),
   verifying: t('verifying'),
   waitAlert: t('waitAlert'),
@@ -31,9 +32,9 @@ const altchaStrings = JSON.stringify({
 const altchaProps = {
   expire: expire,
   challengeurl: undefined,
-  floating: true,
-  hideLogo: true,
-  hideFooter: true,
+  floating: false,
+  // hideLogo: false,
+  // hideFooter: false,
   strings: altchaStrings,
   debug: true,
   test: true,
@@ -68,13 +69,21 @@ onUnmounted(() => {
 });
 </script>
 
+<style scoped lang="scss">
+.altcha-error + svg {
+  width: 48px;
+  height: 48px;
+}
+</style>
+
 <i18n lang="yaml">
 de:
-  ariaLinkLabel: Visit Altcha.org,
-  error: Prüfung fehlgeschlagen. Bitte versuche es erneut.,
-  expired: Prüfung ausgelaufen. Bitte versuche es erneut.,
-  label: Ich bin kein Bot,
-  verified: Erfolg!,
-  verifying: Prüfung läuft...,
-  waitAlert: Prüfung läuft... bitte warten.,
+  ariaLinkLabel: Visit Altcha.org
+  error: Prüfung fehlgeschlagen. Bitte versuche es erneut.
+  expired: Die Zeit für die automatische Überprüfung ist abgelaufen.
+    Bitte bestätige durch Anhaken der Checkbox, dass du ein Mensch bist.
+  label: Ich bin ein Mensch
+  verified: Erfolg!
+  verifying: Prüfung läuft...
+  waitAlert: Prüfung läuft... bitte warten.
 </i18n>

@@ -1,123 +1,186 @@
 <template>
-  <form @submit="handleSubmit(onSubmit)">
-    <div class="field">
-      <label for="name">Name</label>
-      <InputText
-        id="name"
-        v-model="values.name"
-        :class="{ 'p-invalid': errors.name }"
-      />
-      <small class="p-error">{{ errors.name }}</small>
+  <p-form
+      v-slot="$form"
+      :resolver="resolver"
+      :initial-values="initialValues"
+      class="flex flex-col gap-4 w-full md:w-2/3"
+      @submit="handleSubmit"
+  >
+    <div class="flex flex-col gap-1 md:w-1/2">
+      <float-label variant="on">
+        <input-text
+            id="name"
+            name="name"
+            :invalid="$form.name?.invalid"
+            fluid
+        />
+        <label for="name">{{ t('labels.name') }}</label>
+      </float-label>
+      <message
+          v-if="$form.name?.invalid"
+          severity="error"
+          size="small"
+          variant="simple"
+      >
+        {{
+          $form.name.error?.message
+        }}
+      </message>
     </div>
 
-    <div class="field">
-      <label for="email">E-Mail</label>
-      <InputText
-        id="email"
-        v-model="values.email"
-        :class="{ 'p-invalid': errors.email }"
-      />
-      <small class="p-error">{{ errors.email }}</small>
+    <div class="flex flex-col gap-1 md:w-1/2">
+      <float-label variant="on">
+        <input-text
+            id="email"
+            name="email"
+            :invalid="$form.email?.invalid"
+            fluid
+        />
+        <label for="email">{{ t('labels.email') }}</label>
+      </float-label>
+      <message
+          v-if="$form.email?.invalid"
+          severity="error"
+          size="small"
+          variant="simple"
+      >
+        {{ $form.email.error?.message }}
+      </message>
     </div>
 
-    <div class="field">
-      <label for="category">Kategorie</label>
-      <Dropdown
-        id="category"
-        v-model="values.category"
-        :options="categories"
-        option-label="label"
-        :class="{ 'p-invalid': errors.category }"
-        placeholder="Kategorie wählen"
-      />
-      <small class="p-error">{{ errors.category }}</small>
+    <div class="flex flex-col gap-1 md:w-1/2">
+      <float-label variant="on">
+        <p-select
+            id="category"
+            name="category"
+            :options="categories"
+            option-label="name"
+            :invalid="$form.category?.invalid"
+            fluid
+        />
+        <label for="category">{{ t('labels.category') }}</label>
+      </float-label>
+      <message
+          v-if="$form.category?.invalid"
+          severity="error"
+          size="small"
+          variant="simple"
+      >
+        {{ $form.category.error?.message }}
+      </message>
     </div>
 
-    <div class="field">
-      <label for="message">Nachricht</label>
-      <Textarea
-        id="message"
-        v-model="values.message"
-        rows="5"
-        :class="{ 'p-invalid': errors.message }"
-      />
-      <small class="p-error">{{ errors.message }}</small>
+    <div class="flex flex-col gap-1">
+      <float-label variant="on">
+        <p-textarea
+            id="message"
+            name="message"
+            cols="120"
+            rows="5"
+            :invalid="$form.message?.invalid"
+            fluid
+        />
+        <label for="message">{{ t('labels.message') }}</label>
+      </float-label>
+      <message
+          v-if="$form.message?.invalid"
+          severity="error"
+          size="small"
+          variant="simple"
+      >
+        {{ $form.message.error?.message }}
+      </message>
     </div>
 
-    <div class="field">
-      <label for="captcha">Sicherheitsfrage</label>
-      <captcha-widget
+    <captcha-widget
         v-if="isFormValid"
         v-model:payload="captchaPayload"
+    />
+
+    <div class="flex flex-row">
+      <p-button
+          severity="success"
+          label="Senden"
+          type="submit"
       />
     </div>
-
-    <Button
-      label="Senden"
-      type="submit"
-      :disabled="isSubmitting"
-    />
-    <p v-if="status">
-      {{ status }}
-    </p>
-  </form>
+  </p-form>
 </template>
 
 <script setup lang="ts">
-import { useForm } from 'vee-validate';
-import { z } from 'zod';
-import { toTypedSchema } from '@vee-validate/zod';
+import {z} from 'zod';
+import {zodResolver} from '@primevue/forms/resolvers/zod';
+import type {FormSubmitEvent} from '@primevue/forms';
 import CaptchaWidget from '~/components/common/captcha/CaptchaWidget.vue';
+
+const {t} = useI18n();
+const toast = useToast();
+
+const initialValues = ref<{
+  name: string;
+  email: string;
+  category?: { name: string; code: string };
+  message: string;
+}>({
+  name: '',
+  email: '',
+  category: undefined,
+  message: '',
+});
+
+const resolver = ref(zodResolver(
+    z.object({
+      name: z.string().min(2, 'Bitte gib deinen Namen ein.'),
+      email: z.string().email('Ungültige E-Mail-Adresse.'),
+      category: z.union([
+        z.object({
+          name: z.string().min(1, 'Bitte wähle eine Kategorie.'),
+        }),
+        z.any().refine(_ => false, {message: 'Bitte wähle eine Kategorie.'}),
+      ]),
+      message: z.string().min(10, 'Bitte gib eine Nachricht ein.'),
+    }),
+));
+
+const categories = ref([
+  {name: 'Fehler', code: 'bug'},
+  {name: 'Verbesserungsvorschlag', code: 'improvement'},
+  {name: 'Sonstiges', code: 'other'},
+]);
 
 const captchaPayload = ref<string>('');
 const isFormValid = computed(() => true);
 
-const categories = [
-  { label: 'Support', value: 'support@example.com' },
-  { label: 'Vertrieb', value: 'sales@example.com' },
-  { label: 'Allgemein', value: 'info@example.com' },
-];
-
-type ContactFormData = {
-  name: string;
-  email: string;
-  category: string;
-  message: string;
-};
-
-const ContactSchema = z.object({
-  name: z.string().min(2, 'Bitte gib deinen Namen ein.'),
-  email: z.string().email('Ungültige E-Mail-Adresse.'),
-  category: z.string().nonempty('Bitte wähle eine Kategorie.'),
-  message: z.string().min(10, 'Bitte gib eine Nachricht ein.'),
-});
-
-const status = ref('');
-const { handleSubmit, errors, values, isSubmitting } = useForm({
-  validationSchema: toTypedSchema(ContactSchema),
-  initialValues: {
-    name: '',
-    email: '',
-    category: '',
-    message: '',
-  },
-});
-
-const onSubmit = async (values: ContactFormData) => {
+const handleSubmit = (event: FormSubmitEvent) => {
   const isPayloadNotEmpty = captchaPayload.value.length > 0;
-  if (isFormValid.value && isPayloadNotEmpty) {
-    status.value = 'Nachricht wird gesendet...';
-    try {
-      await $fetch('/api/contact', {
-        method: 'POST',
-        body: values,
-      });
-      status.value = 'Erfolgreich gesendet!';
-    }
-    catch (err) {
-      console.error(err);
-      status.value = 'Fehler beim Senden.';
-    }
+  if (event.valid && isPayloadNotEmpty) {
+    toast.add({severity: 'success', summary: 'Form is submitted.', life: 3000});
   }
 };
+
+// const onSubmit = async (values: ContactFormData) => {
+//   const isPayloadNotEmpty = captchaPayload.value.length > 0;
+//   if (isFormValid.value && isPayloadNotEmpty) {
+//     status.value = 'Nachricht wird gesendet...';
+//     try {
+//       await $fetch('/api/contact', {
+//         method: 'POST',
+//         body: values,
+//       });
+//       status.value = 'Erfolgreich gesendet!';
+//     } catch (err) {
+//       console.error(err);
+//       status.value = 'Fehler beim Senden.';
+//     }
+//   }
+// };
 </script>
+
+<i18n lang="yaml">
+de:
+  labels:
+    name: Name
+    email: E-Mail
+    category: Kategorie
+    message: Nachricht
+</i18n>

@@ -346,6 +346,12 @@ export default defineNuxtConfig({
     '~/assets/styles.scss',
   ],
 
+  vue: {
+    compilerOptions: {
+      isCustomElement: tag => tag === 'altcha-widget',
+    },
+  },
+
   router: {
     options: {
       scrollBehaviorType: 'smooth',
@@ -460,6 +466,8 @@ export default defineNuxtConfig({
           case 'Button':
           case 'Select':
           case 'Dialog':
+          case 'Form':
+          case 'Textarea':
             return `P${name}`;
           default:
             return name;
