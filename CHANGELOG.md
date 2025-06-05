@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.3.0](https://github.com/cgoIT/plan4kick/compare/v1.2.2...v1.3.0) (2025-06-05)
+
+
+### Features
+
+* add contact form ([87e7995](https://github.com/cgoIT/plan4kick/commit/87e7995f885df4c89263ede375461d0577b00e0d))
+* add contact form ([e454ada](https://github.com/cgoIT/plan4kick/commit/e454ada3241049f23bc6532fa1c01f4ba0548f92))
+* add custom altcha widget ([066e9d1](https://github.com/cgoIT/plan4kick/commit/066e9d17da5a2f4cc84ab3bcff60cac341421092))
+* add help text to contact form ([71503d3](https://github.com/cgoIT/plan4kick/commit/71503d3c7cfa6b854f1914ea7059dd451b0ca308))
+* add logging for server ([b03532a](https://github.com/cgoIT/plan4kick/commit/b03532a743e60c5d08bde13d1da6e5bd98499cfc))
+* added link to contact form to faq ([59422fb](https://github.com/cgoIT/plan4kick/commit/59422fbf9d6811d8673a47f22c962b627e701b65))
+* finished contact form ([1358773](https://github.com/cgoIT/plan4kick/commit/1358773707f2e55971cae0ed92f8a4552aba013c))
+
 ## [1.2.2](https://github.com/cgoIT/plan4kick/compare/v1.2.1...v1.2.2) (2025-06-03)
 
 
