@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import logger from '~/utils/logger';
 
 /**
@@ -5,23 +6,22 @@ import logger from '~/utils/logger';
  * and logs some basic request and error events.
  */
 export default defineNitroPlugin((nitroApp) => {
-  // override console to use kibana ready log output
-  console.debug = (message?: any, ...optionalParams: any[]): void => {
+  console.debug = (message?: string, ...optionalParams: any[]): void => {
     logger.debug(message, ...optionalParams);
   };
-  console.trace = (message?: any, ...optionalParams: any[]): void => {
+  console.trace = (message?: string, ...optionalParams: any[]): void => {
     logger.trace(message, ...optionalParams);
   };
-  console.log = (message?: any, ...optionalParams: any[]): void => {
+  console.log = (message?: string, ...optionalParams: any[]): void => {
     logger.info(message, ...optionalParams);
   };
-  console.info = (message?: any, ...optionalParams: any[]): void => {
+  console.info = (message?: string, ...optionalParams: any[]): void => {
     logger.info(message, ...optionalParams);
   };
-  console.warn = (message?: any, ...optionalParams: any[]): void => {
+  console.warn = (message?: string, ...optionalParams: any[]): void => {
     logger.warn(message, ...optionalParams);
   };
-  console.error = (message?: any, ...optionalParams: any[]): void => {
+  console.error = (message?: string, ...optionalParams: any[]): void => {
     logger.error(message, ...optionalParams);
   };
 

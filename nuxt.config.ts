@@ -372,6 +372,14 @@ export default defineNuxtConfig({
       apiKey: process.env.KUTT_API_KEY,
       expireIn: process.env.KUTT_EXPIRE_IN,
     },
+    smtp: {
+      host: '',
+      port: '',
+      secure: '',
+      from: '',
+      user: '',
+      pass: '',
+    },
   },
 
   compatibilityDate: '2024-11-01',

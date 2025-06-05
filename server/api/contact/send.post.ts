@@ -1,17 +1,23 @@
 import nodemailer from 'nodemailer';
 import type SMTPTransport from 'nodemailer/lib/smtp-transport';
 import { z } from 'zod';
+import logger from '~/utils/logger';
 
 const schema = z.object({
   name: z.string().min(2),
   email: z.string().email(),
-  category: z.string().email(),
+  category: z.object({
+    name: z.string(),
+    code: z.enum(['bug', 'improvement', 'other']),
+  }),
   message: z.string().min(10),
 });
 
 export default defineEventHandler(async (event) => {
   const body = await readBody(event);
   const result = schema.safeParse(body);
+
+  logger.debug('Received contact form data:', result.data);
 
   if (!result.success) {
     throw createError({
@@ -25,23 +31,32 @@ export default defineEventHandler(async (event) => {
 
   const config = useRuntimeConfig();
 
+  const categoryMap: Record<string, { recipient: string; subject: string }> = {
+    bug: { recipient: 'kontakt@plan4kick.de', subject: 'Fehler' },
+    improvement: { recipient: 'kontakt@plan4kick.de', subject: 'Verbesserungsvorschlag' },
+    other: { recipient: 'kontakt@plan4kick.de', subject: 'Sonstiges' },
+  };
+
   const smtpConfig: SMTPTransport.Options = {
-    host: config.smtpHost as string,
-    port: Number(config.smtpPort),
-    secure: false,
+    host: config.smtp.host,
+    port: Number(config.smtp.port),
+    secure: Boolean(config.smtp.secure),
     auth: {
-      user: config.smtpUser as string ?? '',
-      pass: config.smtpPass as string ?? '',
+      user: config.smtp.user,
+      pass: config.smtp.pass,
     },
   };
   const transporter = nodemailer.createTransport(smtpConfig);
 
   await transporter.sendMail({
-    from: `"Kontaktformular" <${config.smtpUser}>`,
-    to: category, // direkt aus Dropdown-Wert
-    subject: `Kontaktformular: Nachricht von ${name}`,
+    from: config.smtp.from,
+    to: categoryMap[category.code].recipient,
+    replyTo: email,
+    subject: `[${categoryMap[category.code].subject}] Nachricht von ${name}`,
     text: `Von: ${name} <${email}>\n\n${message}`,
   });
+
+  logger.info('Contact form submitted. Email sent to:', categoryMap[category.code].recipient);
 
   return { success: true };
 });

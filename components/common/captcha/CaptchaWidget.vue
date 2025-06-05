@@ -35,7 +35,6 @@ const altchaStrings = JSON.stringify({
 const altchaProps = {
   expire: expire,
   challengeurl: '/api/captcha/challenge',
-  floating: true,
   hideFooter: true,
   strings: altchaStrings,
 };

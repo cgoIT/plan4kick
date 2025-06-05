@@ -48,7 +48,7 @@ const menuItems = ref<MenuItem[]>([
   },
   {
     label: t('contact'),
-    icon: 'mdi:connect-without-contact',
+    icon: 'formkit:email',
     route: '/contact',
   },
   {
