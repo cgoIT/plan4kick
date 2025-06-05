@@ -87,12 +87,10 @@
               <accordion-content>
                 <p class="m-0">
                   Wir freuen uns über jedes Feedback! Wenn dir ein Fehler aufgefallen ist oder du einen Vorschlag hast,
-                  wie wir Plan4Kick weiter verbessern können, sende uns gerne eine Nachricht an
+                  wie wir Plan4Kick weiter verbessern können, sende uns gerne eine Nachricht über unser
                   <nuxt-link
-                    to="mailto:kontakt@plan4kick.de"
-                    target="_blank"
-                    external
-                  >kontakt@plan4kick.de
+                    to="/contact"
+                  >Kontaktformular
                   </nuxt-link>
                   .
                 </p>
