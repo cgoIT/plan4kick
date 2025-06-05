@@ -16,7 +16,7 @@
 <script setup lang="ts">
 import Plan4KickText from '~/components/app/Plan4KickText.vue';
 
-const img = useImage(); // Your custom composition function
+const img = useImage();
 
 defineProps<{
   logo: string;

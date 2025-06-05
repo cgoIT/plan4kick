@@ -47,6 +47,7 @@ export default [
   ...vueI18n.configs.recommended,
   {
     rules: {
+      '@typescript-eslint/no-explicit-any': 'warn',
       '@intlify/vue-i18n/no-raw-text': 'error',
       '@intlify/vue-i18n/no-missing-keys': 'off',
       '@intlify/vue-i18n/no-deprecated-modulo-syntax': 'off',

@@ -6,7 +6,7 @@
       </nuxt-link>
       <span
         class="mx-2"
-        v-html="t('separator')"
+        v-html="tHtml('separator')"
       />
       <nuxt-link to="/datenschutz">
         {{ t('datenschutz') }}
@@ -14,13 +14,16 @@
     </div>
     <div
       class="col-span-12 mb-2"
-      v-html="t('copyright', { version })"
+      v-html="tHtml('copyright', { version })"
     />
   </footer>
 </template>
 
 <script setup lang="ts">
+import { useTHtml } from '~/composables/useTHtml';
+
 const { t } = useI18n();
+const tHtml = useTHtml();
 const version = useAppVersion();
 </script>
 

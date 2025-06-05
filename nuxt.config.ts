@@ -346,6 +346,12 @@ export default defineNuxtConfig({
     '~/assets/styles.scss',
   ],
 
+  vue: {
+    compilerOptions: {
+      isCustomElement: tag => tag === 'altcha-widget',
+    },
+  },
+
   router: {
     options: {
       scrollBehaviorType: 'smooth',
@@ -357,11 +363,22 @@ export default defineNuxtConfig({
       autoFocusFirstInput: false,
       appVersion: pkg.version,
     },
+    altcha: {
+      hmacKey: '',
+    },
     kutt: {
       enabled: process.env.KUTT_ENABLED === 'true',
       apiUrl: process.env.KUTT_API_URL,
       apiKey: process.env.KUTT_API_KEY,
       expireIn: process.env.KUTT_EXPIRE_IN,
+    },
+    smtp: {
+      host: '',
+      port: '',
+      secure: '',
+      from: '',
+      user: '',
+      pass: '',
     },
   },
 
@@ -460,6 +477,8 @@ export default defineNuxtConfig({
           case 'Button':
           case 'Select':
           case 'Dialog':
+          case 'Form':
+          case 'Textarea':
             return `P${name}`;
           default:
             return name;
@@ -557,5 +576,11 @@ export default defineNuxtConfig({
     corsHandler: {
       origin: '*',
     },
+  },
+
+  tailwindcss: {
+    safelist: [
+      'altcha-error',
+    ],
   },
 });

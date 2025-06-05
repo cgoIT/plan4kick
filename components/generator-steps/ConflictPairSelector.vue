@@ -16,14 +16,14 @@
       :key="index"
       class="flex flex-col gap-4 md:flex-row md:items-center md:gap-2 p-2 md:p-0 mb-2 md:border-none border border-gray-300"
     >
-      <dropdown
+      <p-select
         v-model="pair.team1"
         :options="getAvailableTeams(index, 'A')"
         :placeholder="t('labels.team_1')"
         class="w-full md:w-5/12"
       />
       <div class="flex flex-col md:flex-row justify-between items-center w-full md:w-7/12 gap-4">
-        <dropdown
+        <p-select
           v-model="pair.team2"
           :options="getAvailableTeams(index, 'B')"
           :disabled="!pair.team1"
