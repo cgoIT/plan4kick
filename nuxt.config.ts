@@ -367,10 +367,10 @@ export default defineNuxtConfig({
       hmacKey: '',
     },
     kutt: {
-      enabled: process.env.KUTT_ENABLED === 'true',
-      apiUrl: process.env.KUTT_API_URL,
-      apiKey: process.env.KUTT_API_KEY,
-      expireIn: process.env.KUTT_EXPIRE_IN,
+      enabled: true,
+      apiUrl: 'https://kurz.onl/api/v2',
+      apiKey: '',
+      expireIn: '60 days',
     },
     smtp: {
       host: '',
