@@ -19,6 +19,12 @@ const localDevelopmentOptions = {
 
 const prodOptions = {
   level: logLevel,
+  transport: {
+    target: 'pino-pretty',
+    options: {
+      colorize: false,
+    },
+  },
 };
 
 const logger = pino(isDev
