@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.1](https://github.com/cgoIT/plan4kick/compare/v1.4.0...v1.4.1) (2025-06-06)
+
+
+### Bug Fixes
+
+* add logging of runtime config on server start ([2ae2ab9](https://github.com/cgoIT/plan4kick/commit/2ae2ab9c978116b6c17badf920e50fac19b3c591))
+* mark email field as type="email" in ContactForm ([5051d63](https://github.com/cgoIT/plan4kick/commit/5051d6381356faaf5dfe7fcddfabbe9c53247fc6))
+
 ## [1.4.0](https://github.com/cgoIT/plan4kick/compare/v1.3.0...v1.4.0) (2025-06-06)
 
 
