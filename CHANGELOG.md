@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.5.0](https://github.com/cgoIT/plan4kick/compare/v1.4.2...v1.5.0) (2025-06-06)
+
+
+### Features
+
+* add csrf protection ([9708fb4](https://github.com/cgoIT/plan4kick/commit/9708fb47eb10ce80eabb0176febaea85a9e37516))
+
+
+### Bug Fixes
+
+* allow tracking again ([a7b5c0c](https://github.com/cgoIT/plan4kick/commit/a7b5c0c7a3cabe4483b77325ed1e3e81eaefe6ff))
+
 ## [1.4.2](https://github.com/cgoIT/plan4kick/compare/v1.4.1...v1.4.2) (2025-06-06)
 
 
