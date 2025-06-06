@@ -1,14 +1,15 @@
 # ----------------------------
 # 1. Build-Stage
 # ----------------------------
-FROM --platform=$BUILDPLATFORM node:20 AS build
+FROM --platform=$BUILDPLATFORM node:22 AS build
 
-ENV NODE_OPTIONS "--max-old-space-size=4096"
+ENV NODE_OPTIONS="--max-old-space-size=4096"
 
 WORKDIR /app
 
 # Install pnpm globally
-RUN corepack disable && npm install -g pnpm
+RUN corepack disable \
+    && npm install -g pnpm
 
 # Copy only package files first for better caching
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
@@ -25,18 +26,20 @@ RUN pnpm build
 # ----------------------------
 # 2. Runtime-Stage
 # ----------------------------
-FROM --platform=$TARGETPLATFORM node:20-slim AS runtime
+FROM --platform=$TARGETPLATFORM node:22-alpine AS runtime
 
 WORKDIR /app
 
 # Optional: Install build dependencies (required to compile sharp natively)
-RUN apt-get update && apt-get upgrade -y \
-    && rm -rf /var/lib/apt/lists/*
+RUN apk update \
+ && apk upgrade \
+ && rm -rf /var/cache/apk/* \
 
-RUN corepack disable && npm install -g pnpm
+RUN corepack disable \
+    && npm install -g pnpm
 
 # Optional: non-root user
-RUN useradd -m nuxtuser
+RUN adduser -D -u 980 nuxtuser
 
 # Kopiere nur, was nötig ist
 COPY --from=build /app/package.json ./package.json

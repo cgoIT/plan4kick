@@ -59,6 +59,9 @@ importers:
       pino:
         specifier: ^9.7.0
         version: 9.7.0
+      pino-pretty:
+        specifier: ^13.0.0
+        version: 13.0.0
       primeicons:
         specifier: ^7.0.0
         version: 7.0.0
@@ -165,9 +168,6 @@ importers:
       nuxt-typed-router:
         specifier: 3.8.0
         version: 3.8.0(magicast@0.3.5)(prettier@3.5.3)
-      pino-pretty:
-        specifier: ^13.0.0
-        version: 13.0.0
       prettier:
         specifier: ^3.5.3
         version: 3.5.3

@@ -1,7 +1,10 @@
 services:
   spielplan-generator:
-    image: harbor.cgo-it.de/tools/spielplan-generator-nuxt
+    image: harbor.cgo-it.de/tools/plan4kick
+    env_file:
+      - .env.local
     environment:
       TZ: Europe/Berlin
+      LOG_LEVEL: INFO
     ports:
       - 3000:3000
