@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.4.0](https://github.com/cgoIT/plan4kick/compare/v1.3.0...v1.4.0) (2025-06-06)
+
+
+### Features
+
+* use node 22 for runtime ([b3d17df](https://github.com/cgoIT/plan4kick/commit/b3d17dfcf325070dbd8aede4d79929fd952bc7d2))
+
+
+### Bug Fixes
+
+* change logger config ([f389daf](https://github.com/cgoIT/plan4kick/commit/f389daf1a5b7aa862729a5b12f58a1585c0b1271))
+
 ## [1.3.0](https://github.com/cgoIT/plan4kick/compare/v1.2.2...v1.3.0) (2025-06-05)
 
 
