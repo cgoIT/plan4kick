@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.2](https://github.com/cgoIT/plan4kick/compare/v1.4.1...v1.4.2) (2025-06-06)
+
+
+### Bug Fixes
+
+* don't use alpine based image because of problems with sharp ([3272b20](https://github.com/cgoIT/plan4kick/commit/3272b20577cd1e86633189774faeb4e16960f527))
+
 ## [1.4.1](https://github.com/cgoIT/plan4kick/compare/v1.4.0...v1.4.1) (2025-06-06)
 
 
