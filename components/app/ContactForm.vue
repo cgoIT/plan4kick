@@ -45,6 +45,7 @@
           <input-text
             id="email"
             name="email"
+            type="email"
             :invalid="$form.email?.invalid"
             fluid
           />
