@@ -26,20 +26,20 @@ RUN pnpm build
 # ----------------------------
 # 2. Runtime-Stage
 # ----------------------------
-FROM --platform=$TARGETPLATFORM node:22-alpine AS runtime
+FROM --platform=$TARGETPLATFORM node:22 AS runtime
 
 WORKDIR /app
 
 # Optional: Install build dependencies (required to compile sharp natively)
-RUN apk update \
- && apk upgrade \
- && rm -rf /var/cache/apk/* \
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/*
 
 RUN corepack disable \
     && npm install -g pnpm
 
 # Optional: non-root user
-RUN adduser -D -u 980 nuxtuser
+RUN useradd -m -u 980 nuxtuser
 
 # Kopiere nur, was nötig ist
 COPY --from=build /app/package.json ./package.json
