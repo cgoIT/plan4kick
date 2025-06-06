@@ -84,6 +84,12 @@ export default defineNuxtConfig({
     },
   },
 
+  routeRules: {
+    '/_analytics/api/event': {
+      csurf: false,
+    },
+  },
+
   compatibilityDate: '2024-11-01',
 
   nitro: {
