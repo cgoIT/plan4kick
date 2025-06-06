@@ -23,6 +23,7 @@
           <input-text
             id="name"
             name="name"
+            aria-autocomplete="both"
             :invalid="$form.name?.invalid"
             fluid
           />
@@ -46,6 +47,7 @@
             id="email"
             name="email"
             type="email"
+            aria-autocomplete="both"
             :invalid="$form.email?.invalid"
             fluid
           />
@@ -143,6 +145,7 @@ const emit = defineEmits<{
   sent: [boolean];
 }>();
 
+const { $csrfFetch } = useNuxtApp();
 const { t } = useI18n();
 const tHtml = useTHtml();
 
@@ -214,7 +217,7 @@ const handleSubmit = async (event: FormSubmitEvent) => {
         globalError.value = t('errors.unsolvedCaptcha');
       }
       else {
-        const payloadValid = await $fetch('/api/captcha/verify', {
+        const payloadValid = await $csrfFetch('/api/captcha/verify', {
           method: 'POST',
           body: { payload: captchaPayload.value },
         });
@@ -222,7 +225,7 @@ const handleSubmit = async (event: FormSubmitEvent) => {
         console.log(`FE payloadValid: ${JSON.stringify(payloadValid)}`);
 
         if (payloadValid) {
-          const status: { success: boolean } = await $fetch('/api/contact/send', {
+          const status: { success: boolean } = await $csrfFetch('/api/contact/send', {
             method: 'POST',
             body: event.values,
           });
