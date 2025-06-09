@@ -19,7 +19,7 @@ jobs:
 
       # Step 2: Setup pnpm
       - name: Setup PNPM
-        uses: pnpm/action-setup@v2
+        uses: pnpm/action-setup@v4
 
       # Step 3: Set up the specific Node.js version
       - name: Set up Node.js
