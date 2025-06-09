@@ -35,7 +35,6 @@
     "@primevue/core": "^4.3.5",
     "@primevue/forms": "^4.3.5",
     "@unhead/vue": "^2.0.10",
-    "@vee-validate/zod": "^4.15.0",
     "@vite-pwa/nuxt": "1.0.3",
     "altcha": "^2.0.3",
     "altcha-lib": "^1.2.0",
