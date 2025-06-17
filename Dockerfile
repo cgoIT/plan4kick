@@ -1,7 +1,7 @@
 # ----------------------------
 # 1. Build-Stage
 # ----------------------------
-FROM --platform=$BUILDPLATFORM node:22 AS build
+FROM --platform=$BUILDPLATFORM node:24 AS build
 
 ENV NODE_OPTIONS="--max-old-space-size=4096"
 
@@ -26,7 +26,7 @@ RUN pnpm build
 # ----------------------------
 # 2. Runtime-Stage
 # ----------------------------
-FROM --platform=$TARGETPLATFORM node:22 AS runtime
+FROM --platform=$TARGETPLATFORM node:24 AS runtime
 
 WORKDIR /app
 
