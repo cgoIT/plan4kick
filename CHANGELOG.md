@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.0](https://github.com/cgoIT/plan4kick/compare/v1.5.0...v1.6.0) (2025-06-17)
+
+
+### Features
+
+* use node 24 for runtime image ([e97a30a](https://github.com/cgoIT/plan4kick/commit/e97a30ac0146dd815bd7e2a10046e759d26c61c8))
+
 ## [1.5.0](https://github.com/cgoIT/plan4kick/compare/v1.4.2...v1.5.0) (2025-06-06)
 
 
