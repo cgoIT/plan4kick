@@ -80,7 +80,7 @@
     "@types/node": "^24.0.3",
     "@types/nodemailer": "^6.4.17",
     "@vite-pwa/assets-generator": "^1.0.0",
-    "eslint": "^9.28.0",
+    "eslint": "^9.30.0",
     "eslint-plugin-vue": "^10.2.0",
     "husky": "^9.1.7",
     "nuxt-security": "2.2.0",
