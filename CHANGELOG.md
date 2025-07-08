@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.1](https://github.com/cgoIT/plan4kick/compare/v1.6.0...v1.6.1) (2025-07-08)
+
+
+### Bug Fixes
+
+* update nuxt ([290862d](https://github.com/cgoIT/plan4kick/commit/290862dfb30bcd8a67e68a3c48d08b9131842987))
+
 ## [1.6.0](https://github.com/cgoIT/plan4kick/compare/v1.5.0...v1.6.0) (2025-06-17)
 
 
