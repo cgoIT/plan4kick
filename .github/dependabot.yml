@@ -14,7 +14,7 @@ updates:
     labels:
       - "npm dependencies"
     commit-message:
-      prefix: "deps"
+      prefix: "chore(deps)" # Set this to "deps" if release-please is fixed at https://github.com/googleapis/release-please/issues/2295
       prefix-development: "build(deps-dev)"
 
   - package-ecosystem: "github-actions"
