@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.7.0](https://github.com/cgoIT/plan4kick/compare/v1.6.1...v1.7.0) (2025-09-11)
+
+
+### Features
+
+* **deps:** update to nuxt 4 ([13ed244](https://github.com/cgoIT/plan4kick/commit/13ed244c5739a78b21df7395153a300c4ec21e42))
+* **deps:** update to nuxt 4.1.1 ([9bc3cf1](https://github.com/cgoIT/plan4kick/commit/9bc3cf12c5a56f82cba578a22063f58bf6a59021))
+* show court type on tournament plan ([50e4c41](https://github.com/cgoIT/plan4kick/commit/50e4c4153b96edabbb8d23651395a880dbc0e3f0))
+
+
+### Bug Fixes
+
+* fix compile issue ([b16964c](https://github.com/cgoIT/plan4kick/commit/b16964ca639b0931c6f8160cc616b1cc533270eb))
+* ignore tracking on localhost ([7bc3ef3](https://github.com/cgoIT/plan4kick/commit/7bc3ef395d2f446f865921867eee73088efe695c))
+* ignore tracking on localhost ([944c826](https://github.com/cgoIT/plan4kick/commit/944c826cfe999519f9bb28fe793369c95b86d885))
+
 ## [1.6.1](https://github.com/cgoIT/plan4kick/compare/v1.6.0...v1.6.1) (2025-07-08)
 
 
