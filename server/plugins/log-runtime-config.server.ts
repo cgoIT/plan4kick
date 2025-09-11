@@ -1,6 +1,4 @@
 import type { RuntimeConfig } from '@nuxt/schema';
-import { maskObject } from '~/utils/mask-object';
-import logger from '~/utils/logger';
 
 type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
 

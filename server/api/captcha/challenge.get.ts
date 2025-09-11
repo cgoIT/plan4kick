@@ -1,5 +1,4 @@
 import { createChallenge } from 'altcha-lib';
-import logger from '~/utils/logger';
 
 export default defineEventHandler(async () => {
   const config = useRuntimeConfig();

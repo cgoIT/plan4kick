@@ -78,7 +78,9 @@ export function createZodSchema(config: SchemaObjectConfig): ZodSchema {
 
   // Loop through each key and build field schemas
   for (const key in config) {
-    shape[key] = createZodField(config[key]);
+    if (config[key] != null) {
+      shape[key] = createZodField(config[key]);
+    }
   }
 
   // Return Zod schema for the object

@@ -55,6 +55,7 @@ import TeamNamesInput from '~/components/generator-steps/TeamNamesInput.vue';
 import ConflictPairSelector from '~/components/generator-steps/ConflictPairSelector.vue';
 import CourtCountInput from '~/components/generator-steps/CourtCountInput.vue';
 import TournamentPlan from '~/components/generator-steps/TournamentPlan.vue';
+import type { ButtonProps } from 'primevue';
 
 const { t } = useI18n();
 
@@ -125,7 +126,7 @@ const exportToExcel = () => {
 
   // Convert plan into a 2D Array for Excel
   const worksheetData = [['Runde', 'Platz', 'Team 1', 'Team 2']];
-  formData.value.plan.forEach((round, roundIndex) => {
+  formData.value.plan.forEach((round: Match[], roundIndex: number) => {
     round.forEach((match) => {
       worksheetData.push([
         `Runde ${roundIndex + 1}`,
@@ -246,10 +247,19 @@ const formData = ref<PlanData>({
 
 const stepProps = computed<Omit<GeneratorStepProps, 'label' | 'component'> & {
   data: PlanData;
-}>(() => ({
-  ...stepItems.value[activeStep.value - 1],
-  data: formData.value,
-}));
+}>(() => {
+  const currentStep = stepItems.value[activeStep.value - 1] || {
+    label: 'label',
+    component: 'comp',
+    buttons: [] as ButtonProps[],
+  };
+  const { label, component, ...rest } = currentStep;
+
+  return {
+    ...rest,
+    data: formData.value,
+  };
+});
 
 function onStepUpdate(updatedData: Partial<PlanData>) {
   formData.value = { ...formData.value, ...updatedData };

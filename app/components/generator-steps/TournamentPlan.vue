@@ -23,7 +23,7 @@
             <div>
               <!-- Court Info -->
               <div class="text-sm text-color-muted">
-                {{ t('labels.round_header', { n: match.court }) }}
+                {{ t('labels.court', { n: match.court, court_type: match.court <= numberOfKleinfeldToreFelder ? t('court_types.small') : t('court_types.mini') }) }}
               </div>
               <div
                 v-if="match.pair != null"
@@ -77,6 +77,7 @@ const props = defineProps<GeneratorStepProps & {
   data: PlanData;
 }>();
 
+const numberOfKleinfeldToreFelder = ref<number>(props.data.numberOfKleinfeldToreFelder);
 const tournamentPlan = ref<Match[][]>(props.data.plan);
 
 const emit = defineEmits<{
@@ -98,9 +99,12 @@ de:
     generieren.
   labels:
     round_header: Runde {n}
-    court: Platz {n}
+    court: Platz {n} ({court_type})
     match: "{team_1} - {team_2}"
     export_to_excel: Exportieren als Excel
+  court_types:
+    small: Kleinfeldtore
+    mini: Minitore
   errors:
     no_plan: Es konnte leider kein Plan berechnet werden.
 </i18n>

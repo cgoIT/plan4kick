@@ -5,10 +5,10 @@
       style="border-radius: 8px"
     >
       <div
-        :class="['flex', 'items-center', 'justify-center', 'mb-4', colorVariants[props.color].bgColor]"
+        :class="['flex', 'items-center', 'justify-center', 'mb-4', colorVariants[props.color]?.bgColor]"
         style="width: 3.5rem; height: 3.5rem; border-radius: 10px"
       >
-        <i :class="['pi', 'pi-fw', '!text-2xl', colorVariants[props.color].color, props.icon]" />
+        <i :class="['pi', 'pi-fw', '!text-2xl', colorVariants[props.color]?.color, props.icon]" />
       </div>
       <div class="mt-6 mb-1 text-surface-900 dark:text-surface-0 text-xl font-semibold">
         {{ props.heading }}

@@ -140,14 +140,14 @@ function getAvailableTeams(index: number, side: string) {
 
   return teamOptions.value.filter((team) => {
     if (side === 'A') {
-      if (selected.team1) {
+      if (selected?.team1) {
         const key1 = `${team}-${selected.team2}`;
         const key2 = `${selected.team2}-${team}`;
         return !blockedPairs.has(key1) && !blockedPairs.has(key2);
       }
     }
     else if (side === 'B') {
-      if (selected.team1) {
+      if (selected?.team1) {
         const key1 = `${selected.team1}-${team}`;
         const key2 = `${team}-${selected.team1}`;
         return team !== selected.team1 && !blockedPairs.has(key1) && !blockedPairs.has(key2);

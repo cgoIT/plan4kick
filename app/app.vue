@@ -12,10 +12,11 @@
 </template>
 
 <script setup lang="ts">
-import ErrorDisplay from '~/components/common/error/ErrorDisplay.vue';
+import ErrorDisplay from './components/common/error/ErrorDisplay.vue';
+import type { ResolvableTitleTemplate } from '@unhead/vue';
 
 useHead({
-  titleTemplate: (titleChunk) => {
+  titleTemplate: (titleChunk: ResolvableTitleTemplate | undefined) => {
     return titleChunk ? `${titleChunk} - Plan4Kick` : 'Plan4Kick';
   },
 });
