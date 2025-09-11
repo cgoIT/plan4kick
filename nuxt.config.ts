@@ -171,7 +171,7 @@ export default defineNuxtConfig({
   },
 
   plausible: {
-    ignoredHostnames: ['localhost'],
+    ignoredHostnames: ['localhost', '127.0.0.1'],
     proxy: true,
     apiHost: 'https://analytics.server-zugang.eu',
     autoOutboundTracking: true,
