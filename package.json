@@ -96,7 +96,10 @@
       "esbuild",
       "unrs-resolver",
       "vue-demi"
-    ]
+    ],
+    "patchedDependencies": {
+      "@primevue/nuxt-module@4.3.6": "patches/@primevue__nuxt-module@4.3.6.patch"
+    }
   },
   "packageManager": "pnpm@10.12.4"
 }

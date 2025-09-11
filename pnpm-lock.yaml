@@ -4,6 +4,11 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  '@primevue/nuxt-module@4.3.6':
+    hash: ea61f1d9ae6ede2da86a40088e0c6fdf104379aa72d5c858e46c51b8fc70883c
+    path: patches/@primevue__nuxt-module@4.3.6.patch
+
 importers:
 
   .:
@@ -131,7 +136,7 @@ importers:
         version: 1.2.0(magicast@0.3.5)
       '@primevue/nuxt-module':
         specifier: ^4.3.6
-        version: 4.3.6(@babel/parser@7.28.0)(magicast@0.3.5)(vue@3.5.17(typescript@5.8.3))
+        version: 4.3.6(patch_hash=ea61f1d9ae6ede2da86a40088e0c6fdf104379aa72d5c858e46c51b8fc70883c)(@babel/parser@7.28.0)(magicast@0.3.5)(vue@3.5.17(typescript@5.8.3))
       '@tailwindcss/vite':
         specifier: ^4.1.8
         version: 4.1.11(vite@7.0.5(@types/node@24.0.13)(jiti@2.4.2)(lightningcss@1.30.1)(sass-embedded@1.89.2)(terser@5.43.1)(yaml@2.8.0))
@@ -9586,7 +9591,7 @@ snapshots:
 
   '@primevue/metadata@4.3.6': {}
 
-  '@primevue/nuxt-module@4.3.6(@babel/parser@7.28.0)(magicast@0.3.5)(vue@3.5.17(typescript@5.8.3))':
+  '@primevue/nuxt-module@4.3.6(patch_hash=ea61f1d9ae6ede2da86a40088e0c6fdf104379aa72d5c858e46c51b8fc70883c)(@babel/parser@7.28.0)(magicast@0.3.5)(vue@3.5.17(typescript@5.8.3))':
     dependencies:
       '@nuxt/kit': 3.17.7(magicast@0.3.5)
       '@primeuix/styled': 0.7.0

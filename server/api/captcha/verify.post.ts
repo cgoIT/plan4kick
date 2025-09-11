@@ -1,7 +1,6 @@
 import { verifySolution } from 'altcha-lib';
 import type { H3Event } from 'h3';
 import { readBody } from 'h3';
-import logger from '~/utils/logger';
 
 export default defineEventHandler(async (event: H3Event): Promise<boolean> => {
   const config = useRuntimeConfig();
@@ -11,7 +10,7 @@ export default defineEventHandler(async (event: H3Event): Promise<boolean> => {
   const { payload } = body;
 
   logger.debug(`verifying captcha solution: ${JSON.stringify(payload)}`);
-  const ok = await verifySolution (payload, hmacKey);
+  const ok = await verifySolution(payload, hmacKey);
   logger.info(`Challenge valid?: ${ok}`);
 
   return ok;

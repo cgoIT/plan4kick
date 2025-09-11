@@ -48,11 +48,15 @@ function generiereMoeglichePaarungen(
   teams: string[],
   verboteneSpiele: Pair[],
 ): Pair[] {
+  if (!teams || teams.length < 2) {
+    throw new Error('Invalid input: teams must contain at least two elements.');
+  }
+
   const paarungen: Pair[] = [];
 
   for (let i = 0; i < teams.length; i++) {
     for (let j = i + 1; j < teams.length; j++) {
-      const paar = new Pair(teams[i], teams[j]);
+      const paar = new Pair(teams[i]!, teams[j]!);
       if (!verboteneSpiele.some(v => v.equals(paar))) {
         paarungen.push(paar);
       }
@@ -183,7 +187,7 @@ function findeCourtMitAusgleich(
   }
 
   // Wenn keine Priorisierung möglich ist, wähle einen der verbleibenden Plätze
-  return moeglicheCourts[0]; // Nimm den ersten verfügbaren Court
+  return moeglicheCourts[0] != null ? moeglicheCourts[0] : -1; // Nimm den ersten verfügbaren Court
 }
 
 function findSmallestCommonNumber(array1: number[], array2: number[]): number | null {

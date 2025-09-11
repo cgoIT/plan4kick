@@ -1,6 +1,4 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import logger from '~/utils/logger';
-
 /**
  * This plugin replaces the default console logging functions
  * and logs some basic request and error events.

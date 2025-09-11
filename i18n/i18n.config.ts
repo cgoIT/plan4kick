@@ -1,5 +1,5 @@
 import { Settings } from 'luxon';
-import globalDeMessages from '~/i18n/locales/de.json';
+import globalDeMessages from './locales/de.json';
 import { defineI18nConfig } from '#i18n';
 
 Settings.defaultLocale = 'de';
