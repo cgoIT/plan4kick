@@ -1,5 +1,7 @@
 .data/
 .github/
+.husky/
 .idea/
 .nuxt/
+.output/
 node_modules/

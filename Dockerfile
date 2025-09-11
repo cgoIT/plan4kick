@@ -3,12 +3,14 @@
 # ----------------------------
 FROM --platform=$BUILDPLATFORM node:24 AS build
 
+ENV NODE_ENV=development
 ENV NODE_OPTIONS="--max-old-space-size=4096"
 
-WORKDIR /app
+WORKDIR /build
 
 # Install pnpm globally
-RUN corepack disable \
+RUN cd /build \
+    && corepack disable \
     && npm install -g pnpm
 
 # Copy only package files first for better caching
@@ -21,12 +23,15 @@ RUN pnpm install --frozen-lockfile --unsafe-perm
 COPY . .
 
 # Build Nuxt app
-RUN pnpm build
+RUN pnpm nuxi prepare \
+    && pnpm build
 
 # ----------------------------
 # 2. Runtime-Stage
 # ----------------------------
 FROM --platform=$TARGETPLATFORM node:24 AS runtime
+
+ENV NODE_ENV=production
 
 WORKDIR /app
 
@@ -42,10 +47,10 @@ RUN corepack disable \
 RUN useradd -m -u 980 nuxtuser
 
 # Kopiere nur, was nötig ist
-COPY --from=build /app/package.json ./package.json
-COPY --from=build /app/pnpm-lock.yaml ./pnpm-lock.yaml
-COPY --from=build /app/pnpm-workspace.yaml ./pnpm-workspace.yaml
-COPY --from=build /app/.output ./.output
+COPY --from=build /build/package.json ./package.json
+COPY --from=build /build/pnpm-lock.yaml ./pnpm-lock.yaml
+COPY --from=build /build/pnpm-workspace.yaml ./pnpm-workspace.yaml
+COPY --from=build /build/.output ./.output
 
 # Jetzt saubere Prod-Installation für Zielplattform
 RUN pnpm install --prod --unsafe-perm
