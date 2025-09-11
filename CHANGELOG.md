@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.7.1](https://github.com/cgoIT/plan4kick/compare/v1.7.0...v1.7.1) (2025-09-11)
+
+
+### Bug Fixes
+
+* fix Dockerfile ([60a2283](https://github.com/cgoIT/plan4kick/commit/60a2283ac6bb8460844b1e40d4cb64481d24939c))
+* fix Dockerfile ([267703d](https://github.com/cgoIT/plan4kick/commit/267703d48def37160e57af38e6fd1c606221d6f8))
+
 ## [1.7.0](https://github.com/cgoIT/plan4kick/compare/v1.6.1...v1.7.0) (2025-09-11)
 
 
