@@ -25,9 +25,11 @@ export default defineEventHandler(async (event) => {
   const body = await readBody(event);
   const result = schema.safeParse(body);
 
-  logger.debug('Received contact form data:', result.data);
-
-  if (!result.success) {
+  if (result.success) {
+    logger.debug(`Received contact form data: ${result.data}`);
+  }
+  else {
+    logger.debug(`Validation failed: ${result.error}`);
     throw createError({
       statusCode: 400,
       statusMessage: 'Ungültige Eingaben',
@@ -58,7 +60,7 @@ export default defineEventHandler(async (event) => {
     text: `Von: ${name} <${email}>\n\n${message}`,
   });
 
-  logger.info('Contact form submitted. Email sent to:', categoryMap[category.code]?.recipient);
+  logger.info(`Contact form submitted. Email sent to: ${categoryMap[category.code]?.recipient}`);
 
   return { success: true };
 });
