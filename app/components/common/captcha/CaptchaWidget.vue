@@ -37,6 +37,7 @@ const altchaProps = {
   challengeurl: '/api/captcha/challenge',
   hideFooter: true,
   strings: altchaStrings,
+  overlay: true,
 };
 
 const widget = ref<HTMLElement | null>(null);
@@ -82,6 +83,6 @@ de:
     Bitte bestätige durch Anhaken der Checkbox, dass du ein Mensch bist.
   label: Ich bin ein Mensch
   verified: Erfolg!
-  verifying: Prüfung läuft...
-  waitAlert: Prüfung läuft... bitte warten.
+  verifying: Um uns vor SPAM zu schützen überprüfen wir, ob du ein Mensch bist.
+  waitAlert: Um uns vor SPAM zu schützen überprüfen wir, ob du ein Mensch bist. Bitte warten.
 </i18n>
