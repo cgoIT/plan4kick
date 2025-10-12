@@ -222,8 +222,6 @@ const handleSubmit = async (event: FormSubmitEvent) => {
           body: { payload: captchaPayload.value },
         });
 
-        console.log(`FE payloadValid: ${JSON.stringify(payloadValid)}`);
-
         if (payloadValid) {
           const status: { success: boolean } = await $csrfFetch('/api/contact/send', {
             method: 'POST',

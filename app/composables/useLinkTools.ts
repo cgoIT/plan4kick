@@ -2,6 +2,7 @@ import type { Shortlink } from '~/types/short-link';
 import type { PlanData } from '~/types/generator';
 
 const { compressJson } = useCompress();
+const { $csrfFetch } = useNuxtApp();
 
 async function shortenUrl(url: string, shortLink?: Shortlink): Promise<Shortlink> {
   const body: {
@@ -17,7 +18,7 @@ async function shortenUrl(url: string, shortLink?: Shortlink): Promise<Shortlink
     body.address = shortLink.address;
   }
 
-  return await $fetch('/api/shortlink/shorten', {
+  return await $csrfFetch('/api/shortlink/shorten', {
     method: 'POST',
     body,
   });

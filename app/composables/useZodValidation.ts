@@ -20,11 +20,11 @@ function isSchemaConfig(schema: ZodSchema | SchemaObjectConfig): schema is Schem
 }
 
 function isNumberType(schema: ZodTypeAny): schema is ZodNumber {
-  return schema._def.typeName === 'ZodNumber';
+  return schema._def.type === 'number';
 }
 
 function isStringType(schema: ZodTypeAny): schema is ZodString {
-  return schema._def.typeName === 'ZodString';
+  return schema._def.type === 'string';
 }
 
 // Utility function to create a single field schema based on SchemaConfig
@@ -118,7 +118,7 @@ export const useZodValidation = <T>(schemaOrConfig: ZodTypeAny | SchemaObjectCon
     globalError.value = Array.from(globalErrorSet);
 
     return {
-      parsedValue: result.data,
+      parsedValue: result.data as T,
       valid: isValid.value,
     };
   }
