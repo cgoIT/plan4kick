@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.0.0](https://github.com/cgoIT/plan4kick/compare/v1.7.1...v2.0.0) (2025-10-12)
+
+
+### ⚠ BREAKING CHANGES
+
+* update to nuxt 4
+
+### Features
+
+* update to nuxt 4 ([a8225ee](https://github.com/cgoIT/plan4kick/commit/a8225ee9834d241238b34c393a878212063bc830))
+
 ## [1.7.1](https://github.com/cgoIT/plan4kick/compare/v1.7.0...v1.7.1) (2025-09-11)
 
 
