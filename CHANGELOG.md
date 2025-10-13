@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.1](https://github.com/cgoIT/plan4kick/compare/v2.0.0...v2.0.1) (2025-10-13)
+
+
+### Bug Fixes
+
+* disable prerender to make csrf protection working ([7b91043](https://github.com/cgoIT/plan4kick/commit/7b910433b12d19082a7f92762a5d3384064a3e44))
+
 ## [2.0.0](https://github.com/cgoIT/plan4kick/compare/v1.7.1...v2.0.0) (2025-10-12)
 
 
