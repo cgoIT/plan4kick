@@ -97,9 +97,6 @@ export default defineNuxtConfig({
       // @ts-expect-error: allow ist korrekt, aber in den Typen nicht bekannt
       allow: ['sharp'],
     },
-    prerender: {
-      routes: ['/'],
-    },
   },
 
   vite: {
