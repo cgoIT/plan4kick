@@ -85,9 +85,9 @@ const emit = defineEmits<{
 }>();
 
 const { t } = useI18n();
-const { createUrl } = useLinkTools();
+const { $linkTools } = useNuxtApp();
 
-const longUrl = computed(() => createUrl(props.data));
+const longUrl = computed(() => $linkTools.createUrl(props.data));
 
 const exportToExcel = () => emit('export');
 </script>

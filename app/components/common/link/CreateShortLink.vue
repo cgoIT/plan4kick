@@ -10,7 +10,7 @@ const props = defineProps<{
   url: string;
 }>();
 
-const { getShareLink } = useLinkTools();
+const { $linkTools } = useNuxtApp();
 
 const shortLink = ref<Shortlink>({ link: '' });
 const longUrl = ref<string>(props.url);
@@ -18,7 +18,7 @@ const longUrl = ref<string>(props.url);
 watch(
   [longUrl],
   async () => {
-    shortLink.value = await getShareLink(longUrl.value, shortLink.value);
+    shortLink.value = await $linkTools.getShareLink(longUrl.value, shortLink.value);
   },
   { immediate: true },
 );
