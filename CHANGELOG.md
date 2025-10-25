@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.0.0](https://github.com/cgoIT/plan4kick/compare/v2.1.0...v3.0.0) (2025-10-25)
+
+
+### ⚠ BREAKING CHANGES
+
+* switch to alpine based image
+
+### Features
+
+* switch to alpine based image ([1ab4d93](https://github.com/cgoIT/plan4kick/commit/1ab4d93a6482bdfd5f1247dc14cba3f5694b361d))
+
 ## [2.1.0](https://github.com/cgoIT/plan4kick/compare/v2.0.1...v2.1.0) (2025-10-25)
 
 
