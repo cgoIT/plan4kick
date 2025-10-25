@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.0](https://github.com/cgoIT/plan4kick/compare/v2.0.1...v2.1.0) (2025-10-25)
+
+
+### Features
+
+* migrate link-tools to a plugin ([11e3dfc](https://github.com/cgoIT/plan4kick/commit/11e3dfc23893d88576c731833c7a62a08962faf2))
+
 ## [2.0.1](https://github.com/cgoIT/plan4kick/compare/v2.0.0...v2.0.1) (2025-10-13)
 
 
