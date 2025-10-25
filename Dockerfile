@@ -1,7 +1,7 @@
 # ----------------------------
 # 1. Build-Stage
 # ----------------------------
-FROM --platform=$BUILDPLATFORM node:24 AS build
+FROM --platform=$BUILDPLATFORM node:24-alpine AS build
 
 ENV NODE_ENV=development
 ENV NODE_OPTIONS="--max-old-space-size=4096"
@@ -29,22 +29,22 @@ RUN pnpm nuxi prepare \
 # ----------------------------
 # 2. Runtime-Stage
 # ----------------------------
-FROM --platform=$TARGETPLATFORM node:24 AS runtime
+FROM --platform=$TARGETPLATFORM node:24-alpine AS runtime
 
 ENV NODE_ENV=production
 
 WORKDIR /app
 
 # Optional: Install build dependencies (required to compile sharp natively)
-RUN apt-get update \
-    && apt-get upgrade -y \
-    && rm -rf /var/lib/apt/lists/*
+RUN apk update \
+    && apk upgrade \
+    && rm -rf /var/cache/apk/*
 
 RUN corepack disable \
     && npm install -g pnpm
 
 # Optional: non-root user
-RUN useradd -m -u 980 nuxtuser
+RUN adduser -D -u 980 nuxtuser
 
 # Kopiere nur, was nötig ist
 COPY --from=build /build/package.json ./package.json

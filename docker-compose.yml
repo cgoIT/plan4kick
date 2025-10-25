@@ -1,10 +1,9 @@
 services:
-  spielplan-generator:
-    image: harbor.cgo-it.de/tools/plan4kick
-    env_file:
-      - .env.local
+  app:
+    image: harbor.cgo-it.de/tools/plan4kick:${VERSION:-latest}
     environment:
       TZ: Europe/Berlin
-      LOG_LEVEL: INFO
+    env_file:
+      - ./.env.local
     ports:
       - 3000:3000
