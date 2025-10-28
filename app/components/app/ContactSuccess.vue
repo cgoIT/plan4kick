@@ -3,7 +3,7 @@
     <nuxt-img
       src="/success.png"
       :alt="t('img_alt')"
-      class="w-96 h-96 filter drop-shadow"
+      class="filter drop-shadow"
     />
     <p class="font-medium text-xl">
       {{ t('message') }}
