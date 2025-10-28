@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.1.0](https://github.com/cgoIT/plan4kick/compare/v3.0.0...v3.1.0) (2025-10-28)
+
+
+### Features
+
+* use shortlink if once created on TournamentPage ([c2ac1e0](https://github.com/cgoIT/plan4kick/commit/c2ac1e0f549c8d67513f26ad77d695b9dc611362))
+
+
+### Bug Fixes
+
+* fix success image after mail send ([efadcdb](https://github.com/cgoIT/plan4kick/commit/efadcdbabfff25fd1b3f99a2382779bf0d38dc3f))
+
 ## [3.0.0](https://github.com/cgoIT/plan4kick/compare/v2.1.0...v3.0.0) (2025-10-25)
 
 
