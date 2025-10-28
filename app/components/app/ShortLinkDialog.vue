@@ -48,6 +48,7 @@
           </message>
           <create-short-link
             v-else
+            v-model:short-link="shortLink"
             :url="longUrl"
           />
         </div>
@@ -75,9 +76,14 @@
 
 <script setup lang="ts">
 import CreateShortLink from '~/components/common/link/CreateShortLink.vue';
+import type { Shortlink } from '~/types/short-link';
 
 const props = defineProps<{
   url: string;
+}>();
+
+const emit = defineEmits<{
+  'short-link': [link: string];
 }>();
 
 const { t } = useI18n();
@@ -88,6 +94,7 @@ const accepted = ref<boolean>(false);
 const showShortLink = ref<boolean>(false);
 
 const longUrl = ref<string>(props.url);
+const shortLink = ref<Shortlink>();
 
 const generate = () => {
   useTrackEvent('Spielplan Generator: Shortlink');
@@ -98,6 +105,14 @@ const hide = () => {
   showShortLink.value = false;
   visible.value = false;
 };
+
+watch(shortLink, (newLink?: Shortlink, oldLink?: Shortlink) => {
+  if (newLink != null
+    && newLink?.link != oldLink?.link
+    && newLink?.link != '') {
+    emit('short-link', newLink.link);
+  }
+});
 </script>
 
 <i18n lang="yaml">

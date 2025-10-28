@@ -49,11 +49,12 @@
         />
         <div class="overflow-hidden text-ellipsis whitespace-nowrap">
           <link-with-copy
-            :url="longUrl"
+            :url="shortLink != null ? shortLink : longUrl"
           />
         </div>
         <short-link-dialog
           :url="longUrl"
+          @short-link="onUpdatedShortLink"
         />
       </div>
     </div>
@@ -72,6 +73,7 @@ import type { GeneratorStepProps, PlanData } from '~/types/generator';
 import LinkWithCopy from '~/components/common/link/LinkWithCopy.vue';
 import ShortLinkDialog from '~/components/app/ShortLinkDialog.vue';
 import type { Match } from '~/composables/useSpielplanGenerator';
+import type { Shortlink } from '~/types/short-link';
 
 const props = defineProps<GeneratorStepProps & {
   data: PlanData;
@@ -87,7 +89,13 @@ const emit = defineEmits<{
 const { t } = useI18n();
 const { $linkTools } = useNuxtApp();
 
+const shortLink = ref<string | undefined>();
+
 const longUrl = computed(() => $linkTools.createUrl(props.data));
+
+function onUpdatedShortLink(link: string) {
+  shortLink.value = link;
+}
 
 const exportToExcel = () => emit('export');
 </script>
