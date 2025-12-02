@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.2.2](https://github.com/cgoIT/plan4kick/compare/v3.2.1...v3.2.2) (2025-12-02)
+
+
+### Bug Fixes
+
+* add missing folders for css-tree ([5786015](https://github.com/cgoIT/plan4kick/commit/5786015fb1af2a8d7d0df8e2f0c6aab0d9700fc9))
+
 ## [3.2.1](https://github.com/cgoIT/plan4kick/compare/v3.2.0...v3.2.1) (2025-12-02)
 
 
