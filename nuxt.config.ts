@@ -109,14 +109,27 @@ export default defineNuxtConfig({
     hooks: {
       compiled: async (nitro) => {
         // see: https://github.com/csstree/csstree/issues/314#issuecomment-2937931996
-        const source = new URL('node_modules/.pnpm/css-tree@3.1.0/node_modules/css-tree/data', import.meta.url).pathname;
-        const target = join(nitro.options.output.serverDir, 'node_modules/css-tree/data');
-        const dir = await readdir(source, { withFileTypes: true });
-        await mkdir(target, { recursive: true });
-        await Promise.all(dir.map((file) => {
-          if (file.isDirectory()) return Promise.resolve();
-          return copyFile(`${source}/${file.name}`, `${target}/${file.name}`);
-        }));
+        const sourceBase = 'node_modules/.pnpm/css-tree@3.1.0/node_modules';
+        const targetBase = 'node_modules';
+
+        const items = [
+          { src: 'css-tree/data', target: 'css-tree/data' },
+          { src: 'mdn-data', target: 'mdn-data' },
+          { src: 'mdn-data/api', target: 'mdn-data/api' },
+          { src: 'mdn-data/css', target: 'mdn-data/css' },
+          { src: 'mdn-data/l10n', target: 'mdn-data/l10n' },
+        ];
+
+        for (const item of items) {
+          const source = new URL(join(sourceBase, item.src), import.meta.url).pathname;
+          const target = join(nitro.options.output.serverDir, targetBase, item.target);
+          const dir = await readdir(source, { withFileTypes: true });
+          await mkdir(target, { recursive: true });
+          await Promise.all(dir.map((file) => {
+            if (file.isDirectory()) return Promise.resolve();
+            return copyFile(`${source}/${file.name}`, `${target}/${file.name}`);
+          }));
+        }
       },
     },
   },
