@@ -7,7 +7,7 @@
       :src="logo"
       width="32px"
       height="32px"
-      :placeholder="img(logo, { h: 10, f: 'png', blur: 2, q: 50 })"
+      :placeholder="img(logo, { height: 10, format: 'png', blur: 2, quality: 50 })"
     />
     <plan4-kick-text />
   </nuxt-link>

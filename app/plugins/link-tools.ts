@@ -1,3 +1,4 @@
+import { defineNuxtPlugin } from '#app';
 import type { $Fetch } from 'ofetch';
 import type { PlanData } from '~/types/generator';
 import type { Shortlink } from '~/types/short-link';

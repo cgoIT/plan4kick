@@ -20,6 +20,7 @@ export default defineNuxtConfig({
     '@vite-pwa/nuxt',
     '@nuxtjs/i18n',
     'nuxt-csurf',
+    '@nuxtjs/sitemap',
   ],
 
   devtools: { enabled: true },
