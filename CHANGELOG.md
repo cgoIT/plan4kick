@@ -1,5 +1,22 @@
 # Changelog
 
+## [3.2.0](https://github.com/cgoIT/plan4kick/compare/v3.1.0...v3.2.0) (2025-12-02)
+
+
+### Features
+
+* add sitemap ([e2b4a5b](https://github.com/cgoIT/plan4kick/commit/e2b4a5bfdd77f1737dc936186fd2fef136fd9ef7))
+
+
+### Bug Fixes
+
+* display of tournament link to wide ([0d1dbbc](https://github.com/cgoIT/plan4kick/commit/0d1dbbc12567cbf82505fa1a6f07232dab036ac4))
+
+
+### Miscellaneous Chores
+
+* **deps:** update dependencies ([ced348b](https://github.com/cgoIT/plan4kick/commit/ced348bdaf715025959bdb8f0b87801fd41bbf61))
+
 ## [3.1.0](https://github.com/cgoIT/plan4kick/compare/v3.0.0...v3.1.0) (2025-10-28)
 
 
