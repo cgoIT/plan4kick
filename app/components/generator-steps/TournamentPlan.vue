@@ -40,19 +40,20 @@
           </div>
         </panel>
       </div>
-      <div class="mt-6">
+      <div class="grid lg:grid-cols-3 my-6">
         <p-button
           :label="t('labels.export_to_excel')"
           severity="success"
-          class="mb-6"
+          class="col-start-1 justify-self-start mb-6"
           @click="exportToExcel"
         />
-        <div class="overflow-hidden text-ellipsis whitespace-nowrap">
+        <div class="col-start-1 overflow-hidden text-ellipsis whitespace-nowrap">
           <link-with-copy
             :url="shortLink != null ? shortLink : longUrl"
           />
         </div>
         <short-link-dialog
+          class="col-start-1"
           :url="longUrl"
           @short-link="onUpdatedShortLink"
         />
@@ -73,7 +74,6 @@ import type { GeneratorStepProps, PlanData } from '~/types/generator';
 import LinkWithCopy from '~/components/common/link/LinkWithCopy.vue';
 import ShortLinkDialog from '~/components/app/ShortLinkDialog.vue';
 import type { Match } from '~/composables/useSpielplanGenerator';
-import type { Shortlink } from '~/types/short-link';
 
 const props = defineProps<GeneratorStepProps & {
   data: PlanData;
