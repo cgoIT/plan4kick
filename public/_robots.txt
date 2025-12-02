@@ -1,0 +1,6 @@
+User-agent: *
+
+# block plan results
+Disallow: /*?d=
+
+Sitemap: https://plan4kick.de/sitemap.xml

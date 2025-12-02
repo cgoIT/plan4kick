@@ -21,6 +21,7 @@ export default defineNuxtConfig({
     '@nuxtjs/i18n',
     'nuxt-csurf',
     '@nuxtjs/sitemap',
+    '@nuxtjs/robots',
   ],
 
   devtools: { enabled: true },
@@ -59,6 +60,11 @@ export default defineNuxtConfig({
     options: {
       scrollBehaviorType: 'smooth',
     },
+  },
+
+  site: {
+    url: 'https://plan4kick.de',
+    name: 'Plan4Kick',
   },
 
   runtimeConfig: {
