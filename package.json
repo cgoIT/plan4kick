@@ -50,7 +50,7 @@
     "pino": "^10.1.0",
     "pino-pretty": "^13.1.1",
     "primeicons": "^7.0.0",
-    "primevue": "^4.5.0",
+    "primevue": "^4.5.2",
     "tailwindcss": "^4.1.14",
     "tailwindcss-primeui": "^0.6.1",
     "vue": "^3.5.25",
