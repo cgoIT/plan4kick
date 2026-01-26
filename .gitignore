@@ -4,6 +4,7 @@
 .nuxt
 .nitro
 .cache
+.nuxtrc
 stats.html
 dist
 
