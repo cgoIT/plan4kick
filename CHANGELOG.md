@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.2.3](https://github.com/cgoIT/plan4kick/compare/v3.2.2...v3.2.3) (2026-01-26)
+
+
+### Bug Fixes
+
+* update dependencies ([965f37a](https://github.com/cgoIT/plan4kick/commit/965f37aabe5556e9888b8f6d1e0541bc4863b020))
+
 ## [3.2.2](https://github.com/cgoIT/plan4kick/compare/v3.2.1...v3.2.2) (2025-12-02)
 
 
